@@ -1,0 +1,18 @@
+# Next.js static export without trailing slashes:
+# /about -> /about.html and /services/web-development -> /services/web-development.html
+# Real files and directories, including /_next assets, are served unchanged.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html

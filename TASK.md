@@ -1,0 +1,37 @@
+# Task / Change Log
+
+- Rebuilt site as dark particle-driven experience (Active Theory / 2une feel, Trainplex layout, Tutornet blue palette).
+- Added fixed Three.js particle stage that morphs between 11 shapes per section via `data-shape`.
+- Added interactive 2D particle-text CTA and first-visit particle preloader.
+- Added pages: Home, Services (+10 detail), Industries (+AI/ML, EdTech, Localization), Case Studies (+6 detail).
+- Added floating pill navbar with Services and Industries mega dropdowns and mobile accordion menu.
+- Removed contact and careers pages from navigation; CTAs use mailto/phone.
+- Added Lenis smooth scroll, GSAP reveals, count-ups, and scroll-to-top on every route change.
+- Added sitemap.xml, robots.txt, per-page metadata, canonical URLs, Organization/Service/Breadcrumb JSON-LD.
+- Added favicon from logo mark, custom 404, footer WebNxt credit.
+- Placeholder: case studies, stats (1,500+ experts, 40+ device types, etc.) are dummy data; replace before launch.
+- Centred all hero content with the particle form behind it.
+- Particles now assemble from a wide scatter with a vortex swirl; section changes burst and reform; click/scroll shockwaves.
+- Preloader shows the scatter behind the counter, then hands off to the particle assembly.
+- Added per-section animation types: chars, words, scramble, clip, tilt, flip, pop, alt, curtain, blur, sequence, scrub, draw.
+- Added pointer tilt + spotlight cards, magnetic buttons, custom cursor, velocity-reactive marquees.
+- Added light/dark theme toggle with saved preference, no-flash boot script and themed particles.
+- Replaced shape morphs with an always-moving particle current; wordmark forms below the footer.
+- Fixed mobile horizontal overflow and service-row chip layout.
+- Rewrote site copy in original wording; removed all free-pilot offers and links.
+- Filled empty layout columns with script wall, industry service panels and case engagement panels.
+- Added Contact and Careers pages with validated forms (mailto now, Edge Function ready).
+- Added floating WhatsApp button and WhatsApp links in CTA and footer.
+- Added Careers to nav, Contact/Careers to footer and sitemap.
+- Added Supabase send-enquiry Edge Function, enquiries migration and .env.example.
+- Aligned site with business profile PDF: 6 service lines, 25 languages, deck stats, email and address.
+- Added company overview, Recruit/Enable/Monitor/Validate process, Scope/Align/Deliver framework and Why Tutornet sections.
+- Removed unsupported claims (95% accuracy, 0.80 agreement, 98% on-time, competitor table, reply-time promises).
+- Rebuilt Careers around the contributor network; service pages show the project framework instead of tiers.
+- Added pinned horizontal method rail with morphing dot and scroll progress counter.
+- Added data-flow canvas (scripts → tokens → gates → dataset → model) and "Sound familiar?" phrase cloud.
+- Added stacking scroll cards for the Scope/Align/Deliver framework.
+- Marquees now run at a constant pixel speed (110/150 px/s) with a scroll boost that settles back.
+- Added 14 optimised WebP photos (excluding the 7 requested) via a central media registry.
+- Added photo cards, detail-page photo bands, scroll clip/parallax reveals and process/framework card photos.
+- Added a cursor-following photo preview on service, industry and panel rows.

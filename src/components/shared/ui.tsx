@@ -1,0 +1,366 @@
+import Link from "next/link";
+import Image from "next/image";
+import { media, type MediaKey } from "@/content/media";
+import type { ReactNode } from "react";
+import type { ShapeName } from "@/components/particles/shapes";
+import { contactHref, site, whatsappHref } from "@/config/site";
+import { ParticleText } from "@/components/particles/particle-text";
+import type { CaseStudy } from "@/content/case-studies";
+import { getService, type Service } from "@/content/services";
+import { getIndustry, type Industry } from "@/content/industries";
+
+type ShapeProps = { shape: ShapeName; shapeX?: number; shapeY?: number; shapeScale?: number };
+
+export function shapeAttrs({ shape, shapeX, shapeY, shapeScale }: ShapeProps) {
+  return {
+    "data-shape": shape,
+    "data-shape-x": shapeX,
+    "data-shape-y": shapeY,
+    "data-shape-scale": shapeScale,
+  };
+}
+
+export function Label({ children, still }: { children: ReactNode; still?: boolean }) {
+  return (
+    <p className="label" data-anim={still ? undefined : "scramble"}>
+      [ {children} ]
+    </p>
+  );
+}
+
+export function PageHero({
+  label,
+  title,
+  accent,
+  lead,
+  children,
+  crumbs,
+  shape,
+  shapeScale,
+}: Omit<ShapeProps, "shapeX" | "shapeY"> & {
+  label: string;
+  title: string;
+  accent?: string;
+  lead: string;
+  children?: ReactNode;
+  crumbs?: { href: string; label: string }[];
+}) {
+  return (
+    <section className="page-hero" {...shapeAttrs({ shape, shapeScale: shapeScale ?? 1.15 })}>
+      <div className="container">
+        {crumbs && (
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <ol>
+              <li>
+                <Link href="/">Home</Link>
+              </li>
+              {crumbs.map((c, i) => (
+                <li key={c.href}>
+                  {i === crumbs.length - 1 ? <span aria-current="page">{c.label}</span> : <Link href={c.href}>{c.label}</Link>}
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <Label>{label}</Label>
+        <h1 className="display" data-lines>
+          <span className="line-mask">
+            <span>{title}</span>
+          </span>
+          {accent && (
+            <span className="line-mask">
+              <span className="accent">{accent}</span>
+            </span>
+          )}
+        </h1>
+        <p className="lead" data-reveal>
+          {lead}
+        </p>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+export function SectionHead({ label, title, lead, center }: { label: string; title: ReactNode; lead?: string; center?: boolean }) {
+  return (
+    <div className={`section-head${center ? " is-center" : ""}`}>
+      <Label>{label}</Label>
+      <h2 className="h2" data-anim="words">
+        {title}
+      </h2>
+      {lead && (
+        <p className="lead" data-reveal>
+          {lead}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function Marquee({ items, big, reverse }: { items: string[]; big?: boolean; reverse?: boolean }) {
+  const row = items.map((item, i) => (
+    <span key={i} className="marquee-item">
+      {item}
+      <span className="marquee-dot" aria-hidden="true">
+        ✦
+      </span>
+    </span>
+  ));
+  return (
+    <div className={`marquee${big ? " marquee-big" : ""}${reverse ? " is-reverse" : ""}`}>
+      <div className="marquee-track" aria-hidden="true">
+        {row}
+        {row}
+      </div>
+      <p className="sr-only">{items.join(", ")}</p>
+    </div>
+  );
+}
+
+export function StatRow({ stats }: { stats: { value: string; label: string }[] }) {
+  return (
+    <dl className="stat-row" data-anim="curtain">
+      {stats.map((s) => (
+        <div key={s.label}>
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** A photo that unclips into view and drifts slowly while you scroll past it. */
+export function Media({ name, className, sizes = "(max-width: 960px) 100vw, 50vw", priority }: { name: MediaKey; className?: string; sizes?: string; priority?: boolean }) {
+  const m = media[name];
+  return (
+    <figure className={`media${className ? ` ${className}` : ""}`} data-anim="media">
+      <Image src={m.src} alt={m.alt} width={m.w} height={m.h} sizes={sizes} priority={priority} />
+    </figure>
+  );
+}
+
+/** Full-width photo band used under detail-page headers. */
+export function MediaBand({ name, caption }: { name: MediaKey; caption?: string }) {
+  return (
+    <section className="media-band" aria-label={caption ?? media[name].alt}>
+      <div className="container">
+        <Media name={name} className="media-wide" sizes="(max-width: 1240px) 100vw, 1240px" priority />
+        {caption && <p className="media-caption label muted">{caption}</p>}
+      </div>
+    </section>
+  );
+}
+
+/** Photo at the top of a card; zooms gently when the card is hovered. */
+function CardMedia({ name }: { name: MediaKey }) {
+  const m = media[name];
+  return (
+    <span className="card-media">
+      <Image src={m.src} alt="" width={m.w} height={m.h} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 400px" loading="lazy" />
+    </span>
+  );
+}
+
+export function ServiceCard({ service, index }: { service: Service; index: number }) {
+  return (
+    <Link href={`/services/${service.slug}`} className="card service-card has-media" data-reveal data-tilt>
+      <CardMedia name={service.image} />
+      <span className="card-top">
+        <span className="label">{String(index + 1).padStart(2, "0")} / {service.code}</span>
+        <span className="card-arrow" aria-hidden="true">
+          ↗
+        </span>
+      </span>
+      <h3>{service.title}</h3>
+      <p>{service.short}</p>
+      <span className="chips">
+        {service.formats.slice(0, 3).map((f) => (
+          <span key={f} className="chip">
+            {f}
+          </span>
+        ))}
+      </span>
+    </Link>
+  );
+}
+
+export function CaseCard({ study }: { study: CaseStudy }) {
+  const industry = getIndustry(study.industry);
+  const service = getService(study.service);
+  return (
+    <Link href={`/case-studies/${study.slug}`} className="card case-card has-media" data-reveal data-tilt>
+      <CardMedia name={study.image} />
+      <span className="card-top">
+        <span className="label">
+          Case {study.num} · {industry?.title}
+        </span>
+        <span className="card-arrow" aria-hidden="true">
+          ↗
+        </span>
+      </span>
+      <h3>{study.title}</h3>
+      <p>{study.summary}</p>
+      <dl className="metric-chips">
+        {study.metrics.map((m) => (
+          <div key={m.label}>
+            <dd>{m.value}</dd>
+            <dt>{m.label}</dt>
+          </div>
+        ))}
+      </dl>
+      <span className="label muted case-meta">
+        {study.client} · {service?.code} · {study.period}
+      </span>
+    </Link>
+  );
+}
+
+export function CtaBand({ title = "Let's talk." }: { title?: string }) {
+  return (
+    <section className="cta-band" data-shape="dust" aria-labelledby="cta-title">
+      <MarqueeLine />
+      <div className="container cta-inner">
+        <Label>Start a conversation</Label>
+        <h2 id="cta-title" className="sr-only">
+          {title}
+        </h2>
+        <ParticleText text={title} className="cta-text" />
+        <p className="lead" data-reveal>
+          Share your scope, languages and timelines. We confirm staffing, volumes and quality criteria with you before any work begins.
+        </p>
+        <div className="btn-row" data-anim="pop">
+          <Link className="btn btn-cta" href={contactHref} data-magnetic>
+            Start a project <span aria-hidden="true">→</span>
+          </Link>
+          <a className="btn btn-ghost" href={whatsappHref()} target="_blank" rel="noopener noreferrer" data-magnetic>
+            Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MarqueeLine() {
+  return <Marquee big reverse items={["Clear scope", "Accountable workflows", "Quality-led delivery", "25 Indian languages"]} />;
+}
+
+/** Greetings in Indian scripts: fills a layout column and shows language reach without a photo. */
+const greetings = [
+  { text: "नमस्ते", lang: "Hindi" },
+  { text: "வணக்கம்", lang: "Tamil" },
+  { text: "నమస్కారం", lang: "Telugu" },
+  { text: "নমস্কার", lang: "Bengali" },
+  { text: "नमस्कार", lang: "Marathi" },
+  { text: "નમસ્તે", lang: "Gujarati" },
+  { text: "ನಮಸ್ಕಾರ", lang: "Kannada" },
+  { text: "നമസ്കാരം", lang: "Malayalam" },
+  { text: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ", lang: "Punjabi" },
+  { text: "ନମସ୍କାର", lang: "Odia" },
+  { text: "آداب", lang: "Urdu" },
+  { text: "নমস্কাৰ", lang: "Assamese" },
+];
+
+export function ScriptWall() {
+  return (
+    <div className="script-wall card" aria-label="Greetings in twelve of the Indian languages we cover">
+      <p className="label">Hello, in 12 of the 25 Indian languages we cover</p>
+      <ul className="script-grid" data-anim="pop">
+        {greetings.map((g) => (
+          <li key={g.lang}>
+            <span className="script-text" lang="und">
+              {g.text}
+            </span>
+            <span className="script-lang">{g.lang}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Side panel for an industry block: the services we run for it and who we work with. */
+export function IndustryPanel({ industry }: { industry: Industry }) {
+  const list = industry.services.map((slug) => getService(slug)).filter((s): s is Service => Boolean(s));
+  return (
+    <aside className="side-panel card" data-anim="blur" aria-label={`Services for ${industry.title}`}>
+      <CardMedia name={industry.image} />
+      <p className="label">Services for {industry.title}</p>
+      <ul className="panel-links">
+        {list.map((s) => (
+          <li key={s.slug}>
+            <Link href={`/services/${s.slug}`} data-preview={media[s.image].src}>
+              <span className="mega-code">{s.code}</span>
+              <span>{s.title}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="label muted">Who we work with</p>
+      <ul className="tag-cloud">
+        {industry.audiences.map((a) => (
+          <li key={a} className="chip chip-accent">
+            {a}
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
+
+/** Side panel for a case study's results: headline numbers and the engagement facts. */
+export function EngagementPanel({ study }: { study: CaseStudy }) {
+  const industry = getIndustry(study.industry);
+  const service = getService(study.service);
+  return (
+    <aside className="side-panel card" data-anim="blur" aria-label="Engagement summary">
+      <p className="label">At a glance</p>
+      <dl className="panel-metrics">
+        {study.metrics.map((m) => (
+          <div key={m.label}>
+            <dd>{m.value}</dd>
+            <dt>{m.label}</dt>
+          </div>
+        ))}
+      </dl>
+      <dl className="panel-facts">
+        <div>
+          <dt>Client</dt>
+          <dd>{study.client}</dd>
+        </div>
+        <div>
+          <dt>Industry</dt>
+          <dd>{industry ? <Link href={`/industries/${industry.slug}`}>{industry.title}</Link> : "—"}</dd>
+        </div>
+        <div>
+          <dt>Service</dt>
+          <dd>{service ? <Link href={`/services/${service.slug}`}>{service.title}</Link> : "—"}</dd>
+        </div>
+        <div>
+          <dt>Period</dt>
+          <dd>{study.period}</dd>
+        </div>
+      </dl>
+    </aside>
+  );
+}
+
+export function JsonLd({ data }: { data: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}
+
+export function breadcrumbLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "" }, ...items].map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: `${site.url}${it.path}`,
+    })),
+  };
+}

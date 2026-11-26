@@ -1,0 +1,40 @@
+export const site = {
+  name: "Tutornet Solutions",
+  legalName: "Tutornet Solutions Private Limited",
+  shortName: "Tutornet",
+  url: "https://tutornetsolution.com",
+  tagline: "Multilingual AI data, localization and EdTech services",
+  description:
+    "Tutornet Solutions Private Limited is an India-based registered venture helping global teams with multilingual AI data collection, LLM evaluation, transcription, localization and EdTech content across 25 Indian languages.",
+  email: "contact@tutornetsolution.com",
+  phone: "+91 9111022958",
+  phoneHref: "tel:+919111022958",
+  /** WhatsApp number in international format, digits only. */
+  whatsapp: "919111022958",
+  address: "62 Amitesh Nagar, Khatiwala Tank, Indore, Madhya Pradesh 452014",
+  city: "Indore · IN",
+  logo: "/logo/tutornet-nav-light.png",
+  logoDark: "/logo/tutornet-nav-dark.png",
+  logoStacked: "/logo/tutornet-stacked.png",
+};
+
+export const contactHref = "/contact";
+
+export function whatsappHref(message = "Hi Tutornet, I'd like to know more about your services.") {
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+}
+
+/**
+ * Where forms post. Leave unset to open the visitor's email app with the message
+ * pre-filled; set it to the deployed `send-enquiry` Supabase Edge Function URL to
+ * send directly (see supabase/functions/send-enquiry).
+ */
+export const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
+
+export const mainNav = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services", menu: "services" as const },
+  { href: "/industries", label: "Industries", menu: "industries" as const },
+  { href: "/case-studies", label: "Case Studies" },
+  { href: "/careers", label: "Careers" },
+];
