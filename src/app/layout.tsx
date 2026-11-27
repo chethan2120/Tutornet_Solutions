@@ -10,6 +10,7 @@ import { Cursor } from "@/components/layout/cursor";
 import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
 import { HoverPreview } from "@/components/layout/hover-preview";
 import { ParticleStage } from "@/components/particles/particle-stage";
+import { ParticleMotifs } from "@/components/particles/particle-motifs";
 import { JsonLd } from "@/components/shared/ui";
 
 const sans = Geist({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={orgLd} />
         <ParticleStage />
         <div className="stage-vignette" aria-hidden="true" />
+        <ParticleMotifs />
         <Preloader />
         <MotionProvider />
         <Cursor />

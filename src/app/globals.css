@@ -175,6 +175,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
     linear-gradient(180deg, transparent 70%, var(--fade));
 }
 
+/* Small particle clusters that gather into minor shapes down every page. */
+.particle-motifs {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
 /* ---------- Preloader ---------- */
 .preloader { display: none; }
 html.intro .preloader, .preloader.is-fading {
@@ -412,6 +422,8 @@ html.js [data-reveal] { opacity: 0; }
   transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s;
 }
 .mega.is-open { pointer-events: auto; opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+/* Invisible hover bridge across the gap between the nav pill and the dropdown. */
+.mega::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 24px; }
 .mega-narrow { width: min(820px, calc(100% - 2 * var(--gutter))); }
 .mega-grid { display: grid; gap: var(--space-3); }
 .mega-services { grid-template-columns: repeat(3, 1fr); }

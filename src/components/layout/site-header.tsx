@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { contactHref, mainNav, site } from "@/config/site";
 import { serviceGroups, services } from "@/content/services";
 import { industries } from "@/content/industries";
@@ -18,6 +18,22 @@ export function SiteHeader() {
   const [mobileSection, setMobileSection] = useState<Menu>(null);
   const [scrolled, setScrolled] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
+  const closeTimer = useRef<number | null>(null);
+
+  // Open immediately, close after a short grace period so the pointer can travel
+  // from the nav link down into the dropdown without it snapping shut.
+  const openMenu = useCallback((next: Menu) => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+    setMenu(next);
+  }, []);
+  const scheduleClose = useCallback(() => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setMenu(null), 220);
+  }, []);
+  useEffect(() => () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+  }, []);
 
   // Close menus when the route changes (adjusting state during render, not in an effect).
   if (pathname !== lastPath) {
@@ -50,7 +66,7 @@ export function SiteHeader() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className={`site-header${scrolled ? " is-scrolled" : ""}`} onMouseLeave={() => setMenu(null)}>
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}`} onMouseLeave={scheduleClose}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -62,7 +78,7 @@ export function SiteHeader() {
 
         <ul className="nav-links">
           {mainNav.map((item) => (
-            <li key={item.href} className="nav-item" onMouseEnter={() => setMenu(item.menu ?? null)}>
+            <li key={item.href} className="nav-item" onMouseEnter={() => openMenu(item.menu ?? null)}>
               <Link
                 href={item.href}
                 className={`nav-link${isActive(item.href) ? " is-active" : ""}`}
@@ -105,7 +121,7 @@ export function SiteHeader() {
         </button>
       </nav>
 
-      <div id="menu-services" className={`mega${menu === "services" ? " is-open" : ""}`} onMouseEnter={() => setMenu("services")}>
+      <div id="menu-services" className={`mega${menu === "services" ? " is-open" : ""}`} onMouseEnter={() => openMenu("services")}>
         <div className="mega-grid mega-services">
           {serviceGroups.map((group) => (
             <div key={group}>
@@ -134,7 +150,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div id="menu-industries" className={`mega mega-narrow${menu === "industries" ? " is-open" : ""}`} onMouseEnter={() => setMenu("industries")}>
+      <div id="menu-industries" className={`mega mega-narrow${menu === "industries" ? " is-open" : ""}`} onMouseEnter={() => openMenu("industries")}>
         <ul className="mega-grid mega-industries">
           {industries.map((i) => (
             <li key={i.slug}>
