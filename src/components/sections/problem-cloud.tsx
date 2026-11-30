@@ -2,23 +2,34 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { teamNeeds } from "@/content/home-data";
 
-/** Client problems we hear, each linked to the service that solves it. x is % from the given side, y % from the top. */
-const problems = [
-  { text: "We need speech data in 12 Indian languages", href: "/services/speech-audio-data", code: "SPEECH", side: "l", x: 6, y: 12, d: 0.9 },
-  { text: "Our chatbot sounds robotic in Hindi", href: "/services/localization-language", code: "L10N", side: "r", x: 5, y: 8, d: 0.55 },
-  { text: "Nobody can find Santali or Tulu speakers", href: "/services/speech-audio-data", code: "SPEECH", side: "r", x: 3, y: 27, d: 0.35 },
-  { text: "Our model's Tamil answers are wrong", href: "/services/llm-ai-evaluation", code: "LLM", side: "l", x: 3, y: 30, d: 0.45 },
-  { text: "Doctor–patient audio needs transcribing", href: "/services/specialized-transcription", code: "MED", side: "r", x: 4, y: 70, d: 0.95 },
-  { text: "Our image labels don't agree", href: "/services/image-multimodal-data", code: "MULTI", side: "l", x: 7, y: 72, d: 0.7 },
-  { text: "Our course only works in English", href: "/services/edtech-content", code: "EDU", side: "r", x: 9, y: 88, d: 0.5 },
-  { text: "We need native evaluators for a launch", href: "/services/llm-ai-evaluation", code: "LLM", side: "l", x: 12, y: 89, d: 0.3 },
-];
+/**
+ * Where each floating statement sits and what it links to. Text comes from teamNeeds
+ * (same order). x is % from the given side, y % from the top, d is depth (0 far, 1 near).
+ */
+const layout = [
+  { href: "/services/data-collection", to: "Data Collection", side: "l", x: 4, y: 8, d: 0.9 },
+  { href: "/services/data-collection", to: "Data Collection", side: "r", x: 4, y: 11, d: 0.55 },
+  { href: "/industries/localization", to: "Localization", side: "l", x: 9, y: 20, d: 0.4 },
+  { href: "/services/language-linguistic-services", to: "Language & Linguistic Services", side: "r", x: 7, y: 24, d: 0.8 },
+  { href: "/services/ai-training-evaluation", to: "AI Training & Evaluation", side: "l", x: 2, y: 33, d: 0.65 },
+  { href: "/services/language-linguistic-services", to: "Language & Linguistic Services", side: "r", x: 2, y: 38, d: 0.35 },
+  { href: "/services/healthcare-medical", to: "Healthcare & Medical", side: "l", x: 3, y: 46, d: 0.5 },
+  { href: "/services/data-collection", to: "Data Collection", side: "r", x: 3, y: 52, d: 0.95 },
+  { href: "/services/data-annotation-processing", to: "Data Annotation & Processing", side: "l", x: 5, y: 59, d: 0.85 },
+  { href: "/services/ots-datasets", to: "OTS Datasets", side: "r", x: 6, y: 65, d: 0.45 },
+  { href: "/industries/edtech", to: "EdTech", side: "l", x: 8, y: 72, d: 0.35 },
+  { href: "/services/ai-training-evaluation", to: "AI Training & Evaluation", side: "r", x: 4, y: 79, d: 0.7 },
+  { href: "/contact", to: "Start a project", side: "l", x: 10, y: 87, d: 0.75 },
+] as const;
+
+const problems = teamNeeds.map((text, i) => ({ text, ...layout[i % layout.length] }));
 
 const SCRIPT = "अकखगचजटडतदनपबमरलवसहகசடதநபமயரలవసహకగచజటడతదనপবমরলসহકગચજટડતદનಕಗಚಜಟಡತದನകഗചജടഡതദനਕਗਚਜਟਡਤਦਨକଗଚଜଟଡତଦନ";
 
 /**
- * "Sound familiar?": real client problems float at different depths around the heading.
+ * "What brings teams to us": client needs float at different depths around the heading.
  * Each one decodes out of mixed Indian scripts when the section comes into view, drifts
  * with the pointer by depth, and sharpens when hovered.
  */
@@ -79,12 +90,10 @@ export function ProblemCloud() {
   return (
     <section ref={root} className="problem-cloud" data-shape="dust" aria-labelledby="pc-title">
       <div className="pc-center">
-        <p className="label">[ Sound familiar? ]</p>
         <h2 id="pc-title" className="display pc-title">
           What brings teams <span className="accent">to us</span>
           <span className="morph-dot" aria-hidden="true" />
         </h2>
-        <p className="lead">The problems we hear most often. Pick one to see how we solve it.</p>
       </div>
       <ul className="pc-stage">
         {problems.map((p, i) => (
@@ -93,12 +102,12 @@ export function ProblemCloud() {
             className="pc-item"
             style={{ [p.side === "l" ? "left" : "right"]: `${p.x}%`, top: `${p.y}%`, ["--d" as string]: p.d, ["--i" as string]: i } as React.CSSProperties}
           >
-            <Link href={p.href} aria-label={`${p.text}: see ${p.code} service`}>
+            <Link href={p.href} aria-label={`${p.text} See ${p.to}`}>
               <span data-decode={p.text} aria-hidden="true">
                 {p.text}
               </span>
               <span className="pc-code" aria-hidden="true">
-                {p.code} ↗
+                {p.to} ↗
               </span>
             </Link>
           </li>

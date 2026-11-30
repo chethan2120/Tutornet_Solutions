@@ -1,21 +1,18 @@
 import Link from "next/link";
 import { contactHref } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
-import { services } from "@/content/services";
-import { industries } from "@/content/industries";
 import { caseStudies } from "@/content/case-studies";
-import { framework, governance, heroStats, languages, method, pillars, whyChoose, workflow } from "@/content/home-data";
-import { CaseCard, CtaBand, Label, Marquee, Media, ScriptWall, SectionHead, ServiceCard } from "@/components/shared/ui";
-import { media } from "@/content/media";
+import { hero, languages, overview, pillars, qa, qaTiers, sprint, sprintIntro, sprintProcess, whyPrefer } from "@/content/home-data";
+import { CaseCard, CtaBand, Label, Marquee, Media, ScriptWall, SectionHead } from "@/components/shared/ui";
 import { MethodRail } from "@/components/sections/method-rail";
-import { DataFlow } from "@/components/sections/data-flow";
+import { SprintRace } from "@/components/sections/sprint-race";
 import { ProblemCloud } from "@/components/sections/problem-cloud";
 import { StackCards } from "@/components/sections/stack-cards";
 
 export const metadata = pageMeta({
-  title: "Tutornet Solutions | Multilingual AI Data & Localization Services",
+  title: "Tutornet Solutions | AI/ML, Localization & EdTech",
   description:
-    "India-based provider of multilingual AI data: speech and audio data, image and multimodal data, LLM evaluation, medical transcription, localization and EdTech content in 25 Indian languages.",
+    "An India-based technology company delivering multilingual data collection, language solutions, and content operations. Serving Global Businesses since 2020.",
   path: "",
 });
 
@@ -27,16 +24,19 @@ export default function HomePage() {
         <div className="container hero-inner">
           <p className="label hero-kicker" data-reveal>
             <span className="pulse" aria-hidden="true" />
-            <span data-anim="scramble">AI data · Localization · EdTech</span>
+            <span data-anim="scramble">{hero.kicker}</span>
           </p>
-          <h1 className="display display-xl" data-anim="chars">
-            Multilingual AI data.
-            <br />
-            <span className="accent">Built by real people.</span>
+          <h1 className="display display-xl hero-title" data-anim="chars" aria-label={[...hero.lines, hero.accent].join(" ")}>
+            {hero.lines.map((l) => (
+              <span key={l}>
+                {l}
+                <br />
+              </span>
+            ))}
+            <span className="accent">{hero.accent}</span>
           </h1>
           <p className="lead" data-reveal>
-            An India-based registered venture helping global teams with multilingual AI data collection, evaluation,
-            transcription, localization and language operations, across 25 Indian languages.
+            {hero.lead}
           </p>
           <div className="btn-row" data-reveal>
             <Link className="btn btn-cta" href={contactHref} data-magnetic>
@@ -46,8 +46,13 @@ export default function HomePage() {
               Explore services
             </Link>
           </div>
-          <p className="label muted" data-reveal>
-            Scope, staffing and quality criteria agreed before work begins
+          <p className="label muted hero-areas" data-reveal>
+            {hero.areas.map((a, i) => (
+              <span key={a}>
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                {a}
+              </span>
+            ))}
           </p>
         </div>
         <div className="scroll-cue" aria-hidden="true">
@@ -57,36 +62,19 @@ export default function HomePage() {
 
       <Marquee items={languages} />
 
-      {/* Stats: cells rise behind a curtain while the numbers count up. */}
-      <section className="section stats-band" data-shape="orb" data-shape-scale="0.9" data-shape-y="0.2" aria-label="Tutornet in numbers">
-        <div className="container">
-          <dl className="stat-row stat-row-xl" data-anim="curtain">
-            {heroStats.map((s) => (
-              <div key={s.label}>
-                <dt>{s.label}</dt>
-                <dd data-count={s.value} data-suffix={s.suffix}>
-                  {s.value.toLocaleString("en-IN")}
-                  {s.suffix}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* Company overview: the three things the business is built on. */}
+      {/* Company overview: a compact graphic, with the three tabs below it. */}
       <section className="section" id="about" data-shape="orb" data-shape-scale="0.9" aria-labelledby="about-title">
         <div className="container">
           <SectionHead
-            label="Company overview"
+            label={overview.label}
             title={
               <span id="about-title">
-                A registered India-based venture <span className="accent">for language and AI data.</span>
+                {overview.title} <span className="accent">{overview.accent}</span>
               </span>
             }
-            lead="Tutornet Solutions supports multilingual AI data collection, localization and language-led content operations, shaped around each client's requirements."
+            lead={overview.lead}
           />
-          <Media name="contributors" className="media-wide overview-media" sizes="(max-width: 1240px) 100vw, 1240px" />
+          <Media name="contributors" className="overview-media" sizes="(max-width: 960px) 100vw, 880px" />
           <div className="feature-grid feature-grid-3" data-anim="tilt">
             {pillars.map((p) => (
               <article key={p.code} className="card feature-card" data-tilt>
@@ -99,136 +87,48 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Sound familiar? Client problems float at different depths, each links to its fix. */}
+      {/* What brings teams to us: short statements float at different depths. */}
       <ProblemCloud />
 
-      {/* Services: cards swing up from a 3D tilt, then follow the pointer. */}
-      <section className="section" id="services" data-shape="helix" data-shape-x="-0.55" data-shape-scale="0.95">
-        <div className="container">
-          <div className="split-head">
-            <SectionHead
-              label="What we do"
-              title={
-                <>
-                  Six service lines. <span className="accent">One accountable workflow.</span>
-                </>
-              }
-              lead="Integrated language services and human data operations for AI development. Scope, staffing, volumes and quality criteria are confirmed against each brief before work begins."
-            />
-            <Link href="/services" className="btn btn-ghost" data-reveal data-magnetic>
-              All services →
-            </Link>
-          </div>
-          <div className="card-grid" data-anim="tilt">
-            {services.map((s, i) => (
-              <ServiceCard key={s.slug} service={s} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Method: pinned on desktop; the intro shrinks away while the steps slide in sideways. */}
-      <MethodRail
-        steps={method.map((m, i) => ({ ...m, image: (["contributors", "annotate", "speechField", "quality"] as const)[i] }))}
-        label="Our delivery process"
-        title="Four steps,"
-        accent="every project"
-        lead="Good data starts with the right people, clear instructions and checks you agreed to. Here is how every engagement runs."
-      />
-
-      {/* Data flow: the process as a live animation, from scripts to a model. */}
-      <section className="section section-tight" id="flow" data-shape="network" aria-labelledby="flow-title">
+      {/* SPRINT animation: a digital athlete runs the delivery framework. */}
+      <section className="section section-tight" id="sprint" data-shape="network" aria-labelledby="sprint-title">
         <div className="container">
           <SectionHead
             center
-            label="From voices to a model"
+            label={sprintIntro.label}
             title={
-              <span id="flow-title">
-                Watch data <span className="accent">become a dataset.</span>
+              <span id="sprint-title">
+                {sprintIntro.title} <span className="accent">{sprintIntro.accent}</span>
               </span>
             }
-            lead="Contributors work in their own scripts. Their output is labelled, watched, checked at every gate, and only then delivered to train a model."
+            lead={sprintIntro.lead}
           />
-          <DataFlow />
+          <SprintRace />
         </div>
       </section>
 
-      {/* Industries: rows wipe in left to right. */}
-      <section className="section" id="industries" data-shape="clusters" data-shape-x="0.45" data-shape-scale="0.85">
-        <div className="container">
-          <SectionHead
-            label="Industries"
-            title={
-              <>
-                Where we <span className="accent">do our best work.</span>
-              </>
-            }
-            lead="Three areas where careful human judgement still makes or breaks the product."
-          />
-          <ul className="industry-list" data-anim="clip">
-            {industries.map((ind) => (
-              <li key={ind.slug}>
-                <Link href={`/industries/${ind.slug}`} className="industry-row" data-preview={media[ind.image].src}>
-                  <span className="industry-code">{ind.code}</span>
-                  <span className="industry-title">{ind.title}</span>
-                  <span className="industry-short">{ind.short}</span>
-                  <span className="card-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* SPRINT detailed process: pinned on desktop; the steps slide in sideways. */}
+      <MethodRail
+        steps={sprint.map((s, i) => ({ ...s, image: (["desk", "contributors", "lesson", "annotate", "evaluation", "quality"] as const)[i] }))}
+        label={sprintProcess.label}
+        letters={sprintProcess.letters}
+        title={sprintProcess.title}
+        accent={sprintProcess.accent}
+      />
 
-      {/* Project framework: phase cards stack as you scroll, then the governance checklist. */}
-      <section className="section" id="framework" data-shape="lattice" data-shape-x="0.5" data-shape-scale="0.9">
+      {/* Why do clients prefer us. */}
+      <section className="section" id="why" data-shape="clusters" data-shape-x="0.45" data-shape-scale="0.85" aria-labelledby="why-title">
         <div className="container">
           <SectionHead
-            label="Project framework"
-            title={
-              <>
-                Scope. Align. <span className="accent">Deliver.</span>
-              </>
-            }
-            lead="Each engagement is aligned with your specifications, delivery expectations and acceptance criteria."
-          />
-          <StackCards
-            cards={framework.map((f, i) => ({ ...f, steps: workflow.slice(i * 3, i * 3 + 3), image: (["desk", "studio", "quality"] as const)[i] }))}
-          />
-          <div className="governance-strip card" data-anim="blur">
-            <div>
-              <Label>Delivery governance</Label>
-              <p className="framework-note">
-                Scope, acceptance criteria, milestones, timelines, data handling and commercial terms are agreed with you before the project starts.
-              </p>
-            </div>
-            <ul>
-              {governance.map((g) => (
-                <li key={g}>
-                  <span aria-hidden="true">✓</span> {g}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Why choose: four reasons, cards drift in at different speeds. */}
-      <section className="section" id="why" data-shape="network" data-shape-x="-0.4" aria-labelledby="why-title">
-        <div className="container">
-          <SectionHead
-            center
             label="Why Tutornet"
             title={
               <span id="why-title">
-                A responsive partner for <span className="accent">multilingual AI data.</span>
+                Why do clients <span className="accent">prefer us</span>
               </span>
             }
           />
-          <div className="feature-grid why-grid" data-anim="alt">
-            {whyChoose.map((w, i) => (
+          <div className="feature-grid feature-grid-3" data-anim="alt">
+            {whyPrefer.map((w, i) => (
               <article key={w.title} className="card feature-card" data-tilt>
                 <span className="label">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{w.title}</h3>
@@ -236,8 +136,16 @@ export default function HomePage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Three-Level Quality Assurance Process: cards stack as you scroll. */}
+      <section className="section" id="quality" data-shape="lattice" data-shape-x="0.5" data-shape-scale="0.9" aria-labelledby="qa-title">
+        <div className="container">
+          <SectionHead label={qa.label} title={<span id="qa-title">{qa.title}</span>} lead={qa.lead} />
+          <StackCards cards={qaTiers.map((q, i) => ({ ...q, kicker: `Tier ${q.code}`, image: (["conversation", "evaluation", "quality"] as const)[i] }))} />
           <p className="why-line" data-reveal>
-            Clear scope. Accountable workflows. <span className="accent">Quality-led delivery.</span>
+            {qa.line.join(" ")} <span className="accent">{qa.lineAccent}</span>
           </p>
         </div>
       </section>
@@ -266,7 +174,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Built for: chips pop in with an elastic overshoot. */}
+      {/* Hello: greetings in Indian scripts beside who we work with. */}
       <section className="section built-for" data-shape="network" data-shape-x="-0.5" aria-labelledby="built-for">
         <div className="container built-grid">
           <ScriptWall />

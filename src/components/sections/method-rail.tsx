@@ -10,14 +10,28 @@ import { media, type MediaKey } from "@/content/media";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Step = { code: string; title: string; lead: string; points: string[]; image?: MediaKey };
+type Step = { code: string; title: string; lead: string; body?: string; points?: string[]; image?: MediaKey };
 
 /**
  * Pinned process section. On desktop the section holds still while you scroll:
  * the intro shrinks away, the steps slide in sideways, and a rail on the right
  * counts progress. On small screens or with reduced motion it is a plain stack.
  */
-export function MethodRail({ steps, label, title, accent, lead }: { steps: Step[]; label: string; title: string; accent: string; lead: string }) {
+export function MethodRail({
+  steps,
+  label,
+  letters,
+  title,
+  accent,
+  lead,
+}: {
+  steps: Step[];
+  label: string;
+  letters?: string;
+  title: string;
+  accent: string;
+  lead?: string;
+}) {
   const root = useRef<HTMLElement>(null);
 
   // Layout effect: the pin must be undone before React removes these nodes on navigation,
@@ -92,11 +106,16 @@ export function MethodRail({ steps, label, title, accent, lead }: { steps: Step[
       <section ref={root} className="method-rail" id="method" data-shape="wave" data-shape-y="-0.6" aria-labelledby="method-title">
         <div className="rail-intro">
           <p className="label">[ {label} ]</p>
-          <h2 id="method-title" className="display rail-title">
+          {letters && (
+            <p className="rail-letters" aria-hidden="true">
+              {letters}
+            </p>
+          )}
+          <h2 id="method-title" className={`display rail-title${letters ? " is-small" : ""}`}>
             {title} <span className="accent">{accent}</span>
-            <span className="morph-dot" aria-hidden="true" />
+            {!/[.!?]$/.test(accent) && <span className="morph-dot" aria-hidden="true" />}
           </h2>
-          <p className="lead">{lead}</p>
+          {lead && <p className="lead">{lead}</p>}
           <p className="label rail-path">
             {steps.map((s, i) => (
               <span key={s.code}>
@@ -125,11 +144,14 @@ export function MethodRail({ steps, label, title, accent, lead }: { steps: Step[
               <span className="rail-num">{s.code}</span>
               <h3>{s.title}</h3>
               <p className="rail-lead">{s.lead}</p>
-              <ul>
-                {s.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
+              {s.body && <p className="rail-body">{s.body}</p>}
+              {s.points && s.points.length > 0 && (
+                <ul>
+                  {s.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              )}
             </article>
           ))}
           <article className="rail-panel rail-end card">

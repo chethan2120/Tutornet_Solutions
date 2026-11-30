@@ -318,7 +318,7 @@ export class ParticleEngine {
         uOpacity: { value: 0 },
         uColorA: { value: new THREE.Color("#0074d9") },
         uColorB: { value: new THREE.Color("#9dd1ff") },
-        uColorC: { value: new THREE.Color("#fd962f") },
+        uColorC: { value: new THREE.Color("#5ab8ff") },
       },
     });
 
@@ -341,7 +341,7 @@ export class ParticleEngine {
     const u = this.uniforms;
     (u.uColorA.value as THREE.Color).set(light ? "#0a5fb8" : "#0074d9");
     (u.uColorB.value as THREE.Color).set(light ? "#3ea2fa" : "#9dd1ff");
-    (u.uColorC.value as THREE.Color).set(light ? "#f8623a" : "#fd962f");
+    (u.uColorC.value as THREE.Color).set(light ? "#1f86e8" : "#5ab8ff");
   }
 
   get uniforms() {

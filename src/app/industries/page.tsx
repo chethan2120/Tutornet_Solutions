@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { industries } from "@/content/industries";
-import { CtaBand, IndustryPanel, JsonLd, PageHero, StatRow, breadcrumbLd } from "@/components/shared/ui";
+import { CtaBand, IndustryPanel, JsonLd, PageHero, breadcrumbLd } from "@/components/shared/ui";
 
 export const metadata = pageMeta({
-  title: "Industries: AI/ML, EdTech & Localization",
+  title: "Industries: AI/ML, Localization & EdTech",
   description:
-    "Tutornet Solutions supports AI/ML teams with multilingual data and evaluation, EdTech platforms with learning content, and global products with localization in 25 Indian languages.",
+    "AI technologies and machine learning solutions, language-driven localization across languages, cultures and regions, and digital education solutions from Tutornet Solutions.",
   path: "/industries",
 });
 
@@ -20,7 +20,7 @@ export default function IndustriesPage() {
         label="Industries"
         title="Three industries."
         accent="One careful team."
-        lead="AI data, localization and EdTech: the three areas Tutornet Solutions was built around, each supported by the same contributor network and delivery process."
+        lead="AI/ML · Localization · EdTech"
         crumbs={[{ href: "/industries", label: "Industries" }]}
       />
       {industries.map((ind, i) => (
@@ -40,16 +40,16 @@ export default function IndustriesPage() {
               </p>
               <h2 id={`ind-${ind.slug}`} className="h2" data-anim="words">
                 {ind.title}
-                <br />
-                <span className="accent">{ind.tagline}</span>
               </h2>
               <p className="lead" data-reveal>
-                {ind.summary}
+                {ind.short}
               </p>
-              <StatRow stats={ind.stats} />
+              <p className="industry-tags" data-reveal>
+                {ind.tags.join(" · ")}
+              </p>
               <div className="btn-row" data-reveal>
                 <Link className="btn btn-ghost" href={`/industries/${ind.slug}`} data-magnetic>
-                  Explore {ind.title} →
+                  Explore Industry →
                 </Link>
               </div>
             </div>

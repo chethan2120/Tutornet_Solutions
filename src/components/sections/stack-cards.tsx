@@ -8,7 +8,7 @@ import { media, type MediaKey } from "@/content/media";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Card = { code: string; title: string; body: string; metric: string; steps: string[]; image?: MediaKey };
+type Card = { code: string; title: string; body: string; kicker: string; steps?: string[]; image?: MediaKey };
 
 /**
  * Cards that stack while you scroll: each one sticks below the header and the next
@@ -52,20 +52,22 @@ export function StackCards({ cards }: { cards: Card[] }) {
             {c.code}
           </span>
           <p className="label stack-label">
-            Phase {c.code} — {c.metric}
+            {c.kicker}
           </p>
           <h3>{c.title}</h3>
           <p className="stack-body">{c.body}</p>
-          <ol className="stack-steps">
-            {c.steps.map((s, j) => (
-              <li key={s}>
-                <span className="stack-node" aria-hidden="true">
-                  {String(i * 3 + j + 1).padStart(2, "0")}
-                </span>
-                <span>{s}</span>
-              </li>
-            ))}
-          </ol>
+          {c.steps && c.steps.length > 0 && (
+            <ol className="stack-steps">
+              {c.steps.map((s, j) => (
+                <li key={s}>
+                  <span className="stack-node" aria-hidden="true">
+                    {String(i * 3 + j + 1).padStart(2, "0")}
+                  </span>
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ol>
+          )}
         </li>
       ))}
     </ol>

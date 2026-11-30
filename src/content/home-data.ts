@@ -1,4 +1,5 @@
-// Facts in this file come from the Tutornet Solutions business profile (2026).
+// Homepage copy. Text in this file is taken word for word from the client's
+// "Tutornet Solutions website content" PDF (public/Tutornet solutiuon contet.pdf).
 
 /** Indian languages listed in the business profile. Availability is confirmed per project. */
 export const languages = [
@@ -7,78 +8,114 @@ export const languages = [
   "Manipuri (Meitei)", "Nepali", "Santali", "Bhojpuri", "Chhattisgarhi", "Haryanvi", "Maithili", "Tulu",
 ];
 
-export const heroStats = [
-  { value: 6, suffix: "", label: "Years of experience" },
-  { value: 10000, suffix: "+", label: "Contributors" },
-  { value: 25, suffix: "", label: "Indian languages" },
-  { value: 6, suffix: "", label: "Service lines" },
-  { value: 100, suffix: "%", label: "Client satisfaction" },
-];
+export const hero = {
+  kicker: "Serving Global Businesses since 2020",
+  lines: ["Beyond technology.", "Across languages."],
+  accent: "Into the future of learning.",
+  lead: "One-stop solution for all your data requirements, bringing the human intelligence behind technological progress.",
+  areas: ["AI/ML", "Localization", "Edtech"],
+};
 
-/** Company overview pillars. */
+export const overview = {
+  label: "Company overview",
+  title: "We Bring Human Intelligence",
+  accent: "behind technological progress.",
+  lead:
+    "An India-based technology company delivering multilingual data collection, language solutions, and content operations. We combine language expertise, technology, and a strong contributor network to support AI development and global business needs.",
+};
+
+/** Company overview tabs, shown below the graphic. */
 export const pillars = [
-  { code: "01", title: "Contributor network", body: "A large linguist and contributor pool, with availability checked against each project brief." },
-  { code: "02", title: "Language coverage", body: "Sourcing and coordination by language, matched to the markets, formats and timelines you need." },
-  { code: "03", title: "Delivery operations", body: "Structured onboarding, clear instructions, progress monitoring and agreed quality checks." },
+  { code: "01", title: "Extensive Contributor Network", body: "A growing network of 1.5 lakh+ contributors supporting diverse project requirements." },
+  { code: "02", title: "Client-Centric Approach", body: "Committed to delivering quality and maintaining 100% client satisfaction." },
+  { code: "03", title: "Multilingual Capabilities", body: "Supporting projects across multiple languages and dialects with diverse linguistic expertise." },
 ];
 
-/** Delivery process. */
-export const method = [
+/** "What brings teams to us": the floating statements. */
+export const teamNeeds = [
+  "Single partner for conversational data in 16 Indian languages.",
+  "One partner for collection, recording and QA",
+  "Struggling to find speakers for native dialects.",
+  "Our translations miss local and cultural context.",
+  "Our AI struggles with code-switching.",
+  "Our machine transcripts need human correction.",
+  "Finding qualified participants for medical recordings.",
+  "Sourcing authentic documents for AI training.",
+  "Our LiDAR annotations lack consistency.",
+  "Ready-to-use datasets across multiple domains.",
+  "Developing curriculum and digital learning content.",
+  "Finding qualified content evaluators",
+  "Looking for a team that understands fast and delivers quality",
+];
+
+/** SPRINT animation intro. */
+export const sprintIntro = {
+  label: "THE SPRINT DELIVERY FRAMEWORK",
+  title: "Every project has a pace.",
+  accent: "We deliver with purpose.",
+  lead: "From resource mobilization to quality-validated datasets, our SPRINT framework brings people, processes and precision together.",
+};
+
+/** Checkpoints the runner passes in the SPRINT animation. */
+export const sprintCheckpoints = [
+  { marker: "START", name: "SCOPE" },
+  { marker: "CHECKPOINT 1", name: "PREPARE" },
+  { marker: "CHECKPOINT 2", name: "RAMP UP" },
+  { marker: "CHECKPOINT 3", name: "Implement" },
+  { marker: "CHECKPOINT 4", name: "Navigate" },
+  { marker: "FINISH", name: "Test & Deliver" },
+];
+
+/** SPRINT detailed delivery process. */
+export const sprintProcess = {
+  label: "Our delivery process",
+  letters: "S P R I N T",
+  title: "The SPRINT Framework —",
+  accent: "Built for precision. Driven by execution.",
+};
+
+export const sprint = [
+  { code: "S", title: "SCOPE", lead: "Client Requirements & Project Analysis", body: "Understanding objectives, deliverables and quality expectations." },
+  { code: "P", title: "PREPARE", lead: "Resource Mobilization & Team Alignment", body: "Deploying the right talent and establishing project workflows." },
+  { code: "R", title: "RAMP UP", lead: "Training & Workforce Scaling", body: "Training contributors and expanding capacity as project demands grow." },
+  { code: "I", title: "IMPLEMENT", lead: "Project Execution", body: "Initiating workflows and driving consistent project operations." },
+  { code: "N", title: "NAVIGATE", lead: "Performance Monitoring & Continuous Feedback", body: "Monitoring progress, incorporating client feedback and guiding contributors." },
+  { code: "T", title: "TEST & DELIVER", lead: "Quality Assurance & Final Delivery", body: "Validating outputs against quality benchmarks and client specifications." },
+];
+
+/** Why do clients prefer us. */
+export const whyPrefer = [
+  { title: "Linguistic Expertise", body: "Experienced linguists and native-language specialists with regional expertise." },
+  { title: "End-to-End Capabilities", body: "Integrated AI data collection, annotation, processing and localization services." },
+  { title: "Consent & Data Confidentiality", body: "Informed contributor consent and responsible handling of client and participant data." },
+  { title: "Quality-Driven Delivery", body: "Continuous monitoring, feedback and validation against project requirements." },
+  { title: "Reliable Project Execution", body: "Structured workflows, professional coordination and commitment to agreed timelines." },
+  { title: "Scalable Operations", body: "Flexible workforce deployment to support evolving project volumes and requirements." },
+];
+
+/** Three-Level Quality Assurance Process. */
+export const qa = {
+  label: "Three-Level Quality Assurance Process",
+  title: "Three-Tier Quality Assurance",
+  lead: "Every batch undergoes three stages of expert review before final delivery.",
+  line: ["Expert-reviewed.", "Batch-validated."],
+  lineAccent: "Delivery-ready.",
+};
+
+export const qaTiers = [
   {
     code: "01",
-    title: "Recruit",
-    lead: "Source by language and eligibility.",
-    points: ["Contributors matched to language and task", "Eligibility checked against the brief", "Availability confirmed before kick-off"],
+    title: "Language Expert Review",
+    body: "Language specialists review linguistic accuracy, pronunciation, fluency, contextual relevance and task-specific requirements.",
   },
   {
     code: "02",
-    title: "Enable",
-    lead: "Share clear task instructions.",
-    points: ["Structured onboarding", "Written guidelines and examples", "A point of contact for questions"],
+    title: "Senior QA Review",
+    body: "Senior QA professionals review the complete batch for accuracy, consistency, guideline compliance and potential errors.",
   },
   {
     code: "03",
-    title: "Monitor",
-    lead: "Track progress and gaps.",
-    points: ["Submission and progress tracking", "Early escalation of delivery gaps", "Flexible contributor allocation"],
+    title: "Final Quality Audit",
+    body: "Final deliverables are audited against client specifications, acceptance criteria and agreed quality benchmarks before submission.",
   },
-  {
-    code: "04",
-    title: "Validate",
-    lead: "Apply agreed checks before delivery.",
-    points: ["Project-specific quality checks", "Validation against acceptance criteria", "Delivery to approved specifications"],
-  },
-];
-
-/** Project framework: three phases, nine workflow steps. */
-export const framework = [
-  { code: "01", title: "Scope", body: "Define deliverables: requirements and scope, acceptance criteria and resource planning.", metric: "Define" },
-  { code: "02", title: "Align", body: "Confirm the team and workflow: onboarding, task instructions and a trial validation run.", metric: "Confirm" },
-  { code: "03", title: "Deliver", body: "Track quality and progress through production delivery, quality review and final handover.", metric: "Track" },
-];
-
-export const workflow = [
-  "Requirements & scope",
-  "Acceptance criteria",
-  "Resource planning",
-  "Onboarding",
-  "Task instructions",
-  "Trial validation",
-  "Production delivery",
-  "Quality review",
-  "Final handover",
-];
-
-export const governance = [
-  "Agreed milestones and reporting",
-  "Project-specific quality checks",
-  "Progress and issue tracking",
-  "Delivery against approved specifications",
-];
-
-export const whyChoose = [
-  { title: "Multilingual reach", body: "Access to a large linguist and contributor pool, matched to language, eligibility and task requirements." },
-  { title: "Scalable sourcing", body: "Structured sourcing and onboarding planned around agreed volumes, language targets and timelines." },
-  { title: "Quality-focused delivery", body: "Defined instructions, submission monitoring and project-specific validation against agreed criteria." },
-  { title: "Flexible operations", body: "Flexible contributor allocation, transparent progress tracking and early escalation of any delivery gaps." },
 ];

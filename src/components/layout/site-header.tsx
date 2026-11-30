@@ -124,15 +124,14 @@ export function SiteHeader() {
       <div id="menu-services" className={`mega${menu === "services" ? " is-open" : ""}`} onMouseEnter={() => openMenu("services")}>
         <div className="mega-grid mega-services">
           {serviceGroups.map((group) => (
-            <div key={group}>
-              <p className="label">[ {group} ]</p>
+            <div key={group.id}>
+              <p className="label">[ {group.name} ]</p>
               <ul>
                 {services
-                  .filter((s) => s.group === group)
+                  .filter((s) => s.group === group.name)
                   .map((s) => (
                     <li key={s.slug}>
-                      <Link href={`/services/${s.slug}`} className="mega-link">
-                        <span className="mega-code">{s.code}</span>
+                      <Link href={`/services/${s.slug}`} className="mega-link mega-link-plain">
                         <span>
                           <strong>{s.title}</strong>
                           <small>{s.short}</small>
@@ -158,6 +157,8 @@ export function SiteHeader() {
                 <span className="mega-code">{i.code}</span>
                 <strong>{i.title}</strong>
                 <small>{i.short}</small>
+                <span className="mega-tags">{i.tags.join(" · ")}</span>
+                <span className="mega-explore">Explore Industry →</span>
               </Link>
             </li>
           ))}

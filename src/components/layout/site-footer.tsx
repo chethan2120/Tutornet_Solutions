@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { site, whatsappHref } from "@/config/site";
-import { services } from "@/content/services";
+import { serviceGroups } from "@/content/services";
 import { industries } from "@/content/industries";
 
 export function SiteFooter() {
@@ -19,9 +19,9 @@ export function SiteFooter() {
           <nav aria-label="Services">
             <p className="label">[ Services ]</p>
             <ul>
-              {services.slice(0, 6).map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/services/${s.slug}`}>{s.title}</Link>
+              {serviceGroups.map((g) => (
+                <li key={g.id}>
+                  <Link href={`/services#${g.id}`}>{g.name}</Link>
                 </li>
               ))}
               <li>

@@ -2,10 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { contactHref, site } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
-import { getService, services } from "@/content/services";
+import { getService, groupOf, services } from "@/content/services";
 import { caseStudies } from "@/content/case-studies";
-import { framework, workflow } from "@/content/home-data";
-import { CaseCard, CtaBand, JsonLd, Label, MediaBand, PageHero, SectionHead, ServiceCard, StatRow, breadcrumbLd } from "@/components/shared/ui";
+import { qa, qaTiers, sprint, sprintProcess } from "@/content/home-data";
+import { CaseCard, CtaBand, JsonLd, MediaBand, PageHero, SectionHead, ServiceCard, breadcrumbLd } from "@/components/shared/ui";
 
 export const dynamicParams = false;
 
@@ -17,17 +17,14 @@ export async function generateMetadata(props: PageProps<"/services/[slug]">) {
   const { slug } = await props.params;
   const s = getService(slug);
   if (!s) return {};
-  return pageMeta({ title: s.title, description: `${s.summary.slice(0, 150)}…`, path: `/services/${s.slug}` });
+  return pageMeta({ title: `${s.title} | ${s.group}`, description: s.short, path: `/services/${s.slug}` });
 }
-
-// Project framework phases, each with its three workflow steps.
-const phases = framework.map((f, i) => ({ ...f, steps: workflow.slice(i * 3, i * 3 + 3) }));
 
 export default async function ServicePage(props: PageProps<"/services/[slug]">) {
   const { slug } = await props.params;
   const s = getService(slug);
   if (!s) notFound();
-  const index = services.indexOf(s);
+  const group = groupOf(s);
   const related = caseStudies.filter((c) => c.service === s.slug).slice(0, 2);
   // Same-group services first, then the rest, so the row is never empty.
   const others = [...services.filter((o) => o.slug !== s.slug && o.group === s.group), ...services.filter((o) => o.group !== s.group)].slice(0, 3);
@@ -39,7 +36,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
           "@context": "https://schema.org",
           "@type": "Service",
           name: s.title,
-          description: s.summary,
+          description: s.short,
           serviceType: s.title,
           provider: { "@type": "Organization", name: site.name, url: site.url },
           areaServed: "Worldwide",
@@ -49,92 +46,64 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
 
       <PageHero
         shape={s.shape}
-        label={`${String(index + 1).padStart(2, "0")} / ${s.code} · ${s.group}`}
+        label={s.group}
         title={s.title}
-        accent={s.tagline}
-        lead={s.summary}
+        lead={s.short}
         crumbs={[
-          { href: "/services", label: "Services" },
+          { href: `/services#${group.id}`, label: "Services" },
           { href: `/services/${s.slug}`, label: s.title },
         ]}
       >
         <div className="btn-row" data-reveal>
           <Link className="btn btn-cta" href={contactHref} data-magnetic>
-            Discuss this service <span aria-hidden="true">→</span>
+            Discuss Your Project <span aria-hidden="true">→</span>
+          </Link>
+          <Link className="btn btn-ghost" href={`/services#${group.id}`} data-magnetic>
+            All {group.name} →
           </Link>
         </div>
-        <StatRow stats={s.stats} />
       </PageHero>
 
       <MediaBand name={s.image} />
 
-      <section className="section" data-shape={s.shape} data-shape-x="-0.5" data-shape-scale="0.8" aria-labelledby="what">
+      <section className="section" data-shape="wave" data-shape-x="-0.5" data-shape-scale="0.8" aria-labelledby="process">
         <div className="container">
-          <SectionHead label="What it covers" title={<span id="what">Capabilities</span>} />
-          <div className="feature-grid" data-anim="tilt">
-            {s.features.map((f, i) => (
-              <article key={f.title} className="card feature-card" data-tilt>
-                <span className="label">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{f.title}</h3>
-                <p>{f.body}</p>
-              </article>
+          <SectionHead label={sprintProcess.label} title={<span id="process">{sprintProcess.title} <span className="accent">{sprintProcess.accent}</span></span>} />
+          <ol className="method-grid method-compact method-6" data-anim="tilt">
+            {sprint.map((m) => (
+              <li key={m.code} className="card method-card">
+                <span className="method-num">{m.code}</span>
+                <h3>{m.title}</h3>
+                <p className="method-lead">{m.lead}</p>
+                <p className="method-body">{m.body}</p>
+              </li>
             ))}
-          </div>
-          <div className="two-col">
-            <div data-reveal>
-              <Label>Delivery formats</Label>
-              <ul className="tag-cloud" data-anim="pop">
-                {s.formats.map((f) => (
-                  <li key={f} className="chip">
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div data-reveal>
-              <Label>Use cases</Label>
-              <ul className="tag-cloud" data-anim="pop">
-                {s.useCases.map((u) => (
-                  <li key={u} className="chip chip-accent">
-                    {u}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          </ol>
         </div>
       </section>
 
       <section className="section" data-shape="lattice" data-shape-x="0.5" data-shape-scale="0.75" aria-labelledby="tiers">
         <div className="container">
-          <SectionHead
-            label="Project framework"
-            title={<span id="tiers">Scope. Align. Deliver.</span>}
-            lead="Scope, acceptance criteria, milestones, timelines, data handling and commercial terms are agreed with you before the project starts."
-          />
+          <SectionHead label={qa.label} title={<span id="tiers">{qa.title}</span>} lead={qa.lead} />
           <div className="tier-grid" data-anim="flip">
-            {phases.map((p, i) => (
-              <article key={p.code} className={`card tier-card${i === 0 ? " is-featured" : ""}`} data-tilt>
-                <p className="label">
-                  {p.code} · {p.metric}
-                </p>
-                <h3>{p.title}</h3>
-                <p className="muted">{p.body}</p>
-                <ul>
-                  {p.steps.map((st) => (
-                    <li key={st}>{st}</li>
-                  ))}
-                </ul>
+            {qaTiers.map((q, i) => (
+              <article key={q.code} className={`card tier-card${i === 0 ? " is-featured" : ""}`} data-tilt>
+                <p className="label">Tier {q.code}</p>
+                <h3>{q.title}</h3>
+                <p className="muted">{q.body}</p>
               </article>
             ))}
           </div>
+          <p className="why-line" data-reveal>
+            {qa.line.join(" ")} <span className="accent">{qa.lineAccent}</span>
+          </p>
         </div>
       </section>
 
       {related.length > 0 && (
         <section className="section" data-shape="galaxy" aria-labelledby="proof">
           <div className="container">
-            <SectionHead label="Proof" title={<span id="proof">{s.code} in production</span>} />
+            <SectionHead label="Case studies" title={<span id="proof">{s.title} in production</span>} />
             <div className="card-grid card-grid-2" data-anim="flip">
               {related.map((c) => (
                 <CaseCard key={c.slug} study={c} />

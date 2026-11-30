@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 
 // [spark, moving, light tone, deep tone]
-const DARK = ["#fd962f", "#ffffff", "#9dd1ff", "#329cf8"];
-const LIGHT = ["#f8623a", "#061428", "#3ea2fa", "#0a5fb8"];
+const DARK = ["#5ab8ff", "#ffffff", "#9dd1ff", "#329cf8"];
+const LIGHT = ["#1f86e8", "#061428", "#3ea2fa", "#0a5fb8"];
 
 type P = { x: number; y: number; hx: number; hy: number; vx: number; vy: number; c: number };
 

@@ -25,7 +25,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Hindi LLM evaluation at scale",
     client: "A foundation-model lab",
     industry: "ai-ml",
-    service: "llm-ai-evaluation",
+    service: "ai-training-evaluation",
     period: "Q3 2026",
     summary: "2,000 Hindi ranking tasks covering city, small-town and Hinglish prompts, delivered two days early.",
     metrics: [
@@ -55,7 +55,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Five-language model benchmark",
     client: "A global AI platform",
     industry: "localization",
-    service: "localization-language",
+    service: "language-linguistic-services",
     period: "Q2 2026",
     summary: "One chat model scored side by side in Hindi, Tamil, Bengali, Telugu and Marathi on 22 quality measures.",
     metrics: [
@@ -85,7 +85,7 @@ export const caseStudies: CaseStudy[] = [
     title: "STEM tutor evaluation",
     client: "An AI tutoring start-up",
     industry: "edtech",
-    service: "llm-ai-evaluation",
+    service: "ai-training-evaluation",
     period: "Q2 2026",
     summary: "Specialists graded 5,000 maths and physics answers from an AI tutor, step by step, and wrote corrected solutions.",
     metrics: [
@@ -115,7 +115,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Voice assistant speech data",
     client: "A consumer electronics brand",
     industry: "ai-ml",
-    service: "speech-audio-data",
+    service: "data-collection",
     period: "Q1 2026",
     summary: "400 hours of consented speech, balanced by accent, in 12 languages on 40 device types for wake-word and speech-recognition training.",
     metrics: [
@@ -145,7 +145,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Banking chatbot localization",
     client: "A private-sector bank",
     industry: "localization",
-    service: "localization-language",
+    service: "language-linguistic-services",
     period: "Q4 2025",
     summary: "Took a customer-service bot into 8 Indian languages, from researching real questions to final testing.",
     metrics: [
@@ -175,7 +175,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Exam question bank for adaptive learning",
     client: "A national ed-tech platform",
     industry: "edtech",
-    service: "edtech-content",
+    service: "e-learning-solutions",
     period: "Q3 2025",
     summary: "12,000 new questions, each tagged by difficulty and fully solved, for an adaptive JEE and NEET practice app.",
     metrics: [

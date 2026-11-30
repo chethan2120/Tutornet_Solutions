@@ -168,20 +168,15 @@ export function ServiceCard({ service, index }: { service: Service; index: numbe
     <Link href={`/services/${service.slug}`} className="card service-card has-media" data-reveal data-tilt>
       <CardMedia name={service.image} />
       <span className="card-top">
-        <span className="label">{String(index + 1).padStart(2, "0")} / {service.code}</span>
+        <span className="label">
+          {String(index + 1).padStart(2, "0")} / {service.group}
+        </span>
         <span className="card-arrow" aria-hidden="true">
           ↗
         </span>
       </span>
       <h3>{service.title}</h3>
       <p>{service.short}</p>
-      <span className="chips">
-        {service.formats.slice(0, 3).map((f) => (
-          <span key={f} className="chip">
-            {f}
-          </span>
-        ))}
-      </span>
     </Link>
   );
 }
@@ -211,7 +206,7 @@ export function CaseCard({ study }: { study: CaseStudy }) {
         ))}
       </dl>
       <span className="label muted case-meta">
-        {study.client} · {service?.code} · {study.period}
+        {study.client} · {service?.title} · {study.period}
       </span>
     </Link>
   );
@@ -281,32 +276,12 @@ export function ScriptWall() {
   );
 }
 
-/** Side panel for an industry block: the services we run for it and who we work with. */
+/** Side panel for an industry block: a photo of the industry. */
 export function IndustryPanel({ industry }: { industry: Industry }) {
-  const list = industry.services.map((slug) => getService(slug)).filter((s): s is Service => Boolean(s));
   return (
-    <aside className="side-panel card" data-anim="blur" aria-label={`Services for ${industry.title}`}>
+    <aside className="side-panel card industry-photo" data-anim="blur" aria-hidden="true">
       <CardMedia name={industry.image} />
-      <p className="label">Services for {industry.title}</p>
-      <ul className="panel-links">
-        {list.map((s) => (
-          <li key={s.slug}>
-            <Link href={`/services/${s.slug}`} data-preview={media[s.image].src}>
-              <span className="mega-code">{s.code}</span>
-              <span>{s.title}</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <p className="label muted">Who we work with</p>
-      <ul className="tag-cloud">
-        {industry.audiences.map((a) => (
-          <li key={a} className="chip chip-accent">
-            {a}
-          </li>
-        ))}
-      </ul>
+      <p className="label">{industry.title}</p>
     </aside>
   );
 }
