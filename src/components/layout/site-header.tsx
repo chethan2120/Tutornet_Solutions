@@ -156,7 +156,6 @@ export function SiteHeader() {
               <Link href={`/industries/${i.slug}`} className="mega-card">
                 <span className="mega-code">{i.code}</span>
                 <strong>{i.title}</strong>
-                <small>{i.short}</small>
                 <span className="mega-tags">{i.tags.join(" · ")}</span>
                 <span className="mega-explore">Explore Industry →</span>
               </Link>

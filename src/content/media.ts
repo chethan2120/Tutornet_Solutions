@@ -5,9 +5,8 @@
 export type MediaKey = keyof typeof media;
 
 export const media = {
-  contributors: { src: "/images/web/contributor-group.webp", w: 1280, h: 720, alt: "A crowd of contributors with small groups highlighted, representing language teams matched to a project" },
-  speechField: { src: "/images/web/speech-courtyard.webp", w: 1280, h: 720, alt: "A man on a railway platform speaking into his phone, with his voice shown as a glowing waveform" },
-  conversation: { src: "/images/web/speech-conversation.webp", w: 1280, h: 720, alt: "Two voice waveforms side by side, one blue and one orange, representing two languages in conversation" },
+  speechField: { src: "/images/web/voice-studio.webp", w: 1600, h: 900, alt: "A speaker in headphones recording into a studio microphone, with the recording shown as a glowing waveform" },
+  conversation: { src: "/images/web/translation-hub.webp", w: 1600, h: 900, alt: "A Hindi character flowing through a translation hub into English, Japanese, Korean, Chinese, Tamil and Gujarati" },
   medical: { src: "/images/web/medical-transcription.webp", w: 1280, h: 720, alt: "Headphones beneath a glowing audio waveform, representing careful transcription" },
   annotate: { src: "/images/web/annotate-screen.webp", w: 1280, h: 720, alt: "Lines of text with one passage highlighted in orange, representing data being labelled" },
   archive: { src: "/images/web/archive-photos.webp", w: 1152, h: 864, alt: "Old printed photographs spread on a table, ready to be collected and labelled" },
@@ -19,4 +18,14 @@ export const media = {
   library: { src: "/images/web/library-aisle.webp", w: 864, h: 1152, alt: "A long library aisle lined with shelves of blue-bound volumes" },
   desk: { src: "/images/web/hero-desk.webp", w: 1280, h: 720, alt: "A quiet desk at dusk with a lamp, notebook and laptop" },
   studio: { src: "/images/web/studio-desk.webp", w: 1280, h: 720, alt: "An open notebook and laptop on a desk in low blue light" },
+  aiBrain: { src: "/images/web/ai-brain.webp", w: 1600, h: 1131, alt: "A glowing digital brain rising from an AI processor chip" },
+  hindiLearning: { src: "/images/web/hindi-learning.webp", w: 1600, h: 893, alt: "Hindi letters floating out of a laptop showing a Devanagari learning interface" },
+  sprintScope: { src: "/images/web/sprint-scope.webp", w: 1600, h: 893, alt: "A magnifying glass over a path linking reports, objectives and checklists" },
+  sprintPrepare: { src: "/images/web/sprint-prepare.webp", w: 1600, h: 891, alt: "A team on a glowing platform connected to cards in several scripts" },
+  sprintRampUp: { src: "/images/web/sprint-ramp-up.webp", w: 1600, h: 900, alt: "A learner beside a training video screen, with their mind lit up" },
+  sprintImplement: { src: "/images/web/sprint-implement.webp", w: 1600, h: 900, alt: "Streams of blue and orange light moving in parallel lanes" },
+  sprintNavigate: { src: "/images/web/sprint-navigate.webp", w: 1600, h: 813, alt: "A blue thumbs-up card beside an orange thumbs-down card, representing feedback" },
+  dataPrivacy: { src: "/images/web/data-privacy.webp", w: 1600, h: 900, alt: "A padlock over a glowing globe, linked to protected files, people and devices" },
+  largeScale: { src: "/images/web/large-scale.webp", w: 1600, h: 900, alt: "A rising bar chart with an arrow climbing upward" },
+  projectDelivery: { src: "/images/web/project-delivery.webp", w: 1600, h: 900, alt: "A blue hand and an orange hand meeting in a handshake" },
 } as const;

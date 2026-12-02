@@ -9,9 +9,9 @@ export default function NotFound() {
       <div className="container">
         <p className="label">[ Error 404 ]</p>
         <h1 className="display display-xl" data-anim="chars">
-          Lost in the <span className="accent">noise.</span>
+          Lost in the <span className="accent">noise</span>
         </h1>
-        <p className="lead">This page scattered. Everything else is still in place.</p>
+        <p className="lead">This page scattered, everything else is still in place</p>
         <div className="btn-row">
           <Link className="btn btn-cta" href="/">
             Back to home →

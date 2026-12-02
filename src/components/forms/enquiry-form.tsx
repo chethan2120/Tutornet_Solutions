@@ -42,7 +42,7 @@ export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "con
     if ((form.elements.namedItem("company_website") as HTMLInputElement | null)?.value) return;
     const phoneField = fields.find((f) => f.type === "phone");
     if (phoneField && (values[phoneField.name] ?? "").length !== 10) {
-      setError("Please enter a 10-digit phone number.");
+      setError("Please enter a 10-digit phone number");
       setStatus("error");
       (form.elements.namedItem(phoneField.name) as HTMLInputElement | null)?.focus();
       return;
@@ -65,7 +65,7 @@ export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "con
         setValues({});
         form.reset();
       } catch {
-        setError(`We couldn't send that just now. Please try again, or email ${site.email}.`);
+        setError(`We couldn’t send that just now, please try again or email ${site.email}`);
         setStatus("error");
       }
       return;
@@ -80,8 +80,8 @@ export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "con
     return (
       <div className="form-done card" role="status">
         <p className="label">Message received</p>
-        <h2>Thank you, we&apos;ll be in touch.</h2>
-        <p>Our team will get back to you shortly.</p>
+        <h2>Thank you, we&apos;ll be in touch</h2>
+        <p>Our team will get back to you shortly</p>
         <button type="button" className="btn btn-ghost" onClick={() => setStatus("idle")}>
           Send another message
         </button>
@@ -152,7 +152,7 @@ export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "con
       )}
       {status === "mailto" && (
         <p className="form-note" role="status">
-          Your email app should now be open with the message ready. Press send there to reach us at {site.email}.
+          Your email app should now be open with the message ready, press send there to reach us at {site.email}
         </p>
       )}
       <div className="form-actions">

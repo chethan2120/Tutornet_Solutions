@@ -7,7 +7,7 @@ import { EnquiryForm, type Field } from "@/components/forms/enquiry-form";
 export const metadata = pageMeta({
   title: "Contact Us | Discuss Your AI Data Project",
   description:
-    "Tell Tutornet Solutions about your speech data, multimodal data, LLM evaluation, transcription, localization or EdTech project. Based in Indore, India, serving global teams.",
+    "Tell Tutornet Solutions about your speech data, multimodal data, LLM evaluation, transcription, localization or EdTech project, based in Indore, India, serving global teams",
   path: "/contact",
 });
 
@@ -23,7 +23,7 @@ const fields: Field[] = [
     type: "textarea",
     required: true,
     rows: 6,
-    placeholder: "Languages, volume, deadline and anything else we should know.",
+    placeholder: "Languages, volume, deadline and anything else we should know",
   },
 ];
 
@@ -49,8 +49,8 @@ export default function ContactPage() {
         shape="dust"
         label="Contact"
         title="Tell us what"
-        accent="your model needs."
-        lead="Share your requirements, languages and timelines. We will come back with questions, a proposed team and a delivery plan."
+        accent="your model needs"
+        lead="Share your requirements, languages and timelines, we will come back with questions, a proposed team and a delivery plan"
         crumbs={[{ href: "/contact", label: "Contact" }]}
       />
 
@@ -89,9 +89,9 @@ export default function ContactPage() {
             </dl>
             <p className="label muted">What happens next</p>
             <ol className="next-steps">
-              <li>We agree requirements, scope and acceptance criteria with you.</li>
-              <li>We plan resources, onboard contributors and share task instructions.</li>
-              <li>A trial validation run, then production delivery, quality review and handover.</li>
+              <li>We agree requirements, scope and acceptance criteria with you</li>
+              <li>We plan resources, onboard contributors and share task instructions</li>
+              <li>A trial validation run, then production delivery, quality review and handover</li>
             </ol>
           </aside>
         </div>

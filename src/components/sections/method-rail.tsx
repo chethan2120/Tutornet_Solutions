@@ -156,8 +156,8 @@ export function MethodRail({
           ))}
           <article className="rail-panel rail-end card">
             <span className="rail-num">→</span>
-            <h3>Your project next.</h3>
-            <p className="rail-lead">Share your scope, languages and timelines, and we will plan the team around them.</p>
+            <h3>Your project next</h3>
+            <p className="rail-lead">Share your scope, languages and timelines, and we will plan the team around them</p>
             <Link className="btn btn-cta" href={contactHref}>
               Start a project <span aria-hidden="true">→</span>
             </Link>

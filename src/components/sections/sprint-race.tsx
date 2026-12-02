@@ -665,13 +665,13 @@ export function SprintRace() {
           ref={canvas}
           className="sprint-canvas"
           role="img"
-          aria-label="Animation: a digital athlete runs the SPRINT framework. At the start the project requirements and objectives appear; at checkpoint 1 contributors and teams assemble; at checkpoint 2 training and team expansion; at checkpoint 3 recording, transcription, annotation and feedback signals; at checkpoint 4 data passes quality gates where errors are identified and validated; at the finish the data elements come together as a structured dataset."
+          aria-label="Animation: a digital athlete runs the SPRINT framework, at the start the project requirements and objectives appear; at checkpoint 1 contributors and teams assemble; at checkpoint 2 training and team expansion; at checkpoint 3 recording, transcription, annotation and feedback signals; at checkpoint 4 data passes quality gates where errors are identified and validated; at the finish the data elements come together as a structured dataset"
         />
       </div>
       <ol ref={list} className="sprint-stages">
         {sprintCheckpoints.map((c, i) => (
           <li key={c.marker} style={{ ["--at" as string]: `${AT[i] * 100}%` } as React.CSSProperties}>
-            <span className="sprint-marker">{c.marker}</span>
+            <span className="sprint-marker">{c.marker} —</span>
             <span className="sprint-name">{c.name}</span>
           </li>
         ))}

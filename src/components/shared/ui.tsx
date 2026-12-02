@@ -63,7 +63,12 @@ export function PageHero({
           </nav>
         )}
         <Label>{label}</Label>
-        <h1 className="display" data-lines>
+        {/* --chars: the longest line (the accent line renders at 0.6em), used to fit each line on one row on desktop. */}
+        <h1
+          className="display"
+          data-lines
+          style={{ ["--chars" as string]: Math.max(title.length, (accent?.length ?? 0) * 0.6) } as React.CSSProperties}
+        >
           <span className="line-mask">
             <span>{title}</span>
           </span>
@@ -212,7 +217,36 @@ export function CaseCard({ study }: { study: CaseStudy }) {
   );
 }
 
-export function CtaBand({ title = "Let's talk." }: { title?: string }) {
+/** Three assurances with photos, shown at the foot of each industry page. */
+const assurances: { image: MediaKey; title: string; body: string }[] = [
+  { image: "dataPrivacy", title: "Consent & Data Confidentiality", body: "Informed contributor consent and responsible handling of client and participant data" },
+  { image: "largeScale", title: "Scalable Operations", body: "Flexible workforce deployment to support evolving project volumes and requirements" },
+  { image: "projectDelivery", title: "Reliable Project Execution", body: "Structured workflows, professional coordination and commitment to agreed timelines" },
+];
+
+export function AssuranceStrip() {
+  return (
+    <section className="section section-tight" data-shape="lattice" data-shape-scale="0.7" aria-labelledby="assurance-title">
+      <div className="container">
+        <Label>Why Tutornet</Label>
+        <h2 id="assurance-title" className="sr-only">
+          How we work with you
+        </h2>
+        <div className="feature-grid feature-grid-3" data-anim="alt">
+          {assurances.map((a) => (
+            <article key={a.title} className="card feature-card has-media" data-tilt>
+              <CardMedia name={a.image} />
+              <h3>{a.title}</h3>
+              <p>{a.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function CtaBand({ title = "Let's talk" }: { title?: string }) {
   return (
     <section className="cta-band" data-shape="dust" aria-labelledby="cta-title">
       <MarqueeLine />
@@ -223,7 +257,7 @@ export function CtaBand({ title = "Let's talk." }: { title?: string }) {
         </h2>
         <ParticleText text={title} className="cta-text" />
         <p className="lead" data-reveal>
-          Share your scope, languages and timelines. We confirm staffing, volumes and quality criteria with you before any work begins.
+          Share your scope, languages and timelines, we confirm staffing, volumes and quality criteria with you before any work begins
         </p>
         <div className="btn-row" data-anim="pop">
           <Link className="btn btn-cta" href={contactHref} data-magnetic>

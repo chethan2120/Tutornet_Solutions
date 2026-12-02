@@ -3,16 +3,18 @@ import { contactHref } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 import { caseStudies } from "@/content/case-studies";
 import { hero, languages, overview, pillars, qa, qaTiers, sprint, sprintIntro, sprintProcess, whyPrefer } from "@/content/home-data";
-import { CaseCard, CtaBand, Label, Marquee, Media, ScriptWall, SectionHead } from "@/components/shared/ui";
+import { CaseCard, CtaBand, Label, Marquee, ScriptWall, SectionHead } from "@/components/shared/ui";
 import { MethodRail } from "@/components/sections/method-rail";
 import { SprintRace } from "@/components/sections/sprint-race";
 import { ProblemCloud } from "@/components/sections/problem-cloud";
 import { StackCards } from "@/components/sections/stack-cards";
+import { FaqSection } from "@/components/sections/faq-section";
+import { faqs } from "@/content/faq";
 
 export const metadata = pageMeta({
   title: "Tutornet Solutions | AI/ML, Localization & EdTech",
   description:
-    "An India-based technology company delivering multilingual data collection, language solutions, and content operations. Serving Global Businesses since 2020.",
+    "An India-based technology company delivering multilingual data collection, language solutions, and content operations, serving Global Businesses since 2020",
   path: "",
 });
 
@@ -26,7 +28,12 @@ export default function HomePage() {
             <span className="pulse" aria-hidden="true" />
             <span data-anim="scramble">{hero.kicker}</span>
           </p>
-          <h1 className="display display-xl hero-title" data-anim="chars" aria-label={[...hero.lines, hero.accent].join(" ")}>
+          <h1
+            className="display display-xl hero-title"
+            data-anim="chars"
+            aria-label={[...hero.lines, hero.accent].join(" ")}
+            style={{ ["--chars" as string]: Math.max(...[...hero.lines, hero.accent].map((l) => l.length)) } as React.CSSProperties}
+          >
             {hero.lines.map((l) => (
               <span key={l}>
                 {l}
@@ -55,9 +62,6 @@ export default function HomePage() {
             ))}
           </p>
         </div>
-        <div className="scroll-cue" aria-hidden="true">
-          <span>scroll</span>
-        </div>
       </section>
 
       <Marquee items={languages} />
@@ -74,7 +78,6 @@ export default function HomePage() {
             }
             lead={overview.lead}
           />
-          <Media name="contributors" className="overview-media" sizes="(max-width: 960px) 100vw, 880px" />
           <div className="feature-grid feature-grid-3" data-anim="tilt">
             {pillars.map((p) => (
               <article key={p.code} className="card feature-card" data-tilt>
@@ -109,7 +112,7 @@ export default function HomePage() {
 
       {/* SPRINT detailed process: pinned on desktop; the steps slide in sideways. */}
       <MethodRail
-        steps={sprint.map((s, i) => ({ ...s, image: (["desk", "contributors", "lesson", "annotate", "evaluation", "quality"] as const)[i] }))}
+        steps={sprint.map((s, i) => ({ ...s, image: (["sprintScope", "sprintPrepare", "sprintRampUp", "sprintImplement", "sprintNavigate", "quality"] as const)[i] }))}
         label={sprintProcess.label}
         letters={sprintProcess.letters}
         title={sprintProcess.title}
@@ -158,7 +161,7 @@ export default function HomePage() {
               label="Case studies"
               title={
                 <>
-                  Real projects. <span className="accent">Measurable change.</span>
+                  Real projects <span className="accent">Measurable change</span>
                 </>
               }
             />
@@ -181,7 +184,7 @@ export default function HomePage() {
           <div>
             <Label>Who we work with</Label>
             <h2 id="built-for" className="h2" data-anim="words">
-              Global teams building <span className="accent">for every language.</span>
+              Global teams building <span className="accent">for every language</span>
             </h2>
             <ul className="tag-cloud" data-anim="pop">
               {[
@@ -203,6 +206,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* FAQ: all three industry FAQ sets, switched by tabs. Each industry page carries its own set (and the FAQ structured data). */}
+      <FaqSection groups={faqs} />
 
       <CtaBand />
     </>

@@ -26,15 +26,15 @@ export const industries: Industry[] = [
     slug: "ai-ml",
     code: "01",
     title: "AI/ML",
-    short: "AI technologies, intelligent systems and machine learning solutions for evolving business needs.",
+    short: "AI technologies, intelligent systems and machine learning solutions for evolving business needs",
     tags: ["Generative AI", "Agentic AI", "Physical AI", "Creative AI", "Computer Vision", "Speech & Conversational AI", "NLP", "Multimodal AI"],
     shape: "network",
-    image: "evaluation",
+    image: "aiBrain",
     hero: {
       label: "AI / ML",
       title: "Powering AI Innovation Through",
       accent: "Data, Language & Human Intelligence",
-      lead: "We support AI and machine learning development through high-quality data collection, annotation, linguistic expertise and human-led evaluation across emerging AI technologies.",
+      lead: "We support AI and machine learning development through high-quality data collection, annotation, linguistic expertise and human-led evaluation across emerging AI technologies",
       explore: { label: "Explore Our Capabilities", href: "#technologies" },
     },
   },
@@ -42,7 +42,7 @@ export const industries: Industry[] = [
     slug: "localization",
     code: "02",
     title: "Localization",
-    short: "Language-driven solutions enabling businesses and AI systems to work across languages, cultures and regions.",
+    short: "Language-driven solutions enabling businesses and AI systems to work across languages, cultures and regions",
     tags: [
       "Multilingual AI Solutions",
       "Content Localization",
@@ -59,23 +59,23 @@ export const industries: Industry[] = [
       label: "Localization",
       title: "Localization &",
       accent: "Multilingual Language Solutions",
-      lead: "We help businesses and AI teams adapt content, speech and language data for diverse linguistic and regional audiences. From content localization to multilingual AI data and linguistic evaluation, we support language solutions across Indian and global markets.",
-      explore: { label: "Explore Our Language Capabilities", href: "#capabilities" },
+      lead: "We help businesses and AI teams adapt content, speech and language data for diverse linguistic and regional audiences, from content localization to multilingual AI data and linguistic evaluation, we support language solutions across Indian and global markets",
+      explore: { label: "Explore Our Language Capabilities", href: "#languages" },
     },
   },
   {
     slug: "edtech",
     code: "03",
     title: "EdTech",
-    short: "Digital education solutions supporting learning, academic content development and technology-enabled education.",
+    short: "Digital education solutions supporting learning, academic content development and technology-enabled education",
     tags: ["Digital Learning", "Textbook Solutions", "Live Doubt Solving", "Curriculum Development", "Educational Content", "AI-Based Learning Support"],
     shape: "helix",
-    image: "textbooks",
+    image: "hindiLearning",
     hero: {
       label: "EdTech",
       title: "Educational Content &",
       accent: "EdTech Solutions",
-      lead: "We support educational institutions, EdTech platforms and learning providers with structured educational content, academic solutions and digital learning resources. From curriculum development to interactive learning materials, we help make education more accessible, engaging and effective.",
+      lead: "We support educational institutions, EdTech platforms and learning providers with structured educational content, academic solutions and digital learning resources, from curriculum development to interactive learning materials, we help make education more accessible, engaging and effective",
       explore: { label: "Explore Our Services", href: "#edtech-services" },
     },
   },
@@ -91,7 +91,7 @@ export const aiTechnologies = [
   {
     name: "Generative AI",
     subtitle: "Creating New Content Through AI",
-    body: "Generative AI enables machines to create new content such as text, images, audio and videos based on learned patterns and user instructions. It powers applications that generate, transform and improve digital content.",
+    body: "Generative AI enables machines to create new content such as text, images, audio and videos based on learned patterns and user instructions, it powers applications that generate, transform and improve digital content",
     uses: [
       "Text and content generation",
       "AI image and video generation",
@@ -114,7 +114,7 @@ export const aiTechnologies = [
   {
     name: "Agentic AI",
     subtitle: "Autonomous Decision-Making & Task Execution",
-    body: "Agentic AI refers to intelligent systems that can plan, make decisions and execute multiple tasks to achieve specific objectives. These systems can interpret instructions, evaluate outcomes and adapt their actions with limited human intervention.",
+    body: "Agentic AI refers to intelligent systems that can plan, make decisions and execute multiple tasks to achieve specific objectives, these systems can interpret instructions, evaluate outcomes and adapt their actions with limited human intervention",
     uses: [
       "Autonomous AI agents",
       "Business workflow automation",
@@ -136,7 +136,7 @@ export const aiTechnologies = [
   {
     name: "Physical AI",
     subtitle: "AI Systems Interacting with the Physical World",
-    body: "Physical AI enables machines and devices to interpret their surroundings and respond to real-world situations. It uses visual and other data inputs to support intelligent actions in robotics, autonomous systems and industrial environments.",
+    body: "Physical AI enables machines and devices to interpret their surroundings and respond to real-world situations, it uses visual and other data inputs to support intelligent actions in robotics, autonomous systems and industrial environments",
     uses: [
       "Robotics and intelligent machines",
       "Autonomous vehicles",
@@ -160,7 +160,7 @@ export const aiTechnologies = [
   {
     name: "Creative AI",
     subtitle: "AI-Powered Creative Content Production",
-    body: "Creative AI uses artificial intelligence to generate, modify and enhance digital content. It supports creative processes across visual design, text, audio and video production.",
+    body: "Creative AI uses artificial intelligence to generate, modify and enhance digital content, it supports creative processes across visual design, text, audio and video production",
     uses: [
       "AI-powered graphic design",
       "Image and visual content generation",
@@ -182,7 +182,7 @@ export const aiTechnologies = [
   {
     name: "Computer Vision",
     subtitle: "Enabling Machines to Understand Visual Information",
-    body: "Computer Vision enables AI systems to interpret and analyze images and videos. It helps machines identify objects, recognize patterns, classify visual information and understand activities within video content.",
+    body: "Computer Vision enables AI systems to interpret and analyze images and videos, it helps machines identify objects, recognize patterns, classify visual information and understand activities within video content",
     uses: [
       "Image classification",
       "Object detection",
@@ -204,7 +204,7 @@ export const aiTechnologies = [
   {
     name: "Speech & Conversational AI",
     subtitle: "Enabling Natural Human-Machine Communication",
-    body: "Speech and Conversational AI enables machines to process spoken language and interact with users through natural conversations. It supports voice recognition, speech generation and multilingual conversational applications.",
+    body: "Speech and Conversational AI enables machines to process spoken language and interact with users through natural conversations, it supports voice recognition, speech generation and multilingual conversational applications",
     uses: [
       "Automatic Speech Recognition (ASR)",
       "Text-to-Speech (TTS)",
@@ -227,7 +227,7 @@ export const aiTechnologies = [
   {
     name: "NLP (Natural Language Processing)",
     subtitle: "Helping Machines Understand Human Language",
-    body: "NLP enables computers to understand, interpret and process human language in written and spoken forms. It helps AI systems identify language patterns, extract information and understand the context of text.",
+    body: "NLP enables computers to understand, interpret and process human language in written and spoken forms, it helps AI systems identify language patterns, extract information and understand the context of text",
     uses: [
       "Text classification",
       "Sentiment analysis",
@@ -250,7 +250,7 @@ export const aiTechnologies = [
   {
     name: "Multimodal AI",
     subtitle: "Understanding Multiple Data Formats Together",
-    body: "Multimodal AI processes and connects different types of information, including text, images, audio and video. It enables AI systems to understand relationships between multiple data formats and interpret information in a broader context.",
+    body: "Multimodal AI processes and connects different types of information, including text, images, audio and video, it enables AI systems to understand relationships between multiple data formats and interpret information in a broader context",
     uses: [
       "Image-text understanding",
       "Audio-video understanding",
@@ -286,9 +286,9 @@ export const aiTechnologyList = [
 /* ------------------------------------------------------------ Localization */
 
 export const localizationLanguages = {
-  label: "Languages We Support",
+  label: "Our Language Capabilities",
   title: "Connecting Languages, Cultures & Markets",
-  lead: "We support multilingual projects across Indian and international languages, helping businesses localize content, collect language data and deliver linguistically accurate experiences for diverse audiences.",
+  lead: "We support multilingual projects across Indian and international languages, helping businesses localize content, collect language data and deliver linguistically accurate experiences for diverse audiences",
   indian: [
     "Hindi", "Bengali", "Kannada", "Dogri", "Bhojpuri", "Punjabi", "Odia", "Malayalam", "Konkani", "Chhattisgarhi", "Urdu",
     "Assamese", "Kashmiri", "Manipuri (Meitei)", "Haryanvi", "Gujarati", "Tamil", "Sindhi", "Nepali", "Maithili", "Marathi",
@@ -299,50 +299,50 @@ export const localizationLanguages = {
     "Japanese", "Korean", "Thai", "Vietnamese", "Indonesian", "Malay", "Bangladeshi", "Arabic", "Turkish", "Persian (Farsi)",
     "Hebrew", "Nepali",
   ],
-  note: "Language availability, dialect coverage and resource capacity are confirmed for each project.",
-  more: "Other languages on Request.",
+  note: "Language availability, dialect coverage and resource capacity are confirmed for each project",
+  more: "Other languages on Request",
 };
 
 export const localizationServices = [
   {
     title: "Translation & Transliteration",
-    body: "Translation of documents, websites, applications and digital content across Indian and international languages, along with script conversion while preserving the original meaning, tone and pronunciation.",
+    body: "Translation of documents, websites, applications and digital content across Indian and international languages, along with script conversion while preserving the original meaning, tone and pronunciation",
   },
   {
     title: "Transcription",
-    body: "Conversion of audio and video recordings into accurate written text across different languages, dialects and regional variations.",
+    body: "Conversion of audio and video recordings into accurate written text across different languages, dialects and regional variations",
   },
   {
     title: "Accessibility & Alt Text",
-    body: "Creating descriptive alt text for images, graphics, charts and other visual content to improve accessibility for screen-reader users and visually impaired audiences.",
+    body: "Creating descriptive alt text for images, graphics, charts and other visual content to improve accessibility for screen-reader users and visually impaired audiences",
   },
   {
     title: "Content Localization",
-    body: "Adapting websites, applications, documents and marketing materials to suit the language, cultural context and preferences of target audiences.",
+    body: "Adapting websites, applications, documents and marketing materials to suit the language, cultural context and preferences of target audiences",
   },
   {
     title: "Multimedia Localization",
-    body: "Adapting audio, video and other multimedia content for different languages and regional audiences.",
+    body: "Adapting audio, video and other multimedia content for different languages and regional audiences",
   },
   {
     title: "Subtitling & Captioning",
-    body: "Creating, translating and synchronizing subtitles and captions for videos, films, advertisements and educational content.",
+    body: "Creating, translating and synchronizing subtitles and captions for videos, films, advertisements and educational content",
   },
   {
     title: "Voice-Over & Dubbing",
-    body: "Providing multilingual voice recordings and dubbing for videos, advertisements, films, e-learning and other digital media.",
+    body: "Providing multilingual voice recordings and dubbing for videos, advertisements, films, e-learning and other digital media",
   },
   {
     title: "Linguistic Quality Assurance (LQA)",
-    body: "Reviewing translated and localized content for linguistic accuracy, grammar, terminology, consistency and cultural relevance.",
+    body: "Reviewing translated and localized content for linguistic accuracy, grammar, terminology, consistency and cultural relevance",
   },
   {
     title: "Proofreading & Copy Editing",
-    body: "Reviewing and refining written content to improve grammar, spelling, readability, clarity and language consistency.",
+    body: "Reviewing and refining written content to improve grammar, spelling, readability, clarity and language consistency",
   },
   {
     title: "Regional Language & Dialect Localization",
-    body: "Adapting content to regional languages, dialects, local expressions and cultural preferences for better audience understanding.",
+    body: "Adapting content to regional languages, dialects, local expressions and cultural preferences for better audience understanding",
   },
 ];
 
@@ -365,52 +365,52 @@ export const edtechFocus: EdtechFocus[] = ["Academic content", "Digital learning
 export const edtechServices: { title: string; body: string; focus: EdtechFocus }[] = [
   {
     title: "Textbook Solutions",
-    body: "Developing accurate, structured and easy-to-understand solutions for textbook exercises, academic questions and subject-specific problems across different educational levels.",
+    body: "Developing accurate, structured and easy-to-understand solutions for textbook exercises, academic questions and subject-specific problems across different educational levels",
     focus: "Academic content",
   },
   {
     title: "Live Doubt Solving",
-    body: "Providing real-time academic assistance through qualified subject experts who help students understand concepts, resolve questions and work through problems.",
+    body: "Providing real-time academic assistance through qualified subject experts who help students understand concepts, resolve questions and work through problems",
     focus: "Digital learning",
   },
   {
     title: "Curriculum Development",
-    body: "Designing structured curricula, lesson plans and learning frameworks aligned with academic objectives, subject requirements and defined learning outcomes.",
+    body: "Designing structured curricula, lesson plans and learning frameworks aligned with academic objectives, subject requirements and defined learning outcomes",
     focus: "Academic content",
   },
   {
     title: "SEO-Optimized Educational Content",
-    body: "Creating informative, search-friendly educational articles, subject explanations, study guides and academic resources designed for online learning platforms.",
+    body: "Creating informative, search-friendly educational articles, subject explanations, study guides and academic resources designed for online learning platforms",
     focus: "Digital learning",
   },
   {
     title: "Video Solutions",
-    body: "Developing step-by-step video explanations and subject-based learning content to simplify complex concepts and improve student understanding.",
+    body: "Developing step-by-step video explanations and subject-based learning content to simplify complex concepts and improve student understanding",
     focus: "Digital learning",
   },
   {
     title: "Learning Material Development",
-    body: "Creating structured study materials, notes, worksheets, chapter summaries, presentations and supplementary resources for different learning needs.",
+    body: "Creating structured study materials, notes, worksheets, chapter summaries, presentations and supplementary resources for different learning needs",
     focus: "Academic content",
   },
   {
     title: "Scoring",
-    body: "Rubric-based evaluation of written, spoken, and video responses across multiple subjects, with expert scoring and actionable student feedback.",
+    body: "Rubric-based evaluation of written, spoken, and video responses across multiple subjects, with expert scoring and actionable student feedback",
     focus: "Assessments",
   },
   {
     title: "Question Bank & Assessment Development",
-    body: "Creating organized question banks, quizzes, tests and assessments to evaluate subject knowledge, learning progress and academic performance.",
+    body: "Creating organized question banks, quizzes, tests and assessments to evaluate subject knowledge, learning progress and academic performance",
     focus: "Assessments",
   },
   {
     title: "Copy Editing & Proofreading",
-    body: "Reviewing educational content for grammar, spelling, clarity, factual consistency, formatting and overall readability.",
+    body: "Reviewing educational content for grammar, spelling, clarity, factual consistency, formatting and overall readability",
     focus: "Academic content",
   },
   {
     title: "E-Learning Content Development",
-    body: "Developing digital learning content, instructional materials, course modules and structured resources for online education and digital learning platforms.",
+    body: "Developing digital learning content, instructional materials, course modules and structured resources for online education and digital learning platforms",
     focus: "Digital learning",
   },
 ];
@@ -427,33 +427,33 @@ export const edtechAudiences = [
 export const edtechWhy = [
   {
     title: "Qualified Teachers & Subject Matter Experts",
-    body: "Our team includes well-qualified teachers, subject matter experts and PhD scholars with expertise across diverse academic disciplines and educational levels.",
+    body: "Our team includes well-qualified teachers, subject matter experts and PhD scholars with expertise across diverse academic disciplines and educational levels",
   },
   {
     title: "From Kindergarten to Research-Level Content",
-    body: "We develop educational content across the entire learning spectrum, from kindergarten and school-level education to higher education, postgraduate and research-level requirements.",
+    body: "We develop educational content across the entire learning spectrum, from kindergarten and school-level education to higher education, postgraduate and research-level requirements",
   },
   {
     title: "Experience with Global clients",
-    body: "We bring experience working with leading global unicorns and established companies, supporting large-scale educational content and learning projects.",
+    body: "We bring experience working with leading global unicorns and established companies, supporting large-scale educational content and learning projects",
   },
   {
     title: "Professional Instructional Design Team",
-    body: "Our team includes experienced instructional designers, curriculum developers and educational content professionals who create structured and effective learning experiences.",
+    body: "Our team includes experienced instructional designers, curriculum developers and educational content professionals who create structured and effective learning experiences",
   },
   {
     title: "Multi-Level Quality Checks",
-    body: "Every content deliverable goes through a structured quality review process to check subject accuracy, language, clarity, consistency and adherence to project requirements before delivery.",
+    body: "Every content deliverable goes through a structured quality review process to check subject accuracy, language, clarity, consistency and adherence to project requirements before delivery",
   },
   {
     title: "Scalable Content Development",
-    body: "We handle educational content projects across different subjects, formats, academic levels and volumes while maintaining defined quality standards.",
+    body: "We handle educational content projects across different subjects, formats, academic levels and volumes while maintaining defined quality standards",
   },
 ];
 
 export const edtechSubjects = {
   title: "Subjects We Cover",
-  lead: "Academic content development across key school, competitive examination and higher education subjects.",
+  lead: "Academic content development across key school, competitive examination and higher education subjects",
   items: [
     { name: "Mathematics", topics: "Arithmetic, Algebra, Geometry, Calculus, Statistics, Probability" },
     { name: "Science", topics: "Physics, Chemistry, Biology, Botany, Zoology, Environmental Science" },

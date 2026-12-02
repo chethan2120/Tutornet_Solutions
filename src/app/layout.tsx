@@ -7,7 +7,6 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { MotionProvider } from "@/components/layout/motion-provider";
 import { Preloader } from "@/components/layout/preloader";
 import { Cursor } from "@/components/layout/cursor";
-import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
 import { HoverPreview } from "@/components/layout/hover-preview";
 import { ParticleStage } from "@/components/particles/particle-stage";
 import { ParticleMotifs } from "@/components/particles/particle-motifs";
@@ -71,7 +70,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
-        <WhatsAppFloat />
         <HoverPreview />
       </body>
     </html>

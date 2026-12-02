@@ -6,7 +6,7 @@ import { CtaBand, IndustryPanel, JsonLd, PageHero, breadcrumbLd } from "@/compon
 export const metadata = pageMeta({
   title: "Industries: AI/ML, Localization & EdTech",
   description:
-    "AI technologies and machine learning solutions, language-driven localization across languages, cultures and regions, and digital education solutions from Tutornet Solutions.",
+    "AI technologies and machine learning solutions, language-driven localization across languages, cultures and regions, and digital education solutions from Tutornet Solutions",
   path: "/industries",
 });
 
@@ -18,8 +18,8 @@ export default function IndustriesPage() {
         shape="clusters"
         shapeScale={0.9}
         label="Industries"
-        title="Three industries."
-        accent="One careful team."
+        title="Three industries"
+        accent="One careful team"
         lead="AI/ML · Localization · EdTech"
         crumbs={[{ href: "/industries", label: "Industries" }]}
       />

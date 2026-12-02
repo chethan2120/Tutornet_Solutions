@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { site, whatsappHref } from "@/config/site";
-import { serviceGroups } from "@/content/services";
+import { serviceGroups, services } from "@/content/services";
 import { industries } from "@/content/industries";
 
 export function SiteFooter() {
@@ -13,7 +13,7 @@ export function SiteFooter() {
             <Link href="/" className="brand brand-lg" aria-label={`${site.name} home`}>
               <Image src={site.logoStacked} alt={site.name} width={560} height={411} />
             </Link>
-            <p>{site.tagline}. Training, evaluation and localization data, built by experts and native speakers in India.</p>
+            <p>{site.tagline}, training, evaluation and localization data, built by experts and native speakers in India</p>
             <p className="label">{site.city} · HQ</p>
           </div>
           <nav aria-label="Services">
@@ -24,6 +24,13 @@ export function SiteFooter() {
                   <Link href={`/services#${g.id}`}>{g.name}</Link>
                 </li>
               ))}
+              {services
+                .filter((s) => ["data-collection", "ai-training-evaluation", "multimedia-localization"].includes(s.slug))
+                .map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`/services/${s.slug}`}>{s.title}</Link>
+                  </li>
+                ))}
               <li>
                 <Link href="/services">All services →</Link>
               </li>
@@ -42,6 +49,9 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/careers">Careers</Link>
+              </li>
+              <li>
+                <Link href="/#faq">FAQ</Link>
               </li>
             </ul>
           </nav>
@@ -70,7 +80,7 @@ export function SiteFooter() {
         </div>
         <div className="container footer-base">
           <span>
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
+            © {new Date().getFullYear()} {site.name} · All rights reserved
           </span>
           <span>
             Design and Developed By{" "}

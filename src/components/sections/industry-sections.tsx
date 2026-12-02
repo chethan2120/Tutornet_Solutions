@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   aiTechnologies,
   aiTechnologyList,
@@ -12,8 +11,8 @@ import {
   localizationServices,
   type EdtechFocus,
 } from "@/content/industries";
-import { media } from "@/content/media";
 import { Label, SectionHead } from "@/components/shared/ui";
+import { ParticleBrain } from "@/components/particles/particle-brain";
 
 const slugify = (s: string) =>
   s
@@ -122,7 +121,7 @@ export function LocalizationSections() {
 
       <section className="section" id="capabilities" data-shape="wave" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="cap-title">
         <div className="container">
-          <SectionHead label="Localization" title={<span id="cap-title">Our Language Capabilities</span>} />
+          <SectionHead label="Localization" title={<span id="cap-title">Our Services</span>} />
           <ol className="num-grid" data-anim="tilt">
             {localizationServices.map((s, i) => (
               <li key={s.title} className="card num-card" data-tilt>
@@ -144,7 +143,6 @@ const focusClass = (f: EdtechFocus) => `focus-${slugify(f)}`;
 
 /** Stat cards that float around a study scene, like the reference illustration. */
 export function EdtechFloat() {
-  const m = media.tutoring;
   // Symbol and where it drifts, as % from the left and top of the stage.
   const symbols: [string, number, number][] = [
     ["π", 30, 12],
@@ -167,8 +165,8 @@ export function EdtechFloat() {
               </li>
             ))}
           </ul>
-          <figure className="ef-scene">
-            <Image src={m.src} alt={m.alt} width={m.w} height={m.h} sizes="(max-width: 760px) 80vw, 420px" priority />
+          <figure className="ef-scene" role="img" aria-label="A glowing network of particles shaped like a brain, wired into circuit lines">
+            <ParticleBrain />
           </figure>
           <dl className="ef-cards">
             {edtechStats.map((s, i) => (

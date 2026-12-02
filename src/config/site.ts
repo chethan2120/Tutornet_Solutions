@@ -5,7 +5,7 @@ export const site = {
   url: "https://tutornetsolution.com",
   tagline: "Multilingual AI data, localization and EdTech services",
   description:
-    "Tutornet Solutions Private Limited is an India-based registered venture helping global teams with multilingual AI data collection, LLM evaluation, transcription, localization and EdTech content across 25 Indian languages.",
+    "Tutornet Solutions Private Limited is an India-based registered venture helping global teams with multilingual AI data collection, LLM evaluation, transcription, localization and EdTech content across 25 Indian languages",
   email: "contact@tutornetsolution.com",
   phone: "+91 9111022958",
   phoneHref: "tel:+919111022958",
@@ -20,7 +20,7 @@ export const site = {
 
 export const contactHref = "/contact";
 
-export function whatsappHref(message = "Hi Tutornet, I'd like to know more about your services.") {
+export function whatsappHref(message = "Hi Tutornet, I'd like to know more about your services") {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 

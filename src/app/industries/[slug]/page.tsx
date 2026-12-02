@@ -3,9 +3,13 @@ import { notFound } from "next/navigation";
 import { contactHref } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 import { getIndustry, industries } from "@/content/industries";
-import { CtaBand, JsonLd, Label, MediaBand, PageHero, breadcrumbLd } from "@/components/shared/ui";
+import { ParticleWorld } from "@/components/particles/particle-world";
+import { ParticleChip } from "@/components/particles/particle-chip";
+import { AssuranceStrip, CtaBand, JsonLd, Label, MediaBand, PageHero, breadcrumbLd } from "@/components/shared/ui";
 import { AiMlSections, EdtechFloat, EdtechSections, LocalizationSections } from "@/components/sections/industry-sections";
 import { media } from "@/content/media";
+import { getFaqGroup } from "@/content/faq";
+import { FaqSection } from "@/components/sections/faq-section";
 
 export const dynamicParams = false;
 
@@ -29,6 +33,7 @@ export default async function IndustryPage(props: PageProps<"/industries/[slug]"
   const ind = getIndustry(slug);
   if (!ind) notFound();
   const others = industries.filter((o) => o.slug !== ind.slug);
+  const faq = getFaqGroup(ind.slug);
 
   return (
     <>
@@ -54,11 +59,41 @@ export default async function IndustryPage(props: PageProps<"/industries/[slug]"
         </div>
       </PageHero>
 
-      {ind.slug === "edtech" ? <EdtechFloat /> : <MediaBand name={ind.image} />}
+      {ind.slug === "edtech" ? (
+        <EdtechFloat />
+      ) : ind.slug === "localization" ? (
+        <section className="media-band" aria-label="A glowing world map with language links arcing from Indore to cities worldwide">
+          <div className="container">
+            <figure className="media world-map" role="img" aria-label="A glowing world map with language links arcing from Indore to cities worldwide">
+              <ParticleWorld />
+            </figure>
+          </div>
+        </section>
+      ) : ind.slug === "ai-ml" ? (
+        <section className="media-band" aria-label="A glowing AI processor chip with circuit traces carrying light pulses">
+          <div className="container">
+            <figure className="media world-map" role="img" aria-label="A glowing AI processor chip with circuit traces carrying light pulses">
+              <ParticleChip />
+            </figure>
+          </div>
+        </section>
+      ) : (
+        <MediaBand name={ind.image} />
+      )}
 
       {ind.slug === "ai-ml" && <AiMlSections />}
       {ind.slug === "localization" && <LocalizationSections />}
       {ind.slug === "edtech" && <EdtechSections />}
+
+      {faq && (
+        <FaqSection
+          groups={[faq]}
+          title={faq.group}
+          accent="FAQs"
+          lead={`Common questions about our ${faq.group} work. Can't find yours? Get in touch and we'll answer it directly`}
+          structuredData
+        />
+      )}
 
       <section className="section section-tight" data-shape="clusters" data-shape-scale="0.7" aria-labelledby="other">
         <div className="container">
@@ -82,6 +117,8 @@ export default async function IndustryPage(props: PageProps<"/industries/[slug]"
           </ul>
         </div>
       </section>
+
+      <AssuranceStrip />
 
       <CtaBand />
     </>

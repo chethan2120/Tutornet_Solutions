@@ -35,3 +35,5 @@
 - Added 14 optimised WebP photos (excluding the 7 requested) via a central media registry.
 - Added photo cards, detail-page photo bands, scroll clip/parallax reveals and process/framework card photos.
 - Added a cursor-following photo preview on service, industry and panel rows.
+- Added FAQ from the content Google Doc: AI/ML (8), Localization (6), EdTech (8). Homepage shows all three with tabs; each industry page shows its own set with FAQPage JSON-LD. Footer links to the homepage FAQ.
+- Added 12 images from the client Drive folder as optimised WebP: SPRINT step photos (S–N) on the homepage, new speech, translation, AI brain and Hindi-learning photos, and a Data privacy / Large scale / Project delivery photo strip above the CTA on every industry page.

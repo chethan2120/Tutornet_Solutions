@@ -8,7 +8,7 @@ import { media } from "@/content/media";
 export const metadata = pageMeta({
   title: "Services: AI Data Solutions, Language & Localization, Domain Specific, EdTech & Operations",
   description:
-    "Data collection, data annotation & processing, AI training & evaluation, OTS datasets, language & linguistic services, multimedia localization, healthcare & medical, BFSI, telecommunications, e-learning solutions and business process outsourcing.",
+    "Data collection, data annotation & processing, AI training & evaluation, OTS datasets, language & linguistic services, multimedia localization, healthcare & medical, BFSI, telecommunications, e-learning solutions and business process outsourcing",
   path: "/services",
 });
 
@@ -20,7 +20,7 @@ export default function ServicesPage() {
         shape="helix"
         label="Services"
         title="Services for AI data"
-        accent="and language projects."
+        accent="and language projects"
         lead="AI Data Solutions · Language & Localization · Domain Specific · EdTech & Operations"
         crumbs={[{ href: "/services", label: "Services" }]}
       />
