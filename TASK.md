@@ -41,3 +41,5 @@
 - Removed the animated full-stop dot from the end of headings (What brings teams to us, SPRINT framework).
 - Filled the empty space in the three QA tier cards: 'What we check' chips, a Reviewed by / Next footer and a 3-step progress bar, all drawn from each tier's own description.
 - Shrank the 25 / 22 language counts on the Localization page and lined them up with their card labels.
+- Service pages: added the Google Doc content for Data Collection (What We Collect tabs, Specialized Project Areas scroller, Delivery at Scale, Sample Outputs tabs, service SPRINT steps) and Data Annotation & Processing (intro, Core Annotation Capabilities, Specialized Annotation Projects, raw/annotated output with records table, service SPRINT steps).
+- Industry page footer cards now use the doc's wording (Large-Scale Execution, Responsible Data Handling, Structured Project Delivery) with smaller images.

@@ -540,6 +540,7 @@ html.js [data-reveal] { opacity: 0; }
 .stat-row dd { font-family: var(--font-display); font-size: var(--step-2); font-weight: 700; letter-spacing: -0.04em; }
 .stat-row-xl { max-width: none; margin-top: 0; }
 .stat-row-xl > div { padding: 2rem 1.6rem; }
+.stat-row-xl dd { white-space: nowrap; }
 .stat-row-xl dd { font-size: var(--step-3); background: linear-gradient(180deg, var(--ink), var(--ice)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* ---------- Section heads ---------- */
@@ -1544,3 +1545,107 @@ a.card:hover .card-media img, a.card:focus-visible .card-media img { transform: 
   .faq-num { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .faq-item[open] .faq-a, .faq-panel:not([hidden]) { animation: none; } .faq-icon { transition: none; } }
+
+/* ---------- Service page detail sections ---------- */
+.svc-subhead { margin-top: var(--space-5); font-family: var(--font-display); font-size: var(--step-2); font-weight: 700; letter-spacing: -0.04em; }
+.svc-tabs-card { margin-top: var(--space-4); padding: var(--space-3); }
+.svc-tablist { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
+.svc-panel { padding-top: var(--space-3); animation: svc-in 0.45s var(--ease); }
+@keyframes svc-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.collect-panel { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-4); align-items: start; }
+.collect-panel h3, .sample-head h3 { font-family: var(--font-display); font-size: var(--step-2); font-weight: 700; letter-spacing: -0.04em; margin-bottom: 0.6rem; }
+.collect-panel .label { margin-bottom: 0.9rem; }
+.collect-panel .tick-list { font-size: 1rem; gap: 0.75rem; }
+.sample-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.sample-head h3 { margin-bottom: 0; }
+.sample-panel > .muted { margin-top: 0.4rem; }
+.sample-lines { display: grid; gap: 0.7rem; margin-top: var(--space-3); }
+.sample-lines > div { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: 1rem; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.sample-lines dt { font-family: var(--font-display); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--accent); }
+.sample-lines dd { color: var(--ink); }
+
+/* Capability cards */
+.cap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: var(--space-3); }
+.cap-card { display: flex; flex-direction: column; gap: 0.5rem; padding: 0 1.4rem 1.4rem; overflow: hidden; }
+.cap-card h3 { font-size: var(--step-1); }
+.cap-art { display: block; margin: 0 -1.4rem 0.6rem; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.cap-examples { margin-top: auto; padding-top: 0.8rem; border-top: 1px dashed var(--line); font-size: 0.86rem; color: var(--ink); }
+.cap-examples .label { display: block; margin-bottom: 0.3rem; color: var(--accent); }
+@media (max-width: 1100px) { .cap-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .cap-grid { grid-template-columns: 1fr; } }
+
+/* Horizontal scroll cards */
+.hscroll {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, calc((100% - 3rem) / 3.3)); gap: 1rem;
+  margin-top: var(--space-4); padding-bottom: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: var(--accent) transparent;
+}
+.hscroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.hscroll-card { scroll-snap-align: start; display: flex; flex-direction: column; gap: 0.35rem; padding: 0 1.4rem 1.4rem; overflow: hidden; }
+.hscroll-card h3 { font-size: var(--step-1); }
+.hscroll-art { display: block; margin: 0 -1.4rem 0.8rem; aspect-ratio: 16 / 10; border-bottom: 1px solid var(--line); background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%); }
+.hscroll-art .service-art, .cap-art .service-art { display: block; width: 100%; height: 100%; }
+@media (max-width: 640px) { .hscroll { grid-auto-columns: 82%; } }
+
+/* Service page illustrations */
+.service-art { overflow: visible; }
+.service-art * { vector-effect: non-scaling-stroke; }
+.service-art .s-line, .service-art .s-acc, .service-art .s-ice, .service-art .s-ok, .service-art .s-warn { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.service-art .s-line { stroke: var(--line-strong); }
+.service-art .s-acc { stroke: var(--accent); }
+.service-art .s-ice { stroke: var(--ice); }
+.service-art .s-ok { stroke: var(--ok); stroke-width: 2.2; }
+.service-art .s-warn { stroke: var(--danger); stroke-width: 2.2; }
+.service-art .dash { stroke-dasharray: 5 5; }
+.service-art .glow { stroke-width: 2.4; filter: drop-shadow(0 0 4px var(--accent)); }
+.service-art .f-acc { fill: var(--accent); }
+.service-art .f-ice { fill: var(--ice); }
+.service-art .f-brand { fill: var(--brand); }
+.service-art .f-dim { fill: var(--line-strong); }
+.service-art .f-panel { fill: var(--panel-solid); }
+.service-art .f-soft, .service-art .f-acc-soft { fill: color-mix(in srgb, var(--accent) 22%, transparent); }
+.service-art .f-ice-soft { fill: color-mix(in srgb, var(--ice) 26%, transparent); }
+.service-art .f-brand-soft { fill: color-mix(in srgb, var(--brand) 32%, transparent); }
+.service-art text { font-family: var(--font-display); font-size: 10px; letter-spacing: 0.08em; }
+.service-art .t-dim { fill: var(--dim); }
+.service-art .t-acc { fill: var(--accent); }
+.service-art .t-ice { fill: var(--ice); }
+.service-art .t-on { fill: var(--on-color); font-weight: 700; }
+.service-art .t-glyph { fill: var(--ice); font-family: var(--font-body); font-size: 18px; letter-spacing: 0; }
+
+/* Annotation output */
+.anno-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1rem; margin-top: var(--space-4); align-items: start; }
+.anno-card { padding: var(--space-3); }
+.anno-switch { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border: 1px solid var(--line); border-radius: 999px; margin-bottom: var(--space-2); }
+.anno-switch button { min-height: 40px; border-radius: 999px; font-family: var(--font-display); font-size: 0.85rem; color: var(--muted); transition: background 0.3s var(--ease), color 0.3s var(--ease); }
+.anno-switch button.is-active { background: var(--brand); color: var(--on-color); }
+.anno-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.anno-scene svg { display: block; width: 100%; height: auto; border-radius: var(--radius-m); border: 1px solid var(--line); background: color-mix(in srgb, var(--panel-solid) 80%, #000); }
+.anno-scene figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.9rem; font-size: 0.9rem; }
+.anno-bldg { fill: color-mix(in srgb, var(--brand) 18%, var(--panel-solid)); stroke: var(--line); }
+.anno-win { fill: color-mix(in srgb, var(--ice) 18%, transparent); }
+.anno-road { fill: color-mix(in srgb, var(--dim) 22%, var(--panel-solid)); }
+.anno-lane { stroke: var(--ink); stroke-width: 3; opacity: 0.55; }
+.anno-kerb { stroke: var(--line-strong); stroke-width: 2; fill: none; }
+.anno-car path, .anno-car circle { fill: color-mix(in srgb, var(--ice) 35%, var(--panel-solid)); stroke: var(--ice); stroke-width: 1.5; }
+.anno-car .anno-glass { fill: color-mix(in srgb, var(--brand) 40%, var(--panel-solid)); }
+.anno-car circle { fill: var(--panel-solid); }
+.anno-person circle { fill: var(--ink); }
+.anno-person path { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; fill: none; }
+.anno-layer { opacity: 0; transition: opacity 0.45s var(--ease); }
+.anno-scene.is-annotated .anno-layer { opacity: 1; }
+.anno-seg { fill: color-mix(in srgb, var(--accent) 28%, transparent); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.anno-box { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.anno-tag { fill: var(--accent); }
+.anno-tag.is-seg { fill: var(--brand); }
+.anno-tag-t { fill: var(--on-color); font-family: var(--font-display); font-size: 12px; font-weight: 700; }
+.anno-table { width: 100%; margin-top: var(--space-2); border-collapse: collapse; font-size: 0.92rem; }
+.anno-table th { padding: 0.6rem 0.4rem; text-align: left; font-family: var(--font-display); font-size: 0.72rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); border-bottom: 1px solid var(--line-strong); }
+.anno-table td { padding: 0.85rem 0.4rem; border-bottom: 1px solid var(--line); color: var(--ink); }
+.anno-table .chip { font-size: 0.72rem; }
+@media (max-width: 960px) { .anno-grid, .collect-panel { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .sample-lines > div { grid-template-columns: 1fr; gap: 0.3rem; } .svc-tabs-card, .anno-card { padding: var(--space-2); } }
+@media (prefers-reduced-motion: reduce) { .svc-panel { animation: none; } .anno-layer { transition: none; } }
+[aria-labelledby="svc-stats"] .stat-row { margin-top: var(--space-4); }
+/* Industry page footer cards: the doc asks for small images. */
+.assurance-card .card-media { aspect-ratio: 5 / 2; }

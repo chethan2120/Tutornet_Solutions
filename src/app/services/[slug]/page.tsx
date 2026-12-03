@@ -5,6 +5,8 @@ import { pageMeta } from "@/lib/seo";
 import { getService, groupOf, services } from "@/content/services";
 import { caseStudies } from "@/content/case-studies";
 import { qa, qaTiers, sprint, sprintProcess } from "@/content/home-data";
+import { getServiceDetail } from "@/content/service-details";
+import { ServiceDetailSections } from "@/components/sections/service-detail";
 import { CaseCard, CtaBand, JsonLd, MediaBand, PageHero, SectionHead, ServiceCard, breadcrumbLd } from "@/components/shared/ui";
 
 export const dynamicParams = false;
@@ -25,6 +27,9 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
   const s = getService(slug);
   if (!s) notFound();
   const group = groupOf(s);
+  const detail = getServiceDetail(s.slug);
+  // Service-specific SPRINT steps replace the generic ones where the doc provides them.
+  const steps: { code: string; title: string; lead: string; body?: string }[] = detail?.sprint?.steps ?? sprint;
   const related = caseStudies.filter((c) => c.service === s.slug).slice(0, 2);
   // Same-group services first, then the rest, so the row is never empty.
   const others = [...services.filter((o) => o.slug !== s.slug && o.group === s.group), ...services.filter((o) => o.group !== s.group)].slice(0, 3);
@@ -66,16 +71,18 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
 
       <MediaBand name={s.image} />
 
+      {detail && <ServiceDetailSections detail={detail} title={s.title} />}
+
       <section className="section" data-shape="wave" data-shape-x="-0.5" data-shape-scale="0.8" aria-labelledby="process">
         <div className="container">
-          <SectionHead label={sprintProcess.label} title={<span id="process">{sprintProcess.title} <span className="accent">{sprintProcess.accent}</span></span>} />
+          <SectionHead label={sprintProcess.label} title={<span id="process">{sprintProcess.title} <span className="accent">{detail?.sprint?.accent ?? sprintProcess.accent}</span></span>} />
           <ol className="method-grid method-compact method-6" data-anim="tilt">
-            {sprint.map((m) => (
+            {steps.map((m) => (
               <li key={m.code} className="card method-card">
                 <span className="method-num">{m.code}</span>
                 <h3>{m.title}</h3>
                 <p className="method-lead">{m.lead}</p>
-                <p className="method-body">{m.body}</p>
+                {m.body && <p className="method-body">{m.body}</p>}
               </li>
             ))}
           </ol>

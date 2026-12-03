@@ -123,9 +123,9 @@ export function Marquee({ items, big, reverse }: { items: string[]; big?: boolea
   );
 }
 
-export function StatRow({ stats }: { stats: { value: string; label: string }[] }) {
+export function StatRow({ stats, xl }: { stats: { value: string; label: string }[]; xl?: boolean }) {
   return (
-    <dl className="stat-row" data-anim="curtain">
+    <dl className={`stat-row${xl ? " stat-row-xl" : ""}`} data-anim="curtain">
       {stats.map((s) => (
         <div key={s.label}>
           <dt>{s.label}</dt>
@@ -217,11 +217,11 @@ export function CaseCard({ study }: { study: CaseStudy }) {
   );
 }
 
-/** Three assurances with photos, shown at the foot of each industry page. */
+/** Three assurances with small photos at the foot of each industry page. Copy is word for word from the client's content doc. */
 const assurances: { image: MediaKey; title: string; body: string }[] = [
-  { image: "dataPrivacy", title: "Consent & Data Confidentiality", body: "Informed contributor consent and responsible handling of client and participant data" },
-  { image: "largeScale", title: "Scalable Operations", body: "Flexible workforce deployment to support evolving project volumes and requirements" },
-  { image: "projectDelivery", title: "Reliable Project Execution", body: "Structured workflows, professional coordination and commitment to agreed timelines" },
+  { image: "largeScale", title: "Large-Scale Execution", body: "A global network of 150,000+ contributors, with up to 1,000 annotators onboarded within a week of project kickoff" },
+  { image: "dataPrivacy", title: "Responsible Data Handling", body: "Contributor consent and confidentiality guided by India's Digital Personal Data Protection (DPDP) Act, 2023" },
+  { image: "projectDelivery", title: "Structured Project Delivery", body: "Streamlined execution from team onboarding & training to quality checks and final delivery" },
 ];
 
 export function AssuranceStrip() {
@@ -234,7 +234,7 @@ export function AssuranceStrip() {
         </h2>
         <div className="feature-grid feature-grid-3" data-anim="alt">
           {assurances.map((a) => (
-            <article key={a.title} className="card feature-card has-media" data-tilt>
+            <article key={a.title} className="card feature-card has-media assurance-card" data-tilt>
               <CardMedia name={a.image} />
               <h3>{a.title}</h3>
               <p>{a.body}</p>
