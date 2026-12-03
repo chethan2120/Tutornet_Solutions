@@ -112,7 +112,7 @@ export default function HomePage() {
 
       {/* SPRINT detailed process: pinned on desktop; the steps slide in sideways. */}
       <MethodRail
-        steps={sprint.map((s, i) => ({ ...s, image: (["sprintScope", "sprintPrepare", "sprintRampUp", "sprintImplement", "sprintNavigate", "quality"] as const)[i] }))}
+        steps={sprint.map((s, i) => ({ ...s, image: (["sprintScope", "sprintPrepare", "sprintRampUp", "sprintImplement", "sprintNavigate", "projectDelivery"] as const)[i] }))}
         label={sprintProcess.label}
         letters={sprintProcess.letters}
         title={sprintProcess.title}
@@ -146,7 +146,7 @@ export default function HomePage() {
       <section className="section" id="quality" data-shape="lattice" data-shape-x="0.5" data-shape-scale="0.9" aria-labelledby="qa-title">
         <div className="container">
           <SectionHead label={qa.label} title={<span id="qa-title">{qa.title}</span>} lead={qa.lead} />
-          <StackCards cards={qaTiers.map((q, i) => ({ ...q, kicker: `Tier ${q.code}`, image: (["conversation", "evaluation", "quality"] as const)[i] }))} />
+          <StackCards cards={qaTiers.map((q, i) => ({ ...q, kicker: `Tier ${q.code}`, image: (["conversation", "sprintScope", "sprintNavigate"] as const)[i] }))} />
           <p className="why-line" data-reveal>
             {qa.line.join(" ")} <span className="accent">{qa.lineAccent}</span>
           </p>

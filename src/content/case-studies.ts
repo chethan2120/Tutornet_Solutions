@@ -20,7 +20,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "hindi-rlhf-at-scale",
-    image: "evaluation",
+    image: "sprintNavigate",
     num: "01",
     title: "Hindi LLM evaluation at scale",
     client: "A foundation-model lab",
@@ -80,7 +80,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "stem-tutor-evaluation",
-    image: "tutoring",
+    image: "sprintRampUp",
     num: "03",
     title: "STEM tutor evaluation",
     client: "An AI tutoring start-up",
@@ -140,7 +140,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "chatbot-localization-banking",
-    image: "annotate",
+    image: "sprintPrepare",
     num: "05",
     title: "Banking chatbot localization",
     client: "A private-sector bank",
@@ -170,7 +170,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "exam-question-bank",
-    image: "library",
+    image: "hindiLearning",
     num: "06",
     title: "Exam question bank for adaptive learning",
     client: "A national ed-tech platform",

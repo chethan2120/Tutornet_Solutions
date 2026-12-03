@@ -63,7 +63,7 @@ export default function ContactPage() {
             <EnquiryForm kind="contact" subject="New enquiry from tutornetsolution.com" fields={fields} submitLabel="Send message" />
           </div>
           <aside className="side-panel card contact-aside" data-anim="blur" aria-label="Other ways to reach us">
-            <Media name="studio" className="media-aside" sizes="(max-width: 960px) 100vw, 400px" />
+            <Media name="projectDelivery" className="media-aside" sizes="(max-width: 960px) 100vw, 400px" />
             <p className="label">Reach us directly</p>
             <ul className="channel-list">
               {channels.map((c) => (

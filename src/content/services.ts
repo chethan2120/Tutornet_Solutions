@@ -37,7 +37,7 @@ export const services: Service[] = [
     title: "Data Annotation & Processing",
     short: "Data labelling, classification, segmentation and quality assurance",
     shape: "lattice",
-    image: "annotate",
+    image: "sprintImplement",
   },
   {
     slug: "ai-training-evaluation",
@@ -45,7 +45,7 @@ export const services: Service[] = [
     title: "AI Training & Evaluation",
     short: "LLM training, RLHF, prompt engineering and human evaluation",
     shape: "network",
-    image: "evaluation",
+    image: "aiBrain",
   },
   {
     slug: "ots-datasets",
@@ -53,7 +53,7 @@ export const services: Service[] = [
     title: "OTS Datasets",
     short: "Ready-to-use speech, audio, image, video and multilingual datasets for AI/ML training",
     shape: "clusters",
-    image: "archive",
+    image: "largeScale",
   },
   {
     slug: "language-linguistic-services",
@@ -69,7 +69,7 @@ export const services: Service[] = [
     title: "Multimedia Localization",
     short: "Voice-over, subtitling, dubbing and multimedia adaptation",
     shape: "wave",
-    image: "lesson",
+    image: "sprintPrepare",
   },
   {
     slug: "healthcare-medical",
@@ -77,7 +77,7 @@ export const services: Service[] = [
     title: "Healthcare & Medical",
     short: "Clinical data, patient interactions and medical conversations",
     shape: "knot",
-    image: "medical",
+    image: "dataPrivacy",
   },
   {
     slug: "bfsi",
@@ -85,7 +85,7 @@ export const services: Service[] = [
     title: "BFSI",
     short: "Banking, financial and insurance customer interactions",
     shape: "lattice",
-    image: "desk",
+    image: "projectDelivery",
   },
   {
     slug: "telecommunications",
@@ -109,7 +109,7 @@ export const services: Service[] = [
     title: "Business Process Outsourcing",
     short: "Project management, operational support and workflow management",
     shape: "orb",
-    image: "quality",
+    image: "sprintScope",
   },
 ];
 
