@@ -38,3 +38,6 @@
 - Added FAQ from the content Google Doc: AI/ML (8), Localization (6), EdTech (8). Homepage shows all three with tabs; each industry page shows its own set with FAQPage JSON-LD. Footer links to the homepage FAQ.
 - Added 12 images from the client Drive folder as optimised WebP: SPRINT step photos (S–N) on the homepage, new speech, translation, AI brain and Hindi-learning photos, and a Data privacy / Large scale / Project delivery photo strip above the CTA on every industry page.
 - Removed every older photo from the site; all image slots now use the 12 Drive images (old files kept on disk, unreferenced).
+- Removed the animated full-stop dot from the end of headings (What brings teams to us, SPRINT framework).
+- Filled the empty space in the three QA tier cards: 'What we check' chips, a Reviewed by / Next footer and a 3-step progress bar, all drawn from each tier's own description.
+- Shrank the 25 / 22 language counts on the Localization page and lined them up with their card labels.

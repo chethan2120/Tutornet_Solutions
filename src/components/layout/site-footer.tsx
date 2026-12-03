@@ -11,7 +11,8 @@ export function SiteFooter() {
         <div className="container footer-grid" data-anim="curtain">
           <div className="footer-brand">
             <Link href="/" className="brand brand-lg" aria-label={`${site.name} home`}>
-              <Image src={site.logoStacked} alt={site.name} width={560} height={411} />
+              <Image className="brand-logo brand-logo-dark" src={site.logoStackedDark} alt="" width={2556} height={1848} />
+              <Image className="brand-logo brand-logo-light" src={site.logoStacked} alt="" width={2368} height={1712} />
             </Link>
             <p>{site.tagline}, training, evaluation and localization data, built by experts and native speakers in India</p>
             <p className="label">{site.city} · HQ</p>

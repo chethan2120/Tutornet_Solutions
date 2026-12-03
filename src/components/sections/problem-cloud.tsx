@@ -92,7 +92,6 @@ export function ProblemCloud() {
       <div className="pc-center">
         <h2 id="pc-title" className="display pc-title">
           What brings teams <span className="accent">to us</span>
-          <span className="morph-dot" aria-hidden="true" />
         </h2>
       </div>
       <ul className="pc-stage">

@@ -102,20 +102,36 @@ export const qa = {
   lineAccent: "Delivery-ready",
 };
 
+/** Checks and meta lines are drawn from each tier's own description above. */
 export const qaTiers = [
   {
     code: "01",
     title: "Language Expert Review",
     body: "Language specialists review linguistic accuracy, pronunciation, fluency, contextual relevance and task-specific requirements",
+    checks: ["Linguistic accuracy", "Pronunciation", "Fluency", "Contextual relevance", "Task requirements"],
+    meta: [
+      { k: "Reviewed by", v: "Language specialists" },
+      { k: "Next", v: "Senior QA Review" },
+    ],
   },
   {
     code: "02",
     title: "Senior QA Review",
     body: "Senior QA professionals review the complete batch for accuracy, consistency, guideline compliance and potential errors",
+    checks: ["Accuracy", "Consistency", "Guideline compliance", "Error detection", "Complete batch"],
+    meta: [
+      { k: "Reviewed by", v: "Senior QA professionals" },
+      { k: "Next", v: "Final Quality Audit" },
+    ],
   },
   {
     code: "03",
     title: "Final Quality Audit",
     body: "Final deliverables are audited against client specifications, acceptance criteria and agreed quality benchmarks before submission",
+    checks: ["Client specifications", "Acceptance criteria", "Quality benchmarks", "Final deliverables"],
+    meta: [
+      { k: "Audited against", v: "Client specifications" },
+      { k: "Next", v: "Submission to client" },
+    ],
   },
 ];

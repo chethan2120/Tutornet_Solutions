@@ -113,7 +113,6 @@ export function MethodRail({
           )}
           <h2 id="method-title" className={`display rail-title${letters ? " is-small" : ""}`}>
             {title} <span className="accent">{accent}</span>
-            {!/[.!?]$/.test(accent) && <span className="morph-dot" aria-hidden="true" />}
           </h2>
           {lead && <p className="lead">{lead}</p>}
           <p className="label rail-path">

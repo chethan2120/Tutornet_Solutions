@@ -339,9 +339,8 @@ html.js [data-reveal] { opacity: 0; }
 .brand-logo-light { display: none; }
 :root[data-theme="light"] .brand-logo-dark { display: none; }
 :root[data-theme="light"] .brand-logo-light { display: block; }
-/* Stacked mark is navy, so the dark footer keeps a light plate. Light theme already is. */
-.brand-lg { margin-right: 0; padding: 0.7rem 0.95rem 0.55rem; border-radius: var(--radius-m); background: #fff; box-shadow: 0 0 0 1px var(--brand-ring); }
-:root[data-theme="light"] .brand-lg { padding: 0; background: none; box-shadow: none; }
+/* Footer swaps the stacked mark: white wordmark on dark, navy wordmark on light. */
+.brand-lg { margin-right: 0; padding: 0; }
 .brand-lg img { width: 148px; }
 
 .nav-links { display: flex; align-items: center; gap: 0.25rem; }
@@ -1089,22 +1088,6 @@ html.has-cursor .cursor { display: block; }
 .rail-fill { position: absolute; inset: 0; background: linear-gradient(var(--accent), var(--cta-a)); transform: scaleY(0); transform-origin: top; }
 .rail-pct { font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-/* A living full stop: a blob that keeps changing shape. */
-.morph-dot {
-  display: inline-block; width: 0.2em; height: 0.2em; margin-left: 0.06em; vertical-align: baseline;
-  background: radial-gradient(circle at 35% 30%, var(--mist), var(--accent) 45%, var(--cta-a));
-  border-radius: 50%; box-shadow: 0 0 0.4em rgba(50, 156, 248, 0.55);
-  animation: morph-blob 6s ease-in-out infinite;
-}
-@keyframes morph-blob {
-  0%, 100% { border-radius: 50%; transform: scale(1) rotate(0deg); }
-  20% { border-radius: 62% 38% 46% 54% / 48% 60% 40% 52%; transform: scale(1.18) rotate(30deg); }
-  40% { border-radius: 40% 60% 70% 30% / 50% 30% 70% 50%; transform: scale(0.9) rotate(80deg); }
-  60% { border-radius: 30% 70% 40% 60% / 60% 40% 60% 40%; transform: scale(1.25) rotate(140deg); }
-  80% { border-radius: 55% 45% 30% 70% / 35% 65% 35% 65%; transform: scale(1.05) rotate(200deg); }
-}
-@media (prefers-reduced-motion: reduce) { .morph-dot { animation: none; } }
-
 /* ---------- Data flow canvas ---------- */
 .flow-card { padding: var(--space-3) var(--space-3) var(--space-2); overflow: hidden; }
 .flow-wrap { position: relative; height: clamp(190px, 24vw, 280px); }
@@ -1158,6 +1141,19 @@ html.has-cursor .cursor { display: block; }
   font-size: clamp(7rem, 16vw, 13rem); letter-spacing: -0.08em; line-height: 1; color: var(--line); pointer-events: none;
 }
 .stack-label { color: var(--cta-a); }
+.stack-card { display: flex; flex-direction: column; }
+.stack-checks { position: relative; z-index: 2; margin-block: var(--space-3); }
+.stack-checks .chips { margin-top: 0.7rem; }
+.stack-foot {
+  position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-2);
+  margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--line);
+}
+.stack-meta { display: flex; flex-wrap: wrap; gap: 0.8rem 2.4rem; }
+.stack-meta dt { margin-bottom: 0.3rem; }
+.stack-meta dd { font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; color: var(--ink); }
+.stack-progress { display: flex; gap: 6px; flex: none; }
+.stack-progress span { width: 28px; height: 4px; border-radius: 2px; background: var(--line-strong); }
+.stack-progress span.is-on { background: linear-gradient(90deg, var(--accent), var(--cta-a)); box-shadow: 0 0 8px rgba(50, 156, 248, 0.45); }
 .stack-card h3 { margin-top: 0.8rem; font-family: var(--font-display); font-size: var(--step-3); font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
 .stack-body { max-width: 52ch; margin-top: var(--space-2); color: var(--muted); }
 .stack-steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: var(--space-4); }
@@ -1371,8 +1367,8 @@ a.card:hover .card-media img, a.card:focus-visible .card-media img { transform: 
 .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: var(--space-4); }
 .lang-card { position: relative; padding: var(--space-4) var(--space-3) var(--space-3); overflow: hidden; }
 .lang-count {
-  position: absolute; right: var(--space-3); top: var(--space-2);
-  font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.06em;
+  position: absolute; right: var(--space-3); top: var(--space-4);
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1; letter-spacing: -0.04em;
   color: transparent; -webkit-text-stroke: 1px var(--line-strong); pointer-events: none;
 }
 .lang-card .tag-cloud { position: relative; margin-top: var(--space-3); }

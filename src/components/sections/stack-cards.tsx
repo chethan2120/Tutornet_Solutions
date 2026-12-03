@@ -8,7 +8,18 @@ import { media, type MediaKey } from "@/content/media";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Card = { code: string; title: string; body: string; kicker: string; steps?: string[]; image?: MediaKey };
+type Card = {
+  code: string;
+  title: string;
+  body: string;
+  kicker: string;
+  steps?: string[];
+  image?: MediaKey;
+  /** What this stage checks, shown as chips. */
+  checks?: string[];
+  /** Short facts pinned to the bottom of the card. */
+  meta?: { k: string; v: string }[];
+};
 
 /**
  * Cards that stack while you scroll: each one sticks below the header and the next
@@ -67,6 +78,35 @@ export function StackCards({ cards }: { cards: Card[] }) {
                 </li>
               ))}
             </ol>
+          )}
+          {c.checks && c.checks.length > 0 && (
+            <div className="stack-checks">
+              <p className="label">What we check</p>
+              <ul className="chips">
+                {c.checks.map((k) => (
+                  <li key={k} className="chip chip-accent">
+                    {k}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {c.meta && c.meta.length > 0 && (
+            <div className="stack-foot">
+              <dl className="stack-meta">
+                {c.meta.map((m) => (
+                  <div key={m.k}>
+                    <dt className="label">{m.k}</dt>
+                    <dd>{m.v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <span className="stack-progress" role="img" aria-label={`Stage ${i + 1} of ${cards.length}`}>
+                {cards.map((_, j) => (
+                  <span key={j} className={j <= i ? "is-on" : undefined} />
+                ))}
+              </span>
+            </div>
           )}
         </li>
       ))}

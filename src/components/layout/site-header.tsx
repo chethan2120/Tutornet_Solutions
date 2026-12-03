@@ -73,7 +73,7 @@ export function SiteHeader() {
       <nav className="nav-pill" aria-label="Main">
         <Link href="/" className="brand" aria-label={`${site.name} home`}>
           <Image className="brand-logo brand-logo-dark" src={site.logoDark} alt="" width={980} height={192} priority />
-          <Image className="brand-logo brand-logo-light" src={site.logo} alt="" width={725} height={142} priority />
+          <Image className="brand-logo brand-logo-light" src={site.logo} alt="" width={2848} height={562} priority />
         </Link>
 
         <ul className="nav-links">

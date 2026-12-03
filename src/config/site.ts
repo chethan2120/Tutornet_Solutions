@@ -15,7 +15,8 @@ export const site = {
   city: "Indore · IN",
   logo: "/logo/tutornet-nav-light.png",
   logoDark: "/logo/tutornet-nav-dark.png",
-  logoStacked: "/logo/tutornet-stacked.png",
+  logoStacked: "/logo/tutornet-footer-light.png",
+  logoStackedDark: "/logo/tutornet-footer-dark.png",
 };
 
 export const contactHref = "/contact";

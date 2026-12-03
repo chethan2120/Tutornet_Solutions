@@ -13,7 +13,7 @@ export function pageMeta({ title, description, path }: { title: string; descript
       url,
       siteName: site.name,
       type: "website",
-      images: [{ url: site.logoStacked, width: 560, height: 411, alt: site.name }],
+      images: [{ url: site.logoStacked, width: 2368, height: 1712, alt: site.name }],
     },
     twitter: { card: "summary", title, description, images: [site.logoStacked] },
   };
