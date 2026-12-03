@@ -13,7 +13,7 @@ export const site = {
   whatsapp: "919111022958",
   address: "62 Amitesh Nagar, Khatiwala Tank, Indore, Madhya Pradesh 452014",
   city: "Indore · IN",
-  logo: "/logo/tutornet-nav-light.png",
+  logo: "/logo/tutornet-header-light.png",
   logoDark: "/logo/tutornet-nav-dark.png",
   logoStacked: "/logo/tutornet-footer-light.png",
   logoStackedDark: "/logo/tutornet-footer-dark.png",
