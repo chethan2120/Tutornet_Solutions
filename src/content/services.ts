@@ -101,7 +101,7 @@ export const services: Service[] = [
     title: "E-learning Solutions",
     short: "Digital learning, curriculum development and educational content",
     shape: "helix",
-    image: "hindiLearning",
+    image: "edtechScene",
   },
   {
     slug: "business-process-outsourcing",

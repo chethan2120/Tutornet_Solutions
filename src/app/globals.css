@@ -2884,3 +2884,42 @@ a.card:hover .card-media img, a.card:focus-visible .card-media img { transform: 
   .chapter-no { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .blk-hcard, .blk-hcard-glow { transition: none; } }
+
+/* ---------- Responsive hardening ----------
+   Grid tracks written as `1fr` still grow to fit their widest unbreakable content (a photo's
+   intrinsic width, an embed's default 300px, a letter-spaced table header), which pushes cards
+   past the screen edge on phones and small laptops. Let grid and flex children shrink instead. */
+iframe, video, canvas, table { max-width: 100%; }
+.card,
+.card-grid > *, .anno-grid > *, .audio-grid > *, .tsc-grid > *, .tsc-side > *, .tsc-audio > *,
+.loop > *, .eval-grid > *, .pair-grid > *, .license-grid > *, .cap-grid > *, .ego-grid > * { min-width: 0; }
+.chapter.is-center .blk-chips + .blk-cta { max-width: 100%; flex-wrap: wrap; justify-content: center; }
+
+@media (max-width: 1000px) { .tsc-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 960px) { .anno-grid, .collect-panel, .loop { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { .audio-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .tsc-audio { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 560px) {
+  /* Loop diagram: pull the ring in so the stage buttons on its rim stay on screen. */
+  .loop-ring { width: min(100% - 48px, 420px); }
+  .loop-core strong { font-size: 0.95rem; }
+  /* Data tables: tighter type, and long values hyphenate instead of widening the card. */
+  .anno-table { font-size: 0.85rem; }
+  .anno-table th { letter-spacing: 0.06em; }
+  .anno-table th, .anno-table td { overflow-wrap: break-word; hyphens: auto; }
+  .delivery-table td:first-child { white-space: normal; padding-right: 0.6rem; }
+  .tsc-meta { flex-wrap: wrap; gap: 0.6rem 1rem; }
+}
+
+@media (max-width: 480px) {
+  /* Collapsed expanding-panel rows: wrap long titles onto two lines rather than cutting them off. */
+  .xp-spine { white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; font-size: 0.8rem; line-height: 1.25; }
+}
+
+@media (max-width: 560px) {
+  /* Hero fact tiles: an even 2-up grid instead of rows of mismatched widths. */
+  .hero-facts:has(> div) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .hero-facts > div { min-width: 0; padding-inline: 0.6rem; text-align: center; }
+  .hero-facts > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

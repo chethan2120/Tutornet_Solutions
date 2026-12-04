@@ -7,7 +7,7 @@ export const media = {
   speechField: { src: "/images/web/voice-studio.webp", w: 1600, h: 900, alt: "A speaker in headphones recording into a studio microphone, with the recording shown as a glowing waveform" },
   conversation: { src: "/images/web/translation-hub.webp", w: 1600, h: 900, alt: "A Hindi character flowing through a translation hub into English, Japanese, Korean, Chinese, Tamil and Gujarati" },
   aiBrain: { src: "/images/web/ai-brain.webp", w: 1600, h: 1131, alt: "A glowing digital brain rising from an AI processor chip" },
-  hindiLearning: { src: "/images/web/hindi-learning.webp", w: 1600, h: 893, alt: "Hindi letters floating out of a laptop showing a Devanagari learning interface" },
+  edtechScene: { src: "/images/web/edtech-scene.webp", w: 1280, h: 720, alt: "A lesson wall with a video, a quiz and an open textbook in a night classroom" },
   sprintScope: { src: "/images/web/sprint-scope.webp", w: 1600, h: 893, alt: "A magnifying glass over a path linking reports, objectives and checklists" },
   sprintPrepare: { src: "/images/web/sprint-prepare.webp", w: 1600, h: 891, alt: "A team on a glowing platform connected to cards in several scripts" },
   sprintRampUp: { src: "/images/web/sprint-ramp-up.webp", w: 1600, h: 900, alt: "A learner beside a training video screen, with their mind lit up" },

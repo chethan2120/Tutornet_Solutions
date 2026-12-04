@@ -170,7 +170,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "exam-question-bank",
-    image: "hindiLearning",
+    image: "edtechScene",
     num: "06",
     title: "Exam question bank for adaptive learning",
     client: "A national ed-tech platform",

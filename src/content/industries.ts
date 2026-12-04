@@ -70,7 +70,7 @@ export const industries: Industry[] = [
     short: "Digital education solutions supporting learning, academic content development and technology-enabled education",
     tags: ["Digital Learning", "Textbook Solutions", "Live Doubt Solving", "Curriculum Development", "Educational Content", "AI-Based Learning Support"],
     shape: "helix",
-    image: "hindiLearning",
+    image: "edtechScene",
     hero: {
       label: "EdTech",
       title: "Educational Content &",
