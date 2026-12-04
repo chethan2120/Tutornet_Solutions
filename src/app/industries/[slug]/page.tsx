@@ -5,7 +5,9 @@ import { pageMeta } from "@/lib/seo";
 import { getIndustry, industries } from "@/content/industries";
 import { ParticleWorld } from "@/components/particles/particle-world";
 import { ParticleChip } from "@/components/particles/particle-chip";
-import { AssuranceStrip, CtaBand, JsonLd, Label, MediaBand, PageHero, breadcrumbLd } from "@/components/shared/ui";
+import { AssuranceStrip, CtaBand, JsonLd, MediaBand, PageHero, SectionHead, breadcrumbLd } from "@/components/shared/ui";
+import { SectionNav, type NavItem } from "@/components/ui/section-nav";
+import Image from "next/image";
 import { AiMlSections, EdtechFloat, EdtechSections, LocalizationSections } from "@/components/sections/industry-sections";
 import { media } from "@/content/media";
 import { getFaqGroup } from "@/content/faq";
@@ -34,6 +36,23 @@ export default async function IndustryPage(props: PageProps<"/industries/[slug]"
   if (!ind) notFound();
   const others = industries.filter((o) => o.slug !== ind.slug);
   const faq = getFaqGroup(ind.slug);
+  const sections: Record<typeof ind.slug, NavItem[]> = {
+    "ai-ml": [
+      { id: "scale", label: "Delivery at scale" },
+      { id: "technologies", label: "AI technologies" },
+    ],
+    localization: [
+      { id: "languages", label: "Languages" },
+      { id: "capabilities", label: "Services" },
+    ],
+    edtech: [
+      { id: "edtech-services", label: "Services" },
+      { id: "audiences", label: "Who we support" },
+      { id: "why", label: "Why Tutornet" },
+      { id: "subjects", label: "Subjects" },
+    ],
+  };
+  const nav: NavItem[] = [...sections[ind.slug], ...(faq ? [{ id: "faq", label: "FAQs" }] : []), { id: "other-industries", label: "Other industries" }];
 
   return (
     <>
@@ -81,6 +100,8 @@ export default async function IndustryPage(props: PageProps<"/industries/[slug]"
         <MediaBand name={ind.image} />
       )}
 
+      <SectionNav items={nav} label={ind.title} />
+
       {ind.slug === "ai-ml" && <AiMlSections />}
       {ind.slug === "localization" && <LocalizationSections />}
       {ind.slug === "edtech" && <EdtechSections />}
@@ -95,25 +116,32 @@ export default async function IndustryPage(props: PageProps<"/industries/[slug]"
         />
       )}
 
-      <section className="section section-tight" data-shape="clusters" data-shape-scale="0.7" aria-labelledby="other">
+      <section className="section section-tight" id="other-industries" data-section data-shape="clusters" data-shape-scale="0.7" aria-labelledby="other">
         <div className="container">
-          <Label>Industries</Label>
-          <h2 id="other" className="sr-only">
-            Other industries
-          </h2>
-          <ul className="industry-list" data-anim="clip">
-            {others.map((o) => (
-              <li key={o.slug}>
-                <Link href={`/industries/${o.slug}`} className="industry-row" data-preview={media[o.image].src}>
-                  <span className="industry-code">{o.code}</span>
-                  <span className="industry-title">{o.title}</span>
-                  <span className="industry-short">{o.short}</span>
-                  <span className="card-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </Link>
-              </li>
-            ))}
+          <SectionHead label="Industries" title={<span id="other">Explore other industries</span>} />
+          <ul className="ind-cards" data-anim="alt">
+            {others.map((o) => {
+              const m = media[o.image];
+              return (
+                <li key={o.slug} className="bento-cell">
+                  <Link href={`/industries/${o.slug}`} className="card bento-tile ind-card glow-border" data-tilt>
+                    <span className="bento-media">
+                      <Image src={m.src} alt="" width={m.w} height={m.h} sizes="(max-width: 760px) 100vw, 50vw" loading="lazy" />
+                    </span>
+                    <span className="bento-top">
+                      <span className="label">{o.code} / Industry</span>
+                      <span className="card-arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </span>
+                    <span className="bento-copy">
+                      <h3>{o.title}</h3>
+                      <p>{o.short}</p>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

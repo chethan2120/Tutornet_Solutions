@@ -1,54 +1,64 @@
 import Image from "next/image";
+import Link from "next/link";
+import type { Service, ServiceGroup } from "@/content/services";
 import type { ServiceDetail } from "@/content/service-details";
 import { media } from "@/content/media";
 import { SectionHead, StatRow } from "@/components/shared/ui";
 import { ServiceArt } from "@/components/sections/service-art";
 import { AnnotationToggle, Tabs } from "@/components/sections/service-tabs";
 import { AiTrainingLoop, AiTrainingSections, OtsSections } from "@/components/sections/service-extras";
+import { StickyReveal } from "@/components/ui/sticky-reveal";
+import { ChapterSections, ContentBlocks } from "@/components/sections/service-blocks";
+import { EdtechAudienceSection, EdtechSubjectsSection, EdtechWhySection } from "@/components/sections/industry-sections";
+import type { NavItem } from "@/components/ui/section-nav";
 
-/** The extra, service-specific sections that sit between the hero photo and the SPRINT process. */
+/** In-page nav entries for the service-specific sections, in page order. */
+export function detailNav(d: ServiceDetail | undefined): NavItem[] {
+  if (!d) return [];
+  const out: NavItem[] = [];
+  if (d.capabilities) out.push({ id: "capabilities", label: "Capabilities" });
+  if (d.aiTraining) out.push({ id: "workspace", label: "Workspace" }, { id: "configure", label: "Configure" }, { id: "console", label: "Evaluation" });
+  if (d.ots) out.push({ id: "ots-categories", label: "Datasets" }, { id: "egocentric", label: "Egocentric" }, { id: "audio", label: "Speech & audio" }, { id: "licensing", label: "Licensing" }, { id: "ots-trade", label: "Buy & sell" });
+  if (d.collect) out.push({ id: "collect", label: "What we collect" });
+  if (d.projects) out.push({ id: "projects", label: "Projects" });
+  if (d.stats) out.push({ id: "scale", label: "Scale" });
+  if (d.samples) out.push({ id: "samples", label: "Samples" });
+  if (d.annotationOutput) out.push({ id: "output", label: "Output" });
+  for (const c of d.chapters ?? []) if (c.nav !== false) out.push({ id: c.id, label: c.nav ?? c.label });
+  if (d.edtechExtras) out.push({ id: "audiences", label: "Who we support" }, { id: "why", label: "Why us" }, { id: "subjects", label: "Subjects" });
+  return out;
+}
+
+/** The extra, service-specific sections that sit between the overview and the SPRINT process. */
 export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDetail; title: string }) {
   return (
     <>
-      {(d.intro || d.capabilities) && (
-        <section className="section" data-shape="lattice" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="svc-intro">
+      {d.capabilities && (
+        <section className="section" id="capabilities" data-section data-shape="lattice" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="svc-cap">
           <div className="container">
-            {d.intro ? (
-              <SectionHead label={d.intro.label} title={<span id="svc-intro">{d.intro.title}</span>} lead={d.intro.lead} />
-            ) : (
-              <SectionHead label={title} title={<span id="svc-intro">{d.capabilities!.title}</span>} />
-            )}
-            {d.capabilities && (
-              <>
-                {d.intro && <h3 className="svc-subhead">{d.capabilities.title}</h3>}
-                <ol className="cap-grid" data-anim="tilt">
-                  {d.capabilities.items.map((c) => (
-                    <li key={c.code} className="card cap-card" data-tilt>
-                      <span className="cap-art">
-                        {c.image ? (
-                          <Image
-                            src={media[c.image].src}
-                            alt={media[c.image].alt}
-                            width={media[c.image].w}
-                            height={media[c.image].h}
-                            sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw"
-                          />
-                        ) : (
-                          <ServiceArt name={c.art} />
-                        )}
-                      </span>
-                      <span className="num-card-n">{c.code}</span>
-                      <h3>{c.title}</h3>
-                      <p className="muted">{c.body}</p>
-                      <p className="cap-examples">
-                        <span className="label">Examples</span> {c.examples}
-                      </p>
-                    </li>
-                  ))}
-                </ol>
-              </>
-            )}
-            {d.aiTraining && <AiTrainingLoop data={d.aiTraining} />}
+            <SectionHead label={title} title={<span id="svc-cap">{d.capabilities.title}</span>} />
+            <StickyReveal
+              label={d.capabilities.title}
+              items={d.capabilities.items.map((c) => ({
+                id: `cap-${c.code}`,
+                kicker: c.code,
+                title: c.title,
+                caption: c.title,
+                body: <p>{c.body}</p>,
+                extra: (
+                  <p className="cap-examples">
+                    <span className="label">Examples</span> {c.examples}
+                  </p>
+                ),
+                visual: c.image ? (
+                  <Image src={media[c.image].src} alt={media[c.image].alt} width={media[c.image].w} height={media[c.image].h} sizes="(max-width: 960px) 100vw, 640px" />
+                ) : (
+                  <span className="sr-art">
+                    <ServiceArt name={c.art} />
+                  </span>
+                ),
+              }))}
+            />
           </div>
         </section>
       )}
@@ -57,7 +67,7 @@ export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDet
       {d.ots && <OtsSections data={d.ots} title={title} />}
 
       {d.collect && (
-        <section className="section" data-shape="wave" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="svc-collect">
+        <section className="section" id="collect" data-section data-shape="wave" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="svc-collect">
           <div className="container">
             <SectionHead label={title} title={<span id="svc-collect">{d.collect.title}</span>} />
             <div className="card svc-tabs-card" data-reveal>
@@ -90,12 +100,12 @@ export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDet
       )}
 
       {d.projects && (
-        <section className="section section-tight" data-shape="network" data-shape-x="-0.5" data-shape-scale="0.75" aria-labelledby="svc-projects">
+        <section className="section section-tight" id="projects" data-section data-shape="network" data-shape-x="-0.5" data-shape-scale="0.75" aria-labelledby="svc-projects">
           <div className="container">
             <SectionHead label={title} title={<span id="svc-projects">{d.projects.title}</span>} />
           </div>
           {d.projects.items.some((p) => p.image) ? (
-            <ul className="project-grid container">
+            <ul className="project-grid container" data-anim="curtain">
               {d.projects.items.map((p) => {
                 const shot = p.image ? media[p.image] : undefined;
                 return (
@@ -114,7 +124,7 @@ export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDet
               })}
             </ul>
           ) : (
-            <ul className="hscroll container" tabIndex={0} aria-label={d.projects.title}>
+            <ul className="hscroll container" tabIndex={0} aria-label={d.projects.title} data-anim="flip">
               {d.projects.items.map((p) => (
                 <li key={p.title} className="card hscroll-card">
                   <span className="hscroll-art">
@@ -130,7 +140,7 @@ export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDet
       )}
 
       {d.stats && (
-        <section className="section section-tight" data-shape="dust" aria-labelledby="svc-stats">
+        <section className="section section-tight" id="scale" data-section data-shape="dust" aria-labelledby="svc-stats">
           <div className="container">
             <SectionHead label={title} title={<span id="svc-stats">{d.stats.title}</span>} />
             <StatRow stats={d.stats.items} xl />
@@ -139,7 +149,7 @@ export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDet
       )}
 
       {d.samples && (
-        <section className="section" data-shape="rings" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="svc-samples">
+        <section className="section" id="samples" data-section data-shape="rings" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="svc-samples">
           <div className="container">
             <SectionHead label={title} title={<span id="svc-samples">{d.samples.title}</span>} lead="Explore sample deliverables by data type" />
             <div className="card svc-tabs-card" data-reveal>
@@ -173,10 +183,10 @@ export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDet
       )}
 
       {d.annotationOutput && (
-        <section className="section" data-shape="lattice" data-shape-x="-0.5" data-shape-scale="0.8" aria-labelledby="svc-output">
+        <section className="section" id="output" data-section data-shape="lattice" data-shape-x="-0.5" data-shape-scale="0.8" aria-labelledby="svc-output">
           <div className="container">
             <SectionHead label={title} title={<span id="svc-output">{d.annotationOutput.title}</span>} lead="From raw image to annotated output" />
-            <div className="anno-grid" data-reveal>
+            <div className="anno-grid" data-anim="alt">
               <div className="card anno-card">
                 <AnnotationToggle />
               </div>
@@ -207,6 +217,121 @@ export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDet
           </div>
         </section>
       )}
+
+      {/* Offset by title so pages built from the same template (the domain pages) start on different chapter layouts. */}
+      {d.chapters && <ChapterSections chapters={d.chapters} offset={title.length % 3} />}
+
+      {d.edtechExtras && (
+        <>
+          <EdtechAudienceSection />
+          <EdtechWhySection />
+          <EdtechSubjectsSection />
+        </>
+      )}
     </>
+  );
+}
+
+/** "Translation, transcription and linguistic validation" → ["Translation", "Transcription", "Linguistic validation"] */
+function scopeOf(short: string) {
+  return short
+    .split(/,\s*|\s+and\s+/)
+    .map((x) => x.trim())
+    .filter(Boolean)
+    .map((x) => x[0].toUpperCase() + x.slice(1));
+}
+
+/**
+ * Opening section of every service page: what the service is (from the content doc where it
+ * has an intro) beside an at-a-glance bento built only from facts already stated on the site.
+ */
+export function ServiceOverview({
+  service: s,
+  group,
+  detail: d,
+}: {
+  service: Service;
+  group: { name: ServiceGroup; id: string };
+  detail?: ServiceDetail;
+}) {
+  const scope = scopeOf(s.short);
+  const process = !d?.hideProcess;
+  return (
+    <section className="section" id="overview" data-section data-shape="lattice" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="svc-overview">
+      <div className="container">
+        <div className="overview">
+          <div>
+            <SectionHead
+              label={d?.intro?.label ?? `${group.name} · Overview`}
+              title={<span id="svc-overview">{d?.intro?.title ?? `${s.title} at Tutornet Solutions`}</span>}
+              lead={
+                d?.intro?.lead ??
+                `${s.title} is part of our ${group.name} service line${process ? ", delivered through the SPRINT framework and checked through three-tier quality assurance" : ""}`
+              }
+            />
+          </div>
+          <dl className="glance" data-anim="pop">
+            <div className="card glance-item is-wide">
+              <dt className="glance-k">What it covers</dt>
+              <dd>
+                <ul className="chips">
+                  {scope.map((x) => (
+                    <li key={x} className="chip chip-accent">
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+            <div className={`card glance-item${process ? "" : " is-wide"}`}>
+              <dt className="glance-k">Service line</dt>
+              <dd className="glance-v is-small">
+                <Link href={`/services#${group.id}`}>{group.name} →</Link>
+              </dd>
+            </div>
+            {process && (
+              <div className="card glance-item">
+                <dt className="glance-k">Delivery</dt>
+                <dd>
+                  <span className="glance-v">SPRINT</span>
+                  <p>Six-stage delivery framework</p>
+                </dd>
+              </div>
+            )}
+            {process && (
+              <div className="card glance-item">
+                <dt className="glance-k">Quality</dt>
+                <dd>
+                  <span className="glance-v">3-tier QA</span>
+                  <p>Language expert, senior QA and final audit</p>
+                </dd>
+              </div>
+            )}
+            <div className="card glance-item">
+              <dt className="glance-k">Contributor network</dt>
+              <dd>
+                <span className="glance-v">1.5 Lakh+</span>
+                <p>Contributors supporting diverse projects</p>
+              </dd>
+            </div>
+            {!process && (
+              <div className="card glance-item">
+                <dt className="glance-k">Indian languages</dt>
+                <dd>
+                  <span className="glance-v">25</span>
+                  <p>Plus international languages on request</p>
+                </dd>
+              </div>
+            )}
+          </dl>
+        </div>
+        {d?.aiTraining && <AiTrainingLoop data={d.aiTraining} />}
+        {d?.introBlocks && (
+          <div className="overview-blocks">
+            <ContentBlocks blocks={d.introBlocks} />
+          </div>
+        )}
+      </div>
+    </section>
   );
 }

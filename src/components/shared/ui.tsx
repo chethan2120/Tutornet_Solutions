@@ -168,10 +168,10 @@ export function StatRow({ stats, xl }: { stats: { value: string; label: string }
 }
 
 /** A photo that unclips into view and drifts slowly while you scroll past it. */
-export function Media({ name, className, sizes = "(max-width: 960px) 100vw, 50vw", priority }: { name: MediaKey; className?: string; sizes?: string; priority?: boolean }) {
+export function Media({ name, className, sizes = "(max-width: 960px) 100vw, 50vw", priority, natural }: { name: MediaKey; className?: string; sizes?: string; priority?: boolean; natural?: boolean }) {
   const m = media[name];
   return (
-    <figure className={`media${className ? ` ${className}` : ""}`} data-anim="media">
+    <figure className={`media${className ? ` ${className}` : ""}${natural ? " media-full" : ""}`} style={natural ? { aspectRatio: `${m.w} / ${m.h}` } : undefined} data-anim="media">
       <Image src={m.src} alt={m.alt} width={m.w} height={m.h} sizes={sizes} priority={priority} />
     </figure>
   );
@@ -179,10 +179,11 @@ export function Media({ name, className, sizes = "(max-width: 960px) 100vw, 50vw
 
 /** Full-width photo band used under detail-page headers. */
 export function MediaBand({ name, caption }: { name: MediaKey; caption?: string }) {
+  const shot = media[name];
   return (
-    <section className="media-band" aria-label={caption ?? media[name].alt}>
+    <section className="media-band" aria-label={caption ?? shot.alt}>
       <div className="container">
-        <Media name={name} className="media-wide" sizes="(max-width: 1240px) 100vw, 1240px" priority />
+        <Media name={name} className="media-wide" natural={shot.w / shot.h < 1.6 || name === "annotationHero" || name === "projectMedical"} sizes="(max-width: 1240px) 100vw, 1240px" priority />
         {caption && <p className="media-caption label muted">{caption}</p>}
       </div>
     </section>

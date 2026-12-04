@@ -1,7 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
+import { site } from "@/config/site";
 import { industries } from "@/content/industries";
-import { CtaBand, IndustryPanel, JsonLd, PageHero, breadcrumbLd } from "@/components/shared/ui";
+import { media } from "@/content/media";
+import { AssuranceStrip, CtaBand, JsonLd, PageHero, SectionHead, breadcrumbLd } from "@/components/shared/ui";
+import { StickyReveal } from "@/components/ui/sticky-reveal";
 
 export const metadata = pageMeta({
   title: "Industries: AI/ML, Localization & EdTech",
@@ -14,6 +18,14 @@ export default function IndustriesPage() {
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Industries", path: "/industries" }])} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Industries served by Tutornet Solutions",
+          itemListElement: industries.map((ind, i) => ({ "@type": "ListItem", position: i + 1, name: ind.title, url: `${site.url}/industries/${ind.slug}` })),
+        }}
+      />
       <PageHero
         shape="clusters"
         shapeScale={0.9}
@@ -22,40 +34,57 @@ export default function IndustriesPage() {
         accent="One careful team"
         lead="AI/ML · Localization · EdTech"
         crumbs={[{ href: "/industries", label: "Industries" }]}
-      />
-      {industries.map((ind, i) => (
-        <section
-          key={ind.slug}
-          className="section industry-block"
-          data-shape={ind.shape}
-          data-shape-x={i % 2 ? "-0.5" : "0.5"}
-          data-shape-scale="0.85"
-          aria-labelledby={`ind-${ind.slug}`}
-        >
-          <div className={`container industry-block-inner${i % 2 ? " is-flipped" : ""}`}>
-            <IndustryPanel industry={ind} />
-            <div>
-              <p className="industry-code big" data-anim="scramble">
-                {ind.code}
-              </p>
-              <h2 id={`ind-${ind.slug}`} className="h2" data-anim="words">
+      >
+        <ul className="hero-facts" data-reveal>
+          {industries.map((ind) => (
+            <li key={ind.slug}>
+              <Link href={`/industries/${ind.slug}`} className="hero-fact-link">
+                <span className="hero-fact-code">{ind.code}</span>
                 {ind.title}
-              </h2>
-              <p className="lead" data-reveal>
-                {ind.short}
-              </p>
-              <p className="industry-tags" data-reveal>
-                {ind.tags.join(" · ")}
-              </p>
-              <div className="btn-row" data-reveal>
-                <Link className="btn btn-ghost" href={`/industries/${ind.slug}`} data-magnetic>
-                  Explore Industry →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      ))}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </PageHero>
+
+      <section className="section" id="industries" data-shape="network" data-shape-x="0.5" data-shape-scale="0.85" aria-labelledby="ind-list">
+        <div className="container">
+          <SectionHead label="Where we work" title={<span id="ind-list">Industries we serve</span>} />
+          <StickyReveal
+            label="Industry photos"
+            items={industries.map((ind) => {
+              const m = media[ind.image];
+              return {
+                id: `ind-${ind.slug}`,
+                kicker: `${ind.code} / Industry`,
+                title: ind.title,
+                caption: ind.hero.accent ?? ind.title,
+                body: <p>{ind.short}</p>,
+                extra: (
+                  <>
+                    <ul className="chips">
+                      {ind.tags.map((t) => (
+                        <li key={t} className="chip chip-accent">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="btn-row">
+                      <Link className="btn btn-cta" href={`/industries/${ind.slug}`} data-magnetic>
+                        Explore {ind.title} <span aria-hidden="true">→</span>
+                      </Link>
+                    </div>
+                  </>
+                ),
+                visual: <Image src={m.src} alt={m.alt} width={m.w} height={m.h} sizes="(max-width: 960px) 100vw, 640px" />,
+              };
+            })}
+          />
+        </div>
+      </section>
+
+      <AssuranceStrip />
+
       <CtaBand />
     </>
   );

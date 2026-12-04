@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { setLenis } from "@/lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,6 +30,8 @@ const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>[]#*+=";
  *   data-anim="sequence"       children light up one after another (QA checks)
  *   data-anim="scrub"          children drift at different speeds while scrolling
  *   data-anim="draw"           a line draws across as the section scrolls
+ *   data-anim="grid"           grid cells cascade in diagonally out of a blur
+ *   data-spot                  a light follows the pointer across the element (--sx / --sy)
  *   data-tilt                  card tilts toward the pointer with a spotlight
  *   data-magnetic              element is pulled toward the pointer
  */
@@ -41,6 +44,7 @@ export function MotionProvider() {
     if (reduce) return;
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
     lenisRef.current = lenis;
+    setLenis(lenis);
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
@@ -49,6 +53,7 @@ export function MotionProvider() {
       gsap.ticker.remove(tick);
       lenis.destroy();
       lenisRef.current = null;
+      setLenis(null);
     };
   }, []);
 
@@ -224,6 +229,26 @@ export function MotionProvider() {
         );
       });
 
+      /* grid: cells cascade in diagonally from the top-left, sharpening out of a blur */
+      anim("grid").forEach((el) => {
+        const items = kids(el).filter((c) => !c.hidden);
+        gsap.set(el, { opacity: 1 });
+        gsap.set(items, { opacity: 0, y: 40, scale: 0.94, filter: "blur(8px)" });
+        onEnter(el, () =>
+          gsap.to(items, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            filter: "blur(0px)",
+            duration: 0.9,
+            ease: "power3.out",
+            stagger: { grid: "auto", from: "start", amount: 0.7 },
+            clearProps: "transform,filter",
+            onComplete: () => el.classList.add("is-in"),
+          }),
+        );
+      });
+
       /* curtain: rise behind a mask */
       anim("curtain").forEach((el) => {
         const items = kids(el);
@@ -340,7 +365,7 @@ export function MotionProvider() {
         const img = el.querySelector("img");
         gsap.set(el, { opacity: 1, clipPath: "inset(10% 8% 10% 8% round 28px)" });
         onEnter(el, () => gsap.to(el, { clipPath: "inset(0% 0% 0% 0% round 28px)", duration: 1.4, ease: "expo.out" }), "top 92%");
-        if (img) {
+        if (img && !el.classList.contains("media-full")) {
           gsap.fromTo(
             img,
             { scale: 1.16, yPercent: -5 },
@@ -383,6 +408,17 @@ export function MotionProvider() {
 
       /* Pointer-driven: card tilt + spotlight, magnetic buttons */
       if (fine) {
+        /* spot: a light that follows the pointer across a whole grid */
+        all("[data-spot]").forEach((el) => {
+          const move = (e: PointerEvent) => {
+            const r = el.getBoundingClientRect();
+            el.style.setProperty("--sx", `${e.clientX - r.left}px`);
+            el.style.setProperty("--sy", `${e.clientY - r.top}px`);
+          };
+          el.addEventListener("pointermove", move);
+          restore.push(() => el.removeEventListener("pointermove", move));
+        });
+
         all("[data-tilt]").forEach((el) => {
           const rx = gsap.quickTo(el, "rotationX", { duration: 0.5, ease: "power3" });
           const ry = gsap.quickTo(el, "rotationY", { duration: 0.5, ease: "power3" });

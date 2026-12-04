@@ -1,5 +1,7 @@
 import type { MediaKey } from "@/content/media";
 import { otsFaq, type FaqGroup } from "@/content/faq";
+import type { Block, Chapter } from "@/content/blocks";
+import { extraDetails } from "@/content/service-pages";
 
 // Extra sections for individual service pages. Copy is taken word for word from the
 // client's website content Google Doc ("SERVICE PAGES"). Sample deliverables are
@@ -75,7 +77,7 @@ export type OtsDatasets = {
 
 export type ServiceDetail = {
   /** Replaces the default hero copy (service title and short line). */
-  hero?: { title: string; accent?: string; lead: string; primary: { label: string; href: string }; secondary: { label: string; href: string } };
+  hero?: { title: string; accent?: string; lead: string; primary?: { label: string; href: string }; secondary?: { label: string; href: string } };
   /** Hide the shared SPRINT and quality sections. */
   hideProcess?: boolean;
   /** Show case studies even when none is tagged with this service. */
@@ -91,6 +93,12 @@ export type ServiceDetail = {
   samples?: { title: string; tabs: Sample[] };
   annotationOutput?: { title: string; records: { object: string; label: string; annotation: string }[] };
   sprint?: { accent?: string; steps: SprintStep[] };
+  /** Blocks shown inside the overview section, under the intro. */
+  introBlocks?: Block[];
+  /** Page sections built from content blocks, rendered after the other detail sections. */
+  chapters?: Chapter[];
+  /** Show the EdTech industry page's audience, why-us and subject sections after the chapters. */
+  edtechExtras?: boolean;
 };
 
 const details: Record<string, ServiceDetail> = {
@@ -138,10 +146,10 @@ const details: Record<string, ServiceDetail> = {
     projects: {
       title: "Specialized Project Areas",
       items: [
-        { title: "Egocentric Data", body: "First-person POV recordings", art: "egocentric" },
-        { title: "OCR Data", body: "Documents and text-rich images", art: "ocr" },
-        { title: "Medical Conversations", body: "Doctor–patient recordings", art: "medical" },
-        { title: "Multilingual Speech Data", body: "Languages, accents and dialects", art: "multilingual" },
+        { title: "Egocentric Data", body: "First-person POV recordings", art: "egocentric", image: "projectEgocentric" },
+        { title: "OCR Data", body: "Documents and text-rich images", art: "ocr", image: "projectOcr" },
+        { title: "Medical Conversations", body: "Doctor–patient recordings", art: "medical", image: "projectMedical" },
+        { title: "Multilingual Speech Data", body: "Languages, accents and dialects", art: "multilingual", image: "projectMultilingual" },
       ],
     },
     stats: {
@@ -556,6 +564,7 @@ const details: Record<string, ServiceDetail> = {
       },
     },
   },
+  ...extraDetails,
 };
 
 export function getServiceDetail(slug: string): ServiceDetail | undefined {

@@ -370,56 +370,60 @@ export const edtechStats = [
 export type EdtechFocus = "Academic content" | "Digital learning" | "Assessments";
 export const edtechFocus: EdtechFocus[] = ["Academic content", "Digital learning", "Assessments"];
 
-export const edtechServices: { title: string; body: string; focus: EdtechFocus }[] = [
+export const edtechServices: { title: string; body: string; focus: EdtechFocus; image: MediaKey }[] = [
   {
     title: "Textbook Solutions",
     body: "Developing accurate, structured and easy-to-understand solutions for textbook exercises, academic questions and subject-specific problems across different educational levels",
     focus: "Academic content",
+    image: "edtechTextbook",
   },
   {
     title: "Live Doubt Solving",
     body: "Providing real-time academic assistance through qualified subject experts who help students understand concepts, resolve questions and work through problems",
     focus: "Digital learning",
+    image: "edtechDoubt",
   },
   {
     title: "Curriculum Development",
     body: "Designing structured curricula, lesson plans and learning frameworks aligned with academic objectives, subject requirements and defined learning outcomes",
     focus: "Academic content",
-  },
-  {
-    title: "SEO-Optimized Educational Content",
-    body: "Creating informative, search-friendly educational articles, subject explanations, study guides and academic resources designed for online learning platforms",
-    focus: "Digital learning",
+    image: "edtechCurriculum",
   },
   {
     title: "Video Solutions",
     body: "Developing step-by-step video explanations and subject-based learning content to simplify complex concepts and improve student understanding",
     focus: "Digital learning",
+    image: "edtechVideo",
   },
   {
     title: "Learning Material Development",
     body: "Creating structured study materials, notes, worksheets, chapter summaries, presentations and supplementary resources for different learning needs",
     focus: "Academic content",
+    image: "edtechMaterials",
   },
   {
     title: "Scoring",
     body: "Rubric-based evaluation of written, spoken, and video responses across multiple subjects, with expert scoring and actionable student feedback",
     focus: "Assessments",
+    image: "edtechScoring",
   },
   {
     title: "Question Bank & Assessment Development",
     body: "Creating organized question banks, quizzes, tests and assessments to evaluate subject knowledge, learning progress and academic performance",
     focus: "Assessments",
+    image: "edtechQuestions",
   },
   {
     title: "Copy Editing & Proofreading",
     body: "Reviewing educational content for grammar, spelling, clarity, factual consistency, formatting and overall readability",
     focus: "Academic content",
+    image: "edtechEditing",
   },
   {
     title: "E-Learning Content Development",
     body: "Developing digital learning content, instructional materials, course modules and structured resources for online education and digital learning platforms",
     focus: "Digital learning",
+    image: "edtechElearning",
   },
 ];
 
@@ -432,30 +436,36 @@ export const edtechAudiences = [
   "Corporate Learning & Training Providers",
 ];
 
-export const edtechWhy = [
+export const edtechWhy: { title: string; body: string; image: MediaKey }[] = [
   {
     title: "Qualified Teachers & Subject Matter Experts",
     body: "Our team includes well-qualified teachers, subject matter experts and PhD scholars with expertise across diverse academic disciplines and educational levels",
+    image: "whyTeachers",
   },
   {
     title: "From Kindergarten to Research-Level Content",
     body: "We develop educational content across the entire learning spectrum, from kindergarten and school-level education to higher education, postgraduate and research-level requirements",
+    image: "whySpectrum",
   },
   {
     title: "Experience with Global clients",
     body: "We bring experience working with leading global unicorns and established companies, supporting large-scale educational content and learning projects",
+    image: "whyGlobal",
   },
   {
     title: "Professional Instructional Design Team",
     body: "Our team includes experienced instructional designers, curriculum developers and educational content professionals who create structured and effective learning experiences",
+    image: "whyDesign",
   },
   {
     title: "Multi-Level Quality Checks",
     body: "Every content deliverable goes through a structured quality review process to check subject accuracy, language, clarity, consistency and adherence to project requirements before delivery",
+    image: "whyQuality",
   },
   {
     title: "Scalable Content Development",
     body: "We handle educational content projects across different subjects, formats, academic levels and volumes while maintaining defined quality standards",
+    image: "whyScale",
   },
 ];
 
@@ -463,13 +473,13 @@ export const edtechSubjects = {
   title: "Subjects We Cover",
   lead: "Academic content development across key school, competitive examination and higher education subjects",
   items: [
-    { name: "Mathematics", topics: "Arithmetic, Algebra, Geometry, Calculus, Statistics, Probability" },
-    { name: "Science", topics: "Physics, Chemistry, Biology, Botany, Zoology, Environmental Science" },
-    { name: "Literature", topics: "English ,Hindi, Sanskrit, French, German, Spanish" },
-    { name: "Humanities", topics: "History, Geography, Civics, Political Science, Economics, Sociology" },
-    { name: "Commerce & Business Studies", topics: "Accountancy, Business Studies, Financial Accounting, Banking, Business Economics" },
-    { name: "Computer Science", topics: "Programming, Python, Java, C++, Data Structures, Databases, Computer Networks" },
-    { name: "General & Competitive Exam Subjects", topics: "General Knowledge, Current Affairs, Quantitative Aptitude, Logical Reasoning, Verbal Ability" },
-    { name: "Primary & Foundational Learning", topics: "Core English, Mathematics, EVS, Phonetics, Reading & Writing, Basic Science" },
+    { name: "Mathematics", topics: "Arithmetic, Algebra, Geometry, Calculus, Statistics, Probability", image: "subjectMath" as const },
+    { name: "Science", topics: "Physics, Chemistry, Biology, Botany, Zoology, Environmental Science", image: "subjectScience" as const },
+    { name: "Literature", topics: "English ,Hindi, Sanskrit, French, German, Spanish", image: "subjectLiterature" as const },
+    { name: "Humanities", topics: "History, Geography, Civics, Political Science, Economics, Sociology", image: "subjectHumanities" as const },
+    { name: "Commerce & Business Studies", topics: "Accountancy, Business Studies, Financial Accounting, Banking, Business Economics", image: "subjectCommerce" as const },
+    { name: "Computer Science", topics: "Programming, Python, Java, C++, Data Structures, Databases, Computer Networks", image: "subjectCs" as const },
+    { name: "General & Competitive Exam Subjects", topics: "General Knowledge, Current Affairs, Quantitative Aptitude, Logical Reasoning, Verbal Ability", image: "subjectExams" as const },
+    { name: "Primary & Foundational Learning", topics: "Core English, Mathematics, EVS, Phonetics, Reading & Writing, Basic Science", image: "subjectPrimary" as const },
   ],
 };

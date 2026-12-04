@@ -22,7 +22,7 @@ export function FaqSection({
   structuredData?: boolean;
 }) {
   return (
-    <section className="section" id="faq" data-shape="lattice" data-shape-x="-0.55" data-shape-scale="0.8" aria-labelledby="faq-title">
+    <section className="section" id="faq" data-section data-shape="lattice" data-shape-x="-0.55" data-shape-scale="0.8" aria-labelledby="faq-title">
       {structuredData && <JsonLd data={faqLd(groups)} />}
       <div className="container faq-grid">
         <div className="faq-aside">

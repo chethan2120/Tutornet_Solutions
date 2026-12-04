@@ -27,6 +27,7 @@ export function ParticleStage() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const small = window.innerWidth < 760;
     let lastY = window.scrollY;
+    let lastShape: ShapeName = "dust";
     // On a first visit, hold the scatter until the preloader lifts so the assembly is seen.
     let gated = document.documentElement.classList.contains("intro");
     const onIntroDone = () => {
@@ -43,8 +44,10 @@ export function ParticleStage() {
       if (mark) {
         const r = mark.getBoundingClientRect();
         const shown = (Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0)) / r.height;
+        // Keep the anchor following its box while any of it is on screen, so a dissolving
+        // wordmark slides away with the footer instead of hanging over the content above.
+        if (shown > 0) engine.setTextAnchor(r);
         if (shown > 0.45) {
-          engine.setTextAnchor(r);
           engine.setShape("logo");
           return;
         }
@@ -62,11 +65,13 @@ export function ParticleStage() {
         }
       });
       const el = best as HTMLElement | null;
-      if (!el) return;
-      engine.setShape(el.dataset.shape as ShapeName, {
-        x: Number(el.dataset.shapeX ?? 0),
-        y: Number(el.dataset.shapeY ?? 0),
-        scale: Number(el.dataset.shapeScale ?? 1),
+      if (el) lastShape = el.dataset.shape as ShapeName;
+      // With no shaped section in view (e.g. scrolling back up from the footer through plain
+      // sections), still leave the wordmark: fall back to the last section shape seen.
+      engine.setShape(lastShape, {
+        x: Number(el?.dataset.shapeX ?? 0),
+        y: Number(el?.dataset.shapeY ?? 0),
+        scale: Number(el?.dataset.shapeScale ?? 1),
       });
     };
     pickRef.current = pick;

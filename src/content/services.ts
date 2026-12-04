@@ -37,7 +37,7 @@ export const services: Service[] = [
     title: "Data Annotation & Processing",
     short: "Data labelling, classification, segmentation and quality assurance",
     shape: "lattice",
-    image: "sprintImplement",
+    image: "annotationHero",
   },
   {
     slug: "ai-training-evaluation",
@@ -77,7 +77,7 @@ export const services: Service[] = [
     title: "Healthcare & Medical",
     short: "Clinical data, patient interactions and medical conversations",
     shape: "knot",
-    image: "dataPrivacy",
+    image: "projectMedical",
   },
   {
     slug: "bfsi",

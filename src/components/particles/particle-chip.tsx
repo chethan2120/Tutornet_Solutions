@@ -177,6 +177,8 @@ export function ParticleChip({ className }: { className?: string }) {
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // A hidden or collapsed canvas has no size yet; build once it is laid out (next resize).
+      if (w < 2 || h < 2) return;
       build(dpr);
     };
 
@@ -193,6 +195,7 @@ export function ParticleChip({ className }: { className?: string }) {
     };
 
     const draw = (ms: number) => {
+      if (!chipLayer || w < 2 || h < 2) return; // not built yet (canvas had no size)
       const t = ms / 1000;
       mx += (tx - mx) * 0.06;
       my += (ty - my) * 0.06;

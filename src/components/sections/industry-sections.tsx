@@ -14,6 +14,13 @@ import {
 } from "@/content/industries";
 import { Label, SectionHead, StatRow } from "@/components/shared/ui";
 import { ParticleBrain } from "@/components/particles/particle-brain";
+import { FeatureGrid } from "@/components/ui/feature-grid";
+import { TabExplorer } from "@/components/ui/tab-explorer";
+import { ServiceRail } from "@/components/ui/service-rail";
+import { OrbitalServices } from "@/components/ui/orbital-services";
+import { AudienceRotator } from "@/components/ui/audience-rotator";
+import { StackCards } from "@/components/ui/stack-cards";
+import { ExpandingPanels } from "@/components/ui/expanding-panels";
 
 const slugify = (s: string) =>
   s
@@ -28,57 +35,55 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 export function AiMlSections() {
   return (
     <>
-    <section className="section section-tight" data-shape="dust" aria-labelledby="aiml-stats">
+    <section className="section section-tight" id="scale" data-section data-shape="dust" aria-labelledby="aiml-stats">
       <div className="container">
         <SectionHead label="AI / ML" title={<span id="aiml-stats">Delivery at Scale</span>} />
         <StatRow stats={aiMlStats} xl />
       </div>
     </section>
-    <section className="section" id="technologies" data-shape="network" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="tech-title">
+    <section className="section" id="technologies" data-section data-shape="network" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="tech-title">
       <div className="container">
         <SectionHead label="AI / ML" title={<span id="tech-title">AI Technologies We Support</span>} />
-        <ol className="tech-index" data-anim="pop">
-          {aiTechnologyList.map((name, i) => (
-            <li key={name}>
-              <a href={`#tech-${slugify(aiTechnologies[i].name)}`} className="chip chip-accent">
-                <span className="tech-index-num">{num(i)}</span> {name}
-              </a>
-            </li>
-          ))}
-        </ol>
-
-        <div className="tech-list">
-          {aiTechnologies.map((t, i) => (
-            <article key={t.name} id={`tech-${slugify(t.name)}`} className="card tech-block" data-reveal>
-              <div className="tech-head">
-                <span className="tech-num" aria-hidden="true">
-                  {num(i)}
-                </span>
-                <h3>{t.name}</h3>
-                <p className="tech-sub">{t.subtitle}</p>
+        <TabExplorer
+          label="AI technologies"
+          items={aiTechnologies.map((t, i) => ({
+            id: slugify(t.name),
+            name: aiTechnologyList[i] ?? t.name,
+            sub: t.subtitle,
+            panel: (
+              <>
+                <div className="tx-panel-head">
+                  <div>
+                    <p className="tech-sub">{t.subtitle}</p>
+                    <h3>{t.name}</h3>
+                  </div>
+                  <span className="tech-num" aria-hidden="true">
+                    {num(i)}
+                  </span>
+                </div>
                 <p className="tech-body">{t.body}</p>
-              </div>
-              <div className="tech-cols">
-                <div>
-                  <p className="label">Applications &amp; Use Cases</p>
-                  <ul className="tick-list">
-                    {t.uses.map((u) => (
-                      <li key={u}>{u}</li>
-                    ))}
-                  </ul>
+                <div className="tech-cols">
+                  <div>
+                    <p className="label">Applications &amp; Use Cases</p>
+                    <ul className="tick-list">
+                      {t.uses.map((u) => (
+                        <li key={u}>{u}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="label">How Tutornet Solutions Supports It</p>
+                    <ul className="tick-list is-accent">
+                      {t.support.map((u) => (
+                        <li key={u}>{u}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-                <div>
-                  <p className="label">How Tutornet Solutions Supports It</p>
-                  <ul className="tick-list is-accent">
-                    {t.support.map((u) => (
-                      <li key={u}>{u}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+              </>
+            ),
+          }))}
+        />
       </div>
     </section>
     </>
@@ -91,7 +96,7 @@ export function LocalizationSections() {
   const L = localizationLanguages;
   return (
     <>
-      <section className="section" id="languages" data-shape="rings" data-shape-x="-0.5" data-shape-scale="0.85" aria-labelledby="lang-title">
+      <section className="section" id="languages" data-section data-shape="rings" data-shape-x="-0.5" data-shape-scale="0.85" aria-labelledby="lang-title">
         <div className="container">
           <SectionHead label={L.label} title={<span id="lang-title">{L.title}</span>} lead={L.lead} />
           <div className="lang-grid">
@@ -128,25 +133,46 @@ export function LocalizationSections() {
         </div>
       </section>
 
-      <section className="section" id="capabilities" data-shape="wave" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="cap-title">
+      <section className="section" id="capabilities" data-section data-shape="wave" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="cap-title">
         <div className="container">
           <SectionHead label="Localization" title={<span id="cap-title">Our Services</span>} />
-          <ol className="num-grid" data-anim="tilt">
-            {localizationServices.map((s, i) => (
-              <li key={s.title} className="card num-card" data-tilt>
-                <span className="num-card-n">{num(i)}</span>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </li>
-            ))}
-          </ol>
+          <OrbitalServices
+            label="Localization services"
+            hub="Localization"
+            hubSub={`${localizationServices.length} services`}
+            greetings={orbitGreetings}
+            items={localizationServices.map((x, i) => ({
+              id: slugify(x.title),
+              title: x.title,
+              body: x.body,
+              glyph: orbitGlyphs[i] ?? num(i),
+              related: (orbitPairs[i] ?? []).map((j) => slugify(localizationServices[j].title)),
+            }))}
+          />
+          <div className="orb-fallback">
+            <FeatureGrid
+              cols={2}
+              seed={3}
+              label="Localization services"
+              items={localizationServices.map((x, i) => ({ code: num(i), title: x.title, body: <p>{x.body}</p> }))}
+            />
+          </div>
         </div>
       </section>
     </>
   );
 }
 
+/* Orbit of localization services: decorative marks, editorial "often paired with" links
+   (indexes into localizationServices) and greetings for the outer ring. */
+const orbitGlyphs = ["अA", "≋", "Alt", "◎", "▶", "CC", "VO", "LQA", "¶", "ক"];
+const orbitPairs: number[][] = [[3, 7, 8], [5, 0], [5], [9, 0], [5, 6], [4, 1], [4], [8, 0], [7], [3, 0]];
+const orbitGreetings = ["नमस्ते", "வணக்கம்", "నమస్కారం", "নমস্কার", "નમસ્તે", "ನಮಸ್ಕಾರ", "നമസ്കാരം", "ਸਤ ਸ੍ਰੀ ਅਕਾਲ", "ନମସ୍କାର", "آداب", "Hello", "Bonjour"];
+
 /* ------------------------------------------------------------------ EdTech */
+
+/** Decorative marks for the subject panels, in the order of edtechSubjects.items. */
+const subjectGlyphs = ["∑", "H₂O", "Aa", "§", "₹", "</>", "?!", "abc"];
 
 const focusClass = (f: EdtechFocus) => `focus-${slugify(f)}`;
 
@@ -197,87 +223,66 @@ export function EdtechFloat() {
 export function EdtechSections() {
   return (
     <>
-      <section className="section" id="edtech-services" data-shape="helix" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="ed-services">
+      <section className="section" id="edtech-services" data-section data-shape="helix" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="ed-services">
         <div className="container">
           <SectionHead label="EdTech" title={<span id="ed-services">Our EdTech Services</span>} />
-          <ul className="focus-legend" aria-label="Focus areas">
-            {edtechFocus.map((f) => (
-              <li key={f} className={`chip focus-chip ${focusClass(f)}`}>
-                <span className="focus-dot" aria-hidden="true" />
-                {f}
-              </li>
-            ))}
-          </ul>
-          <ol className="num-grid" data-anim="tilt">
-            {edtechServices.map((s, i) => (
-              <li key={s.title} className={`card num-card ${focusClass(s.focus)}`} data-tilt>
-                <span className="num-card-top">
-                  <span className="num-card-n">{num(i)}</span>
-                  <span className="focus-tag">
-                    <span className="focus-dot" aria-hidden="true" />
-                    {s.focus}
-                  </span>
-                </span>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </li>
-            ))}
-          </ol>
+          <ServiceRail
+            label="EdTech services"
+            art={{ "Academic content": "doc", "Digital learning": "play", Assessments: "check" }}
+            groups={edtechFocus.map((f) => ({ name: f, className: focusClass(f) }))}
+            items={edtechServices.map((x) => ({ title: x.title, body: x.body, group: x.focus, groupClass: focusClass(x.focus), image: x.image }))}
+          />
         </div>
       </section>
 
-      <section className="section section-tight" data-shape="clusters" data-shape-x="-0.5" data-shape-scale="0.8" aria-labelledby="ed-who">
-        <div className="container">
-          <Label>EdTech</Label>
-          <h2 id="ed-who" className="h2" data-anim="words">
-            Who We Support
-          </h2>
-          <ul className="who-grid" data-anim="pop">
-            {edtechAudiences.map((a, i) => (
-              <li key={a} className="who-item">
-                <span className="who-n">{num(i)}</span>
-                {a}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section" data-shape="network" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="ed-why">
-        <div className="container">
-          <SectionHead label="Why Tutornet" title={<span id="ed-why">Why Choose Tutornet Solutions?</span>} />
-          <div className="feature-grid feature-grid-3" data-anim="alt">
-            {edtechWhy.map((w, i) => (
-              <article key={w.title} className="card feature-card" data-tilt>
-                <span className="label">{num(i)}</span>
-                <h3>{w.title}</h3>
-                <p>{w.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" data-shape="lattice" data-shape-x="-0.5" data-shape-scale="0.8" aria-labelledby="ed-subjects">
-        <div className="container">
-          <SectionHead label="EdTech" title={<span id="ed-subjects">{edtechSubjects.title}</span>} lead={edtechSubjects.lead} />
-          <ol className="subject-grid" data-anim="tilt">
-            {edtechSubjects.items.map((s, i) => (
-              <li key={s.name} className="card subject-card" data-tilt>
-                <span className="num-card-n">{num(i)}</span>
-                <h3>{s.name}</h3>
-                <ul className="chips">
-                  {s.topics.split(",").map((t) => (
-                    <li key={t} className="chip">
-                      {t.trim()}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <EdtechAudienceSection />
+      <EdtechWhySection />
+      <EdtechSubjectsSection />
     </>
+  );
+}
+
+export function EdtechAudienceSection() {
+  return (
+    <section className="section section-tight" id="audiences" data-section data-shape="clusters" data-shape-x="-0.5" data-shape-scale="0.8" aria-labelledby="ed-who">
+      <div className="container">
+        <Label>EdTech</Label>
+        <h2 id="ed-who" className="h2" data-anim="words">
+          Who We Support
+        </h2>
+        <AudienceRotator items={edtechAudiences} />
+      </div>
+    </section>
+  );
+}
+
+export function EdtechWhySection() {
+  return (
+    <section className="section" id="why" data-section data-shape="network" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="ed-why">
+      <div className="container">
+        <SectionHead label="Why Tutornet" title={<span id="ed-why">Why Choose Tutornet Solutions?</span>} />
+        <StackCards label="Why choose Tutornet Solutions" items={edtechWhy.map((w) => ({ title: w.title, body: w.body, image: w.image }))} />
+      </div>
+    </section>
+  );
+}
+
+export function EdtechSubjectsSection() {
+  return (
+    <section className="section" id="subjects" data-section data-shape="lattice" data-shape-x="-0.5" data-shape-scale="0.8" aria-labelledby="ed-subjects">
+      <div className="container">
+        <SectionHead label="EdTech" title={<span id="ed-subjects">{edtechSubjects.title}</span>} lead={edtechSubjects.lead} />
+        <ExpandingPanels
+          label={edtechSubjects.title}
+          items={edtechSubjects.items.map((x, i) => ({
+            id: slugify(x.name),
+            name: x.name,
+            glyph: subjectGlyphs[i] ?? num(i),
+            image: x.image,
+            topics: x.topics.split(",").map((t) => t.trim()).filter(Boolean),
+          }))}
+        />
+      </div>
+    </section>
   );
 }

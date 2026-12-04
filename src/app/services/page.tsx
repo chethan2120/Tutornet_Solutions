@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
+import { site } from "@/config/site";
 import { serviceGroups, services } from "@/content/services";
-import { sprint, sprintProcess } from "@/content/home-data";
 import { CtaBand, JsonLd, Label, PageHero, breadcrumbLd } from "@/components/shared/ui";
-import { media } from "@/content/media";
+import { SectionNav } from "@/components/ui/section-nav";
+import { ServiceBento } from "@/components/ui/service-bento";
+import { QualityTiers, SprintTimeline } from "@/components/sections/process-sections";
 
 export const metadata = pageMeta({
   title: "Services: AI Data Solutions, Language & Localization, Domain Specific, EdTech & Operations",
@@ -12,10 +14,26 @@ export const metadata = pageMeta({
   path: "/services",
 });
 
+const groupShapes = ["network", "rings", "lattice", "helix"] as const;
+
 export default function ServicesPage() {
+  const nav = [
+    ...serviceGroups.map((g) => ({ id: g.id, label: g.name })),
+    { id: "process", label: "SPRINT process" },
+    { id: "quality", label: "Quality" },
+  ];
+
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Services", path: "/services" }])} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Tutornet Solutions services",
+          itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.title, url: `${site.url}/services/${s.slug}` })),
+        }}
+      />
       <PageHero
         shape="helix"
         label="Services"
@@ -23,63 +41,69 @@ export default function ServicesPage() {
         accent="and language projects"
         lead="AI Data Solutions · Language & Localization · Domain Specific · EdTech & Operations"
         crumbs={[{ href: "/services", label: "Services" }]}
-      />
-
-      {serviceGroups.map((group, gi) => (
-        <section
-          key={group.id}
-          id={group.id}
-          className="section section-tight"
-          data-shape={(["network", "rings", "lattice", "helix"] as const)[gi]}
-          data-shape-x="0.5"
-          data-shape-scale="0.85"
-          aria-labelledby={`group-${group.id}`}
-        >
-          <div className="container">
-            <h2 id={`group-${group.id}`} className="label group-label">
-              [ {group.name} ]
-            </h2>
-            <ul className="service-rows" data-anim="alt">
-              {services
-                .filter((s) => s.group === group.name)
-                .map((s) => {
-                  const n = services.indexOf(s) + 1;
-                  return (
-                    <li key={s.slug}>
-                      <Link href={`/services/${s.slug}`} className="service-row service-row-plain" data-preview={media[s.image].src}>
-                        <span className="label">{String(n).padStart(2, "0")}</span>
-                        <span className="service-row-title">{s.title}</span>
-                        <span className="service-row-body">{s.short}</span>
-                        <span className="card-arrow" aria-hidden="true">
-                          ↗
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-            </ul>
+      >
+        <dl className="hero-facts" data-reveal>
+          <div>
+            <dt>Services</dt>
+            <dd>{services.length}</dd>
           </div>
-        </section>
-      ))}
+          <div>
+            <dt>Service lines</dt>
+            <dd>{serviceGroups.length}</dd>
+          </div>
+          <div>
+            <dt>Delivery stages</dt>
+            <dd>6</dd>
+          </div>
+          <div>
+            <dt>QA tiers</dt>
+            <dd>3</dd>
+          </div>
+        </dl>
+      </PageHero>
 
-      <section className="section" data-shape="wave" data-shape-y="-0.6" aria-labelledby="how">
-        <div className="container">
-          <Label>{sprintProcess.label}</Label>
-          <h2 id="how" className="h2" data-anim="words">
-            {sprintProcess.title} <span className="accent">{sprintProcess.accent}</span>
-          </h2>
-          <ol className="method-grid method-compact method-6" data-anim="tilt">
-            {sprint.map((m) => (
-              <li key={m.code} className="card method-card">
-                <span className="method-num">{m.code}</span>
-                <h3>{m.title}</h3>
-                <p className="method-lead">{m.lead}</p>
-                <p className="method-body">{m.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <SectionNav items={nav} label="Service lines" />
+
+      {serviceGroups.map((group, gi) => {
+        const list = services.filter((s) => s.group === group.name);
+        return (
+          <section
+            key={group.id}
+            id={group.id}
+            data-section
+            className="section section-tight"
+            data-shape={groupShapes[gi]}
+            data-shape-x={gi % 2 ? "-0.5" : "0.5"}
+            data-shape-scale="0.85"
+            aria-labelledby={`group-${group.id}`}
+          >
+            <div className="container svc-group">
+              <div className="svc-group-side">
+                <span className="svc-group-num" aria-hidden="true">
+                  {String(gi + 1).padStart(2, "0")}
+                </span>
+                <Label>
+                  {list.length} {list.length === 1 ? "service" : "services"}
+                </Label>
+                <h2 id={`group-${group.id}`} className="h2" data-anim="words">
+                  {group.name}
+                </h2>
+                <ul className="svc-group-list">
+                  {list.map((s) => (
+                    <li key={s.slug}>
+                      <Link href={`/services/${s.slug}`}>{s.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <ServiceBento items={list} numberOf={(s) => services.indexOf(s) + 1} />
+            </div>
+          </section>
+        );
+      })}
+
+      <SprintTimeline />
+      <QualityTiers />
 
       <CtaBand />
     </>

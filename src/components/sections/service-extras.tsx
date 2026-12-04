@@ -60,13 +60,13 @@ export function AiTrainingSections({ data, title }: { data: AiTraining; title: s
   const { workspace: w, config, console: c } = data;
   return (
     <>
-      <section className="section" data-shape="rings" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="svc-workspace">
+      <section className="section" id="workspace" data-section data-shape="rings" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="svc-workspace">
         <div className="container">
           <SectionHead label={w.label} title={<span id="svc-workspace">{w.title}</span>} />
           <div className="card eval-card" data-reveal>
             <p className="label">{w.instructionLabel}</p>
             <p className="eval-prompt">{w.instruction}</p>
-            <div className="eval-grid">
+            <div className="eval-grid" data-anim="alt">
               {w.responses.map((r) => (
                 <article key={r.name} className={`eval-resp is-${r.tone}`}>
                   <span className="eval-badge">{r.name}</span>
@@ -83,14 +83,14 @@ export function AiTrainingSections({ data, title }: { data: AiTraining; title: s
         </div>
       </section>
 
-      <section className="section" data-shape="lattice" data-shape-x="-0.5" data-shape-scale="0.8" aria-labelledby="svc-config">
+      <section className="section" id="configure" data-section data-shape="lattice" data-shape-x="-0.5" data-shape-scale="0.8" aria-labelledby="svc-config">
         <div className="container">
           <SectionHead label={title} title={<span id="svc-config">{config.title}</span>} lead={config.lead} />
           <ProjectConfig config={config} />
         </div>
       </section>
 
-      <section className="section" data-shape="network" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="svc-console">
+      <section className="section" id="console" data-section data-shape="network" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="svc-console">
         <div className="container">
           <SectionHead label={c.label} title={<span id="svc-console">{c.title}</span>} />
           <div className="card svc-tabs-card console-card" data-reveal>
@@ -138,7 +138,7 @@ export function OtsSections({ data: d, title }: { data: OtsDatasets; title: stri
   const a = d.audioSamples;
   return (
     <>
-      <section className="section" id="ots-categories" data-shape="clusters" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="ots-cat">
+      <section className="section" id="ots-categories" data-section data-shape="clusters" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="ots-cat">
         <div className="container">
           <SectionHead label={title} title={<span id="ots-cat">{d.categories.title}</span>} />
           <div className="card-grid card-grid-2" data-anim="tilt">
@@ -162,10 +162,10 @@ export function OtsSections({ data: d, title }: { data: OtsDatasets; title: stri
         </div>
       </section>
 
-      <section className="section" data-shape="rings" data-shape-x="-0.5" data-shape-scale="0.8" aria-labelledby="ots-ego">
+      <section className="section" id="egocentric" data-section data-shape="rings" data-shape-x="-0.5" data-shape-scale="0.8" aria-labelledby="ots-ego">
         <div className="container">
           <SectionHead label="Egocentric video" title={<span id="ots-ego">{e.title}</span>} />
-          <div className="ego-grid" data-reveal>
+          <div className="ego-grid" data-anim="curtain">
             <div className="card">
               <p className="label">Available Environments</p>
               <ul className="ego-envs">
@@ -226,10 +226,10 @@ export function OtsSections({ data: d, title }: { data: OtsDatasets; title: stri
         </div>
       </section>
 
-      <section className="section" data-shape="wave" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="ots-audio">
+      <section className="section" id="audio" data-section data-shape="wave" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="ots-audio">
         <div className="container">
           <SectionHead label="Speech & audio" title={<span id="ots-audio">{d.audio.title}</span>} />
-          <div className="audio-grid" data-reveal>
+          <div className="audio-grid" data-anim="alt">
             <div className="card">
               <p className="label">Recording Types</p>
               <p className="audio-types">{d.audio.recordingTypes}</p>
@@ -281,7 +281,7 @@ export function OtsSections({ data: d, title }: { data: OtsDatasets; title: stri
         </div>
       </section>
 
-      <section className="section" data-shape="network" data-shape-x="-0.5" data-shape-scale="0.75" aria-labelledby="ots-samples">
+      <section className="section" id="audio-samples" data-section data-shape="network" data-shape-x="-0.5" data-shape-scale="0.75" aria-labelledby="ots-samples">
         <div className="container">
           <SectionHead label="Speech & audio" title={<span id="ots-samples">{a.title}</span>} />
           <div className="card sample-board" data-reveal>
@@ -291,7 +291,7 @@ export function OtsSections({ data: d, title }: { data: OtsDatasets; title: stri
                 <span className="chip console-live">{a.paired.languages.length} Languages</span>
               </div>
               <p className="muted">{a.paired.caption}</p>
-              <ul className="pair-grid">
+              <ul className="pair-grid" data-anim="pop">
                 {a.paired.languages.map((lang, i) => (
                   <li key={lang} className="pair-card">
                     <div className="pair-top">
@@ -334,7 +334,7 @@ export function OtsSections({ data: d, title }: { data: OtsDatasets; title: stri
         </div>
       </section>
 
-      <section className="section" data-shape="lattice" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="ots-license">
+      <section className="section" id="licensing" data-section data-shape="lattice" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="ots-license">
         <div className="container">
           <SectionHead label={title} title={<span id="ots-license">{d.licensing.title}</span>} />
           <ol className="license-grid" data-anim="flip">
@@ -349,7 +349,7 @@ export function OtsSections({ data: d, title }: { data: OtsDatasets; title: stri
         </div>
       </section>
 
-      <section className="section section-tight" id="ots-trade" data-shape="orb" data-shape-scale="0.7" aria-labelledby="ots-trade-title">
+      <section className="section section-tight" id="ots-trade" data-section data-shape="orb" data-shape-scale="0.7" aria-labelledby="ots-trade-title">
         <div className="container">
           <h2 id="ots-trade-title" className="h2 trade-title" data-anim="words">
             {d.trade.title}

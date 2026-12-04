@@ -45,3 +45,21 @@
 - Industry page footer cards now use the doc's wording (Large-Scale Execution, Responsible Data Handling, Structured Project Delivery) with smaller images.
 - Service pages from the updated content Google Doc: AI Training & Evaluation (intro, interactive Learning Loop TRAIN/GUIDE/REFINE/MEASURE, Sample Workspace A/B review, selectable Project Configuration that emails the chosen setup, Evaluation Console tabs) and OTS Datasets (own hero and CTAs, dataset categories, egocentric close-up, speech & audio data, delivery format table, sample folder tree, audio sample cards, licensing, buy/sell cards, case studies, 8 OTS FAQs with FAQPage JSON-LD; SPRINT/QA hidden on this page). Sample buttons open a pre-filled email until the audio/video files are supplied.
 - AI/ML industry page: added the doc's numbers (1.5 Lakh contributors, 1M datasets delivered, 10K+ transcribers, 4K+ audio hours monthly).
+- Added 21st.dev-based section components in `src/components/ui`: scroll-beam timeline, sticky scroll reveal, grid feature cards, bento service tiles, tab explorer, sticky section nav with scroll-spy.
+- Services listing: sticky section bar, group sections with sticky side column + bento photo tiles, SPRINT scroll timeline, QA feature grid, ItemList JSON-LD.
+- Service pages: section bar, overview with at-a-glance bento, capabilities as sticky scroll reveal, SPRINT timeline with stage photos, QA tiers grid, related services bento.
+- Industries listing: sticky scroll reveal of the three industries with swapping photos; hero industry links; ItemList JSON-LD.
+- Industry pages: section bar, AI technologies as a tab explorer (all panels kept in HTML), Localization/EdTech services and Why Tutornet as grid feature cards, photo cards for other industries.
+- In-page section links scroll through the shared Lenis instance (`src/lib/scroll.ts`).
+- Feature grids: Aceternity-style hover (brand wash, growing accent bar, sliding title), diagonal grid entrance, pointer spotlight, and a lone last card now stretches to fill its row.
+- EdTech services: animated focus-area filter (All / Academic content / Digital learning / Assessments) with GSAP Flip re-flow.
+- Fixed AI/ML particle chip crash when its canvas had no size yet (getImageData on width 0).
+- Localization "Our Services" now a radial orbit of the 10 services (after 21st.dev Radial Orbital Timeline) with click-to-focus cards; grid fallback on phones.
+- EdTech page: rotating "Built for" audience line with synced tiles, scroll-stacking Why cards, expanding subject panels (after 21st.dev Text Rotate, Scroll Stacking Cards, Expanding Cards).
+- EdTech services: pinned horizontal-scroll rail with 3D card swing-in, live counter and filter (after 21st.dev Horizontal Scroll); swipe row on phones.
+- Service pages from the content Google Doc, built from reusable content blocks (`src/content/blocks.ts`, copy in `src/content/service-pages.ts`, renderer `src/components/sections/service-blocks.tsx`): Language & Linguistic Services (7 capabilities: translation, transliteration, annotated transcription with Drive audio, localization, validation, LQA, code-switching), Multimedia Localization (workflow flowchart, 5 capabilities, sample request), Healthcare & Medical / BFSI / Telecommunications (services, applications, specialties/verticals, Tamil and Gujarati doctor–patient samples, other domains), E-learning Solutions (9 services with samples linked to the client's Drive folders, EdTech numbers, audiences, why us, subjects, EdTech FAQs) and Business Process Outsourcing (what we handle, approach, SPRINT, closing CTA).
+- Removed SEO-Optimized Educational Content from the EdTech services (9 services, as the doc asks). Healthcare page photo now the doctor–patient image.
+- Feature grids can run a looping "live" animation (cell-to-cell highlight, beam, twinkle, shimmer, caret); on for Beyond Basic Transcription (with emojis), What We Adapt and Explore Other Domains.
+- Domain pages: Project Applications now numbered tiles across the width, specialties/verticals a wide chip card with a count.
+- WebNxt credit now sits faintly at the right of the footer copyright row, on every page, with no extra spacing.
+- Fixed footer particle wordmark lingering over content when scrolling back up (falls back to last section shape, anchor follows footer).
