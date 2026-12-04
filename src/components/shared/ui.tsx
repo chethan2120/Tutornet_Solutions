@@ -123,15 +123,46 @@ export function Marquee({ items, big, reverse }: { items: string[]; big?: boolea
   );
 }
 
+/**
+ * Split a figure like "1.5 Lakh", "500+" or "4K+" into what the count-up needs.
+ * Small whole numbers with a unit (1M, 4K+) count with one decimal so the climb
+ * is visible, then settle on the exact original text.
+ */
+function countProps(value: string) {
+  const m = value.match(/^([^\d]*)(\d[\d,]*(?:\.\d+)?)(.*)$/);
+  if (!m) return null;
+  const n = Number(m[2].replace(/,/g, ""));
+  const given = m[2].split(".")[1]?.length ?? 0;
+  const decimals = given || (n < 10 && /[a-z]/i.test(m[3]) ? 1 : 0);
+  return {
+    "data-count": n,
+    "data-prefix": m[1],
+    "data-suffix": m[3],
+    "data-decimals": decimals || undefined,
+    "data-final": value,
+  };
+}
+
 export function StatRow({ stats, xl }: { stats: { value: string; label: string }[]; xl?: boolean }) {
   return (
     <dl className={`stat-row${xl ? " stat-row-xl" : ""}`} data-anim="curtain">
-      {stats.map((s) => (
-        <div key={s.label}>
-          <dt>{s.label}</dt>
-          <dd>{s.value}</dd>
-        </div>
-      ))}
+      {stats.map((s) => {
+        const count = countProps(s.value);
+        return (
+          <div key={s.label}>
+            <dt>{s.label}</dt>
+            <dd>
+              {count ? (
+                <span {...count} aria-label={s.value}>
+                  {s.value}
+                </span>
+              ) : (
+                s.value
+              )}
+            </dd>
+          </div>
+        );
+      })}
     </dl>
   );
 }

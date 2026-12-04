@@ -257,6 +257,8 @@ export function ParticleMotifs() {
       }
       const scroll = window.scrollY;
       ctx.globalCompositeOperation = light ? "source-over" : "lighter";
+      // Areas that carry their own artwork (e.g. the overview globe) stay clear of motifs.
+      const clear = Array.from(document.querySelectorAll<HTMLElement>("[data-motif-clear]"), (el) => el.getBoundingClientRect());
 
       for (const m of motifs) {
         const cx = m.x * w;
@@ -272,6 +274,10 @@ export function ParticleMotifs() {
               m.vx[k] = m.vy[k] = 0;
             }
           }
+          continue;
+        }
+        if (clear.some((r) => cx > r.left - m.r * 2 && cx < r.right + m.r * 2 && cy > r.top - m.r * 2 && cy < r.bottom + m.r * 2)) {
+          m.formed = false;
           continue;
         }
         // Gather once the motif is inside the viewport band, scatter near the edges.

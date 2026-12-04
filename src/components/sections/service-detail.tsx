@@ -1,7 +1,10 @@
+import Image from "next/image";
 import type { ServiceDetail } from "@/content/service-details";
+import { media } from "@/content/media";
 import { SectionHead, StatRow } from "@/components/shared/ui";
 import { ServiceArt } from "@/components/sections/service-art";
 import { AnnotationToggle, Tabs } from "@/components/sections/service-tabs";
+import { AiTrainingLoop, AiTrainingSections, OtsSections } from "@/components/sections/service-extras";
 
 /** The extra, service-specific sections that sit between the hero photo and the SPRINT process. */
 export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDetail; title: string }) {
@@ -22,7 +25,17 @@ export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDet
                   {d.capabilities.items.map((c) => (
                     <li key={c.code} className="card cap-card" data-tilt>
                       <span className="cap-art">
-                        <ServiceArt name={c.art} />
+                        {c.image ? (
+                          <Image
+                            src={media[c.image].src}
+                            alt={media[c.image].alt}
+                            width={media[c.image].w}
+                            height={media[c.image].h}
+                            sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw"
+                          />
+                        ) : (
+                          <ServiceArt name={c.art} />
+                        )}
                       </span>
                       <span className="num-card-n">{c.code}</span>
                       <h3>{c.title}</h3>
@@ -35,9 +48,13 @@ export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDet
                 </ol>
               </>
             )}
+            {d.aiTraining && <AiTrainingLoop data={d.aiTraining} />}
           </div>
         </section>
       )}
+
+      {d.aiTraining && <AiTrainingSections data={d.aiTraining} title={title} />}
+      {d.ots && <OtsSections data={d.ots} title={title} />}
 
       {d.collect && (
         <section className="section" data-shape="wave" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="svc-collect">
@@ -77,17 +94,38 @@ export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDet
           <div className="container">
             <SectionHead label={title} title={<span id="svc-projects">{d.projects.title}</span>} />
           </div>
-          <ul className="hscroll container" tabIndex={0} aria-label={d.projects.title}>
-            {d.projects.items.map((p) => (
-              <li key={p.title} className="card hscroll-card">
-                <span className="hscroll-art">
-                  <ServiceArt name={p.art} />
-                </span>
-                <h3>{p.title}</h3>
-                <p className="muted">{p.body}</p>
-              </li>
-            ))}
-          </ul>
+          {d.projects.items.some((p) => p.image) ? (
+            <ul className="project-grid container">
+              {d.projects.items.map((p) => {
+                const shot = p.image ? media[p.image] : undefined;
+                return (
+                  <li key={p.title} className="card project-card">
+                    <span className="project-art">
+                      {shot ? (
+                        <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} sizes="(max-width: 720px) 100vw, 40vw" />
+                      ) : (
+                        <ServiceArt name={p.art} />
+                      )}
+                    </span>
+                    <h3>{p.title}</h3>
+                    <p className="muted">{p.body}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <ul className="hscroll container" tabIndex={0} aria-label={d.projects.title}>
+              {d.projects.items.map((p) => (
+                <li key={p.title} className="card hscroll-card">
+                  <span className="hscroll-art">
+                    <ServiceArt name={p.art} />
+                  </span>
+                  <h3>{p.title}</h3>
+                  <p className="muted">{p.body}</p>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       )}
 

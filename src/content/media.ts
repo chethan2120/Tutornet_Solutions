@@ -16,4 +16,12 @@ export const media = {
   dataPrivacy: { src: "/images/web/data-privacy.webp", w: 1600, h: 900, alt: "A padlock over a glowing globe, linked to protected files, people and devices" },
   largeScale: { src: "/images/web/large-scale.webp", w: 1600, h: 900, alt: "A rising bar chart with an arrow climbing upward" },
   projectDelivery: { src: "/images/web/project-delivery.webp", w: 1600, h: 900, alt: "A blue hand and an orange hand meeting in a handshake" },
+  annoLidar: { src: "/images/web/lidar-annotation.webp", w: 1600, h: 900, alt: "A point-cloud sedan inside a glowing 3D bounding box, labelled Vehicle · 3D" },
+  annoSegmentation: { src: "/images/web/image-segmentation.webp", w: 1600, h: 900, alt: "A pixel grid split into two blue tones inside a glowing ellipse" },
+  annoEntity: { src: "/images/web/text-entity.webp", w: 1600, h: 900, alt: "Glowing chips labelled PERSON, LOCATION and DATE over lines of text" },
+  annoTracking: { src: "/images/web/video-tracking.webp", w: 1600, h: 900, alt: "Three video frames tracking one marked object, labelled ID 07 · frames 1–3" },
+  capLabelling: { src: "/images/web/cap-labelling-mid.webp", w: 1600, h: 900, alt: "A mug in a bounding box tagged Object, headphones tagged Speaker, and the word Place highlighted as an entity" },
+  capClassification: { src: "/images/web/cap-classification-mid.webp", w: 1600, h: 900, alt: "Three floating samples: a street photo tagged Image, a sentiment chip tagged Positive, and a waveform tagged Audio" },
+  capSegmentation: { src: "/images/web/cap-segmentation-mid.webp", w: 1600, h: 900, alt: "A cup and an apple, the apple covered by a segmentation mask, with a waveform and a timeline behind them" },
+  capValidation: { src: "/images/web/cap-validation-mid.webp", w: 1600, h: 900, alt: "A pedestrian on a dark street, with a missing mark corrected by a bounding box labelled Pedestrian" },
 } as const;

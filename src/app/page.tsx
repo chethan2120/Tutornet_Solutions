@@ -9,6 +9,7 @@ import { SprintRace } from "@/components/sections/sprint-race";
 import { ProblemCloud } from "@/components/sections/problem-cloud";
 import { StackCards } from "@/components/sections/stack-cards";
 import { FaqSection } from "@/components/sections/faq-section";
+import { HeroGlobe } from "@/components/hero-globe";
 import { faqs } from "@/content/faq";
 
 export const metadata = pageMeta({
@@ -66,18 +67,23 @@ export default function HomePage() {
 
       <Marquee items={languages} />
 
-      {/* Company overview: a compact graphic, with the three tabs below it. */}
+      {/* Company overview: the copy beside a particle Earth, with the three tabs below. */}
       <section className="section" id="about" data-shape="orb" data-shape-scale="0.9" aria-labelledby="about-title">
         <div className="container">
-          <SectionHead
-            label={overview.label}
-            title={
-              <span id="about-title">
-                {overview.title} <span className="accent">{overview.accent}</span>
-              </span>
-            }
-            lead={overview.lead}
-          />
+          <div className="overview-split">
+            <SectionHead
+              label={overview.label}
+              title={
+                <span id="about-title">
+                  {overview.title} <span className="accent">{overview.accent}</span>
+                </span>
+              }
+              lead={overview.lead}
+            />
+            <div className="overview-globe" data-motif-clear>
+              <HeroGlobe />
+            </div>
+          </div>
           <div className="feature-grid feature-grid-3" data-anim="tilt">
             {pillars.map((p) => (
               <article key={p.code} className="card feature-card" data-tilt>

@@ -1,4 +1,5 @@
 import {
+  aiMlStats,
   aiTechnologies,
   aiTechnologyList,
   edtechAudiences,
@@ -11,7 +12,7 @@ import {
   localizationServices,
   type EdtechFocus,
 } from "@/content/industries";
-import { Label, SectionHead } from "@/components/shared/ui";
+import { Label, SectionHead, StatRow } from "@/components/shared/ui";
 import { ParticleBrain } from "@/components/particles/particle-brain";
 
 const slugify = (s: string) =>
@@ -26,6 +27,13 @@ const num = (i: number) => String(i + 1).padStart(2, "0");
 
 export function AiMlSections() {
   return (
+    <>
+    <section className="section section-tight" data-shape="dust" aria-labelledby="aiml-stats">
+      <div className="container">
+        <SectionHead label="AI / ML" title={<span id="aiml-stats">Delivery at Scale</span>} />
+        <StatRow stats={aiMlStats} xl />
+      </div>
+    </section>
     <section className="section" id="technologies" data-shape="network" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="tech-title">
       <div className="container">
         <SectionHead label="AI / ML" title={<span id="tech-title">AI Technologies We Support</span>} />
@@ -73,6 +81,7 @@ export function AiMlSections() {
         </div>
       </div>
     </section>
+    </>
   );
 }
 

@@ -4,7 +4,7 @@
 import type { Industry } from "@/content/industries";
 
 export type FaqItem = { q: string; a: string };
-export type FaqGroup = { id: Industry["slug"]; group: string; items: FaqItem[] };
+export type FaqGroup = { id: Industry["slug"] | "ots-datasets"; group: string; items: FaqItem[] };
 
 export const faqIntro = {
   label: "FAQ",
@@ -121,6 +121,46 @@ export const faqs: FaqGroup[] = [
     ],
   },
 ];
+
+/** OTS Datasets service page FAQ ("FAQs" under Service page 4 in the content doc). */
+export const otsFaq: FaqGroup = {
+  id: "ots-datasets",
+  group: "OTS Datasets",
+  items: [
+    {
+      q: "How can I find the right dataset for my AI project?",
+      a: "Share your use case, preferred data type, language, domain, and volume requirements with us. Our team can help identify datasets that align with your project's objectives.",
+    },
+    {
+      q: "Can I purchase datasets in bulk for large-scale AI training?",
+      a: "Yes. Bulk dataset requirements can be discussed based on available inventory, dataset volume, licensing conditions, and project requirements.",
+    },
+    {
+      q: "Can I request a dataset that is not currently available in your catalogue?",
+      a: "Absolutely. If your required dataset is not currently available, share your specifications with us. We can explore suitable sourcing or custom data collection possibilities.",
+    },
+    {
+      q: "How do I evaluate a dataset before making a purchase?",
+      a: "You can request relevant sample files and dataset information to assess suitability, recording quality, annotation status, and alignment with your intended application, subject to access permissions.",
+    },
+    {
+      q: "Can datasets be customized according to specific project requirements?",
+      a: "Depending on the dataset and its availability, customization options such as language selection, domain requirements, annotation formats, metadata, and other specifications can be discussed.",
+    },
+    {
+      q: "What should I know about dataset ownership and usage rights?",
+      a: "Every dataset is subject to its applicable ownership, contributor permissions, licensing terms, and usage restrictions. Relevant rights and conditions are discussed before any transaction.",
+    },
+    {
+      q: "I have datasets to offer. Can Tutornet Solutions help me find potential buyers?",
+      a: "Yes. We welcome enquiries from organizations and data providers interested in offering datasets. Each submission is reviewed for quality, ownership, consent, and licensing suitability before being considered.",
+    },
+    {
+      q: "How do I get started with a dataset enquiry?",
+      a: "Please reach out to us at contact@tutornetsolution.com with your requirements and let us know whether you are interested in purchasing or offering datasets. Our team will review your enquiry and get back to you with relevant options, availability, and next steps.",
+    },
+  ],
+};
 
 export function getFaqGroup(id: FaqGroup["id"]) {
   return faqs.find((g) => g.id === id);

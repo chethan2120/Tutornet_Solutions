@@ -83,7 +83,7 @@ export function MotionProvider() {
           opacity: 1,
           clearProps: "transform,filter,clipPath",
         });
-        counts.forEach((el) => (el.textContent = formatCount(Number(el.dataset.count), el)));
+        counts.forEach((el) => (el.textContent = el.dataset.final ?? formatCount(Number(el.dataset.count), el)));
         return;
       }
 
@@ -230,7 +230,8 @@ export function MotionProvider() {
         gsap.set(el, { opacity: 1 });
         gsap.set(items, { opacity: 1, clipPath: "inset(100% 0 0 0)", y: 30 });
         onEnter(el, () =>
-          gsap.to(items, { clipPath: "inset(0% 0 0 0)", y: 0, duration: 1, ease: "power4.out", stagger: 0.09 }),
+          // Drop the clip once revealed so glows and shadows can spill past the box.
+          gsap.to(items, { clipPath: "inset(0% 0 0 0)", y: 0, duration: 1, ease: "power4.out", stagger: 0.09, clearProps: "clipPath,transform" }),
         );
       });
 
@@ -312,7 +313,16 @@ export function MotionProvider() {
           start: "top 90%",
           once: true,
           onEnter: () =>
-            gsap.to(obj, { v: end, duration: 1.8, ease: "power2.out", onUpdate: () => (el.textContent = formatCount(obj.v, el)) }),
+            gsap.to(obj, {
+              v: end,
+              duration: 2.2,
+              ease: "power3.out",
+              onUpdate: () => (el.textContent = formatCount(obj.v, el)),
+              // Settle on the exact source text (e.g. "1M" rather than "1.0M").
+              onComplete: () => {
+                if (el.dataset.final) el.textContent = el.dataset.final;
+              },
+            }),
         });
       });
 
