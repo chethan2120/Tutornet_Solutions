@@ -2952,3 +2952,14 @@ iframe, video, canvas, table { max-width: 100%; }
 }
 /* Two numbers per row keeps values like "1.5 Lakh" and "3 Months" on one line. */
 .case-card .metric-chips:has(> :nth-child(4)) { grid-template-columns: repeat(2, 1fr); }
+
+/* Sticky reveal with photos: the frame matches the 16:9 photos so nothing is cropped, and the counter sits in a strip below. */
+@media (min-width: 961px) {
+  .sr:has(.sr-stick img) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+}
+.sr-panel:has(> .sr-visual > img) { height: auto; padding-bottom: 5.5rem; }
+.sr-panel:has(> .sr-visual > img)::before { content: ""; display: block; aspect-ratio: 16 / 9; }
+.sr-visual:has(> img) { inset: 0 0 auto; aspect-ratio: 16 / 9; }
+.sr-visual:has(> img)::after { display: none; }
+.sr-inline:has(> img) { aspect-ratio: 16 / 9; }
+.sr-block .cap-examples { margin-top: var(--space-3); }

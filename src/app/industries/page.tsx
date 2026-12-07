@@ -53,7 +53,8 @@ export default function IndustriesPage() {
           <StickyReveal
             label="Industry photos"
             items={industries.map((ind) => {
-              const m = media[ind.image];
+              // The AI/ML photo is taller than this 16:9 panel, so use the wide version of the same brain.
+              const m = media[ind.image === "aiBrain" ? "industryTechnology" : ind.image];
               return {
                 id: `ind-${ind.slug}`,
                 kicker: `${ind.code} / Industry`,

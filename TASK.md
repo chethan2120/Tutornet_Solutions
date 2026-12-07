@@ -64,3 +64,4 @@
 - WebNxt credit now sits faintly at the right of the footer copyright row, on every page, with no extra spacing.
 - Fixed footer particle wordmark lingering over content when scrolling back up (falls back to last section shape, anchor follows footer).
 - Case studies rewritten from the updated content Google Doc: 6 updated and 5 new (image dataset, verbatim transcription, 3D point cloud, X-ray, egocentric), each with an outcome statement; client quotes only where the doc supplies or keeps one. Larger step cards and a sticky At a glance panel.
+- Sticky scroll photo panels (service capabilities, Industries page) now use a 16:9 frame so photos are no longer cropped; the counter sits below the photo.
