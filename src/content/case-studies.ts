@@ -32,7 +32,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "hindi-rlhf-at-scale",
-    image: "hindiLearning",
+    image: "caseHindi",
     num: "01",
     title: "Hindi LLM Evaluation At Scale",
     client: "A foundation-model lab",
@@ -65,7 +65,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "multilingual-benchmark",
-    image: "conversation",
+    image: "caseBenchmark",
     num: "02",
     title: "Six-Language Model Benchmark",
     client: "A global AI platform",
@@ -99,7 +99,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "stem-tutor-evaluation",
-    image: "sprintRampUp",
+    image: "caseStem",
     num: "03",
     title: "STEM Tutor Evaluation",
     client: "An AI tutoring start-up",
@@ -132,7 +132,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "voice-assistant-speech-data",
-    image: "speechField",
+    image: "caseVoice",
     num: "04",
     title: "Voice Assistant Speech Data",
     client: "Consumer Electronics Company",
@@ -175,7 +175,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "chatbot-localization-banking",
-    image: "sprintPrepare",
+    image: "caseBanking",
     num: "05",
     title: "Banking Chatbot Localization",
     client: "A private-sector bank",
@@ -210,7 +210,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "exam-question-bank",
-    image: "edtechScene",
+    image: "caseExam",
     num: "06",
     title: "Exam Question Bank For Adaptive Learning",
     client: "A national ed-tech platform",
@@ -244,7 +244,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "diverse-image-dataset",
-    image: "projectOcr",
+    image: "caseImages",
     num: "07",
     title: "Diverse Image Dataset For AI Training",
     client: "AI Technology Company",
@@ -294,7 +294,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "regional-verbatim-transcription",
-    image: "projectMultilingual",
+    image: "caseTranscript",
     num: "08",
     title: "Regional Languages Verbatim Transcription At Scale",
     client: "Game Development Company",
@@ -335,7 +335,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "3d-point-cloud-annotation",
-    image: "annoLidar",
+    image: "caseLidar",
     num: "09",
     title: "3D Point Cloud Annotation",
     client: "Automotive Company",
@@ -371,7 +371,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "xray-collection-medical-annotation",
-    image: "industryHealthcare",
+    image: "caseXray",
     num: "10",
     title: "X-Ray Image Collection & Medical Annotation",
     client: "Healthcare Company",
@@ -416,7 +416,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "egocentric-data-physical-ai",
-    image: "projectEgocentric",
+    image: "caseEgo",
     num: "11",
     title: "Accelerating Physical AI Through Egocentric Data Collection",
     client: "Robotics & Automation Company",
