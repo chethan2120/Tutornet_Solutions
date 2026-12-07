@@ -121,7 +121,7 @@ export function SiteHeader() {
         </button>
       </nav>
 
-      <div id="menu-services" className={`mega${menu === "services" ? " is-open" : ""}`} onMouseEnter={() => openMenu("services")}>
+      <div id="menu-services" className={`mega${menu === "services" ? " is-open" : ""}`} onMouseEnter={() => openMenu("services")} data-lenis-prevent>
         <div className="mega-grid mega-services">
           {serviceGroups.map((group) => (
             <div key={group.id}>
@@ -149,7 +149,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div id="menu-industries" className={`mega mega-narrow${menu === "industries" ? " is-open" : ""}`} onMouseEnter={() => openMenu("industries")}>
+      <div id="menu-industries" className={`mega mega-narrow${menu === "industries" ? " is-open" : ""}`} onMouseEnter={() => openMenu("industries")} data-lenis-prevent>
         <ul className="mega-grid mega-industries">
           {industries.map((i) => (
             <li key={i.slug}>

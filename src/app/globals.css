@@ -1126,7 +1126,7 @@ html.has-cursor .cursor { display: block; }
 .pc-item:hover, .pc-item:focus-within { opacity: 1; filter: none; z-index: 3; }
 .pc-item a:hover [data-decode], .pc-item a:focus-visible [data-decode] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.3em; }
 @keyframes pc-float { from { transform: translateY(-8px); } to { transform: translateY(10px); } }
-@media (max-width: 900px) {
+@media (max-width: 1240px) {
   .problem-cloud { min-height: 0; display: block; }
   .pc-stage { position: static; display: grid; gap: 0.6rem; width: min(640px, 100% - 2 * var(--gutter)); margin: var(--space-4) auto 0; }
   .pc-item { position: static; max-width: none; opacity: 1; filter: none; translate: none; animation: none; font-size: 0.92rem; }
@@ -1252,7 +1252,7 @@ a.card:hover .card-media img, a.card:focus-visible .card-media img { transform: 
 }
 
 /* Responsive rules for the panels, forms and role list */
-@media (min-width: 641px) and (max-width: 899px) {
+@media (min-width: 641px) {
   .rail-track { grid-template-columns: 1fr 1fr; }
   .rail-end { grid-column: 1 / -1; }
 }
@@ -1314,7 +1314,7 @@ a.card:hover .card-media img, a.card:focus-visible .card-media img { transform: 
 .sprint-stages li.is-passed .sprint-name { color: var(--ink); }
 .sprint-stages li.is-active .sprint-name { color: var(--accent); }
 .sprint-stages li.is-active .sprint-marker { color: var(--ice); }
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .sprint-card { padding: var(--space-2); }
   .sprint-stages { height: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem 0.5rem; margin-top: var(--space-2); }
   .sprint-stages li { position: static; translate: none; white-space: normal; }
@@ -1465,12 +1465,16 @@ a.card:hover .card-media img, a.card:focus-visible .card-media img { transform: 
 @media (prefers-reduced-motion: reduce) { .ef-card, .ef-symbols li { animation: none; } }
 .hero-title.display-xl { font-size: clamp(2rem, 1.05rem + 3.8vw, 5rem); }
 /* 13 floating statements need a taller stage on desktop. */
-@media (min-width: 901px) { .problem-cloud { min-height: 1150px; } }
-@media (max-width: 900px) {
+@media (min-width: 1241px) { .problem-cloud { min-height: 1150px; } }
+@media (max-width: 1240px) {
   .pc-stage { grid-template-columns: minmax(0, 1fr); }
   .pc-item { width: auto; min-width: 0; }
   .pc-item a { flex-wrap: wrap; gap: 0.3rem 1rem; }
   .pc-item [data-decode] { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  .pc-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(1040px, 100% - 2 * var(--gutter)); }
+  .pc-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 /* Localization: animated particle world map in place of the photo. */
 .world-map { aspect-ratio: 16 / 7.5; background: #020a1f; }
@@ -1745,10 +1749,12 @@ a.card:hover .card-media img, a.card:focus-visible .card-media img { transform: 
 .loop-block .tag-cloud { margin-top: 0; }
 .loop-deliver { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); letter-spacing: -0.02em; color: var(--ink) !important; }
 .loop-steps { display: flex; gap: 0.4rem; }
-.loop-steps button { flex: 1; height: 4px; border: 0; border-radius: 4px; background: var(--line-strong); cursor: pointer; transition: background 0.3s var(--ease); }
+.loop-steps button { position: relative; flex: 1; height: 4px; border: 0; border-radius: 4px; background: var(--line-strong); cursor: pointer; transition: background 0.3s var(--ease); }
+/* The bars are 4px tall; this gives them a finger-sized hit area. */
+.loop-steps button::after { content: ""; position: absolute; inset: -14px 0; }
 .loop-steps button.is-active { background: var(--accent); }
 @media (max-width: 960px) { .loop { grid-template-columns: 1fr; } }
-@media (max-width: 480px) { .loop-node { width: 76px; font-size: 0.62rem; } .loop-node .stage-glyph { width: 24px; height: 24px; } }
+@media (max-width: 480px) { .loop-node { width: 76px; font-size: 0.68rem; } .loop-node .stage-glyph { width: 24px; height: 24px; } }
 
 .eval-card { margin-top: var(--space-4); display: grid; gap: var(--space-2); }
 .eval-prompt { padding: 1rem 1.2rem; border: 1px dashed var(--line-strong); border-radius: var(--radius-m); font-size: var(--step-1); color: var(--ink) !important; background: var(--sunk-soft); }
@@ -1814,7 +1820,7 @@ a.card:hover .card-media img, a.card:focus-visible .card-media img { transform: 
 .sample-board-items { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: var(--space-2); }
 .sample-board-items li { display: grid; gap: 0.5rem; justify-items: start; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--sunk-soft); }
 .sample-board-items h4, .pair-card h4, .spec-list h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
-.sample-link { font-size: 0.86rem; color: var(--ice); }
+.sample-link { padding-block: 0.3rem; font-size: 0.86rem; color: var(--ice); }
 .sample-link:hover { color: var(--accent); }
 @media (max-width: 560px) { .sample-board-items { grid-template-columns: 1fr; } }
 
@@ -2470,7 +2476,8 @@ a.card:hover .card-media img, a.card:focus-visible .card-media img { transform: 
 @media (max-width: 760px) {
   .sc { --sc-top: 136px; gap: 1.4rem; }
   .sc-card { top: calc(var(--sc-top) + var(--i) * 10px); }
-  .sc-inner { grid-template-columns: 1fr; min-height: 300px; gap: 1.2rem; }
+  .sc-inner { grid-template-columns: 1fr; min-height: 300px; gap: 1rem; }
+  .sc-photo { aspect-ratio: 5 / 2; }
 }
 
 /* ---------- Expanding subject panels (after 21st.dev "Expanding Cards") ---------- */
@@ -2963,3 +2970,42 @@ iframe, video, canvas, table { max-width: 100%; }
 .sr-visual:has(> img)::after { display: none; }
 .sr-inline:has(> img) { aspect-ratio: 16 / 9; }
 .sr-block .cap-examples { margin-top: var(--space-3); }
+
+/* Very narrow phones: three numbers do not fit side by side, so the last one takes its own row. */
+@media (max-width: 420px) {
+  .metric-band:has(> :nth-child(3):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric-band:has(> :nth-child(3):last-child) > :last-child { grid-column: 1 / -1; }
+}
+
+/* ---------- Short screens ---------- */
+/* Small laptops: tighten the pinned and stacking sections so a whole card fits under the header. */
+.is-pinned .rail-track { top: calc(50% + 36px); }
+@media (max-height: 820px) {
+  .is-pinned .rail-panel { gap: 0.6rem; padding: var(--space-3); }
+  .is-pinned .rail-media { aspect-ratio: 5 / 2; }
+  .is-pinned .rail-num { font-size: 3rem; }
+}
+@media (max-height: 760px) {
+  .is-pinned .rail-media { aspect-ratio: 3 / 1; }
+  .mega { max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain; }
+  .hs-track { margin-top: 0.8rem; }
+  .hs-inner { min-height: 340px; padding: 1rem; }
+  .hs-photo { margin-top: 0.8rem; aspect-ratio: 5 / 2; }
+  .sc { --sc-top: 146px; }
+  .sc-card { top: calc(var(--sc-top) + var(--i) * 12px); }
+}
+@media (min-width: 760px) and (max-height: 760px) {
+  .stack-card { top: calc(96px + var(--i) * 14px); padding-block: var(--space-3) var(--space-2); }
+}
+@media (max-width: 1180px) and (max-height: 760px) { .mega-link small { display: none; } }
+/* Landscape phones: nothing taller than the screen may stick, or its lower half can never be
+   reached. Keep 640px in step with the matchMedia queries in method-rail, service-rail and both
+   stack-cards components. */
+@media (max-height: 639.98px) {
+  .stack-card, .sc-card, .svc-group-side, .contact-aside, .compare, .faq-aside, .tl-side, .case-results > .side-panel { position: relative; top: auto; }
+}
+@media (min-width: 761px) and (max-height: 639.98px) {
+  .hs-track { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+  .hs-card { scroll-snap-align: start; }
+  .hs-progress { display: none; }
+}

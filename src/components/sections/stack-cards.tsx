@@ -32,7 +32,7 @@ export function StackCards({ cards }: { cards: Card[] }) {
     const el = root.current;
     if (!el) return;
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 760px) and (prefers-reduced-motion: no-preference)", () => {
+    mm.add("(min-width: 760px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)", () => {
       const items = Array.from(el.querySelectorAll<HTMLElement>(".stack-card"));
       items.forEach((card, i) => {
         const next = items[i + 1];

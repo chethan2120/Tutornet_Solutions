@@ -67,7 +67,8 @@ export function ProblemCloud() {
           targets.forEach((t, i) => decode(t, i * 140));
           io?.disconnect();
         },
-        { threshold: 0.3 },
+        // Measured against the screen, not the section: on short screens 30% of the list never fits.
+        { rootMargin: "0px 0px -25% 0px" },
       );
       io.observe(el);
     }

@@ -22,11 +22,12 @@ export function StackCards({ items, label }: { items: StackItem[]; label: string
 
   useEffect(() => {
     const el = root.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
     const cards = Array.from(el.querySelectorAll<HTMLElement>(".sc-card"));
     const stickTop = (c: HTMLElement) => parseFloat(getComputedStyle(c).top) || 0;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(min-height: 640px) and (prefers-reduced-motion: no-preference)", () => {
       cards.forEach((card, i) => {
         const inner = card.querySelector<HTMLElement>(".sc-inner");
         if (!inner) return;
@@ -63,8 +64,8 @@ export function StackCards({ items, label }: { items: StackItem[]; label: string
           });
         }
       });
-    }, el);
-    return () => ctx.revert();
+    });
+    return () => mm.revert();
   }, [n]);
 
   return (

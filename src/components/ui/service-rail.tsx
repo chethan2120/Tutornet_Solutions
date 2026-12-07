@@ -74,7 +74,7 @@ export function ServiceRail({ items, groups, label, art }: { items: RailItem[]; 
     setCount(0);
 
     const mm = gsap.matchMedia();
-    mm.add({ wide: "(min-width: 761px) and (prefers-reduced-motion: no-preference)", reduce: "(prefers-reduced-motion: reduce)" }, (c) => {
+    mm.add({ wide: "(min-width: 761px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)", reduce: "(prefers-reduced-motion: reduce)" }, (c) => {
       const { wide, reduce } = c.conditions as { wide: boolean; reduce: boolean };
       // Cards arriving after a filter change (not on first paint, where MotionProvider-style reveal is enough).
       if (!first.current && !reduce) gsap.fromTo(cards, { y: 50, opacity: 0, rotateY: -12 }, { y: 0, opacity: 1, rotateY: 0, duration: 0.7, ease: "power3.out", stagger: 0.06 });

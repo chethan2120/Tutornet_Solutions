@@ -15,7 +15,7 @@ type Step = { code: string; title: string; lead: string; body?: string; points?:
 /**
  * Pinned process section. On desktop the section holds still while you scroll:
  * the intro shrinks away, the steps slide in sideways, and a rail on the right
- * counts progress. On small screens or with reduced motion it is a plain stack.
+ * counts progress. On small or short screens, or with reduced motion, it is a plain stack.
  */
 export function MethodRail({
   steps,
@@ -41,7 +41,7 @@ export function MethodRail({
     if (!el) return;
     const mm = gsap.matchMedia();
 
-    mm.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
+    mm.add("(min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)", () => {
       const intro = el.querySelector<HTMLElement>(".rail-intro");
       const track = el.querySelector<HTMLElement>(".rail-track");
       const fill = el.querySelector<HTMLElement>(".rail-fill");
