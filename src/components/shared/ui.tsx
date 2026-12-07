@@ -243,7 +243,7 @@ export function CaseCard({ study }: { study: CaseStudy }) {
         ))}
       </dl>
       <span className="label muted case-meta">
-        {study.client} · {service?.title} · {study.period}
+        {study.client} · {study.serviceLabel ?? service?.title} · {study.period}
       </span>
     </Link>
   );
@@ -360,7 +360,7 @@ export function EngagementPanel({ study }: { study: CaseStudy }) {
     <aside className="side-panel card" data-anim="blur" aria-label="Engagement summary">
       <p className="label">At a glance</p>
       <dl className="panel-metrics">
-        {study.metrics.map((m) => (
+        {(study.glance ?? study.metrics).map((m) => (
           <div key={m.label}>
             <dd>{m.value}</dd>
             <dt>{m.label}</dt>
@@ -374,16 +374,22 @@ export function EngagementPanel({ study }: { study: CaseStudy }) {
         </div>
         <div>
           <dt>Industry</dt>
-          <dd>{industry ? <Link href={`/industries/${industry.slug}`}>{industry.title}</Link> : "—"}</dd>
+          <dd>{industry ? <Link href={`/industries/${industry.slug}`}>{study.industryLabel ?? industry.title}</Link> : "—"}</dd>
         </div>
         <div>
           <dt>Service</dt>
-          <dd>{service ? <Link href={`/services/${service.slug}`}>{service.title}</Link> : "—"}</dd>
+          <dd>{service ? <Link href={`/services/${service.slug}`}>{study.serviceLabel ?? service.title}</Link> : "—"}</dd>
         </div>
         <div>
           <dt>Period</dt>
           <dd>{study.period}</dd>
         </div>
+        {study.details?.map((d) => (
+          <div key={d.label}>
+            <dt>{d.label}</dt>
+            <dd>{d.value}</dd>
+          </div>
+        ))}
       </dl>
     </aside>
   );

@@ -51,7 +51,7 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
         </dl>
         <p className="label muted" data-reveal>
           Client: {c.client} · Service:{" "}
-          {service && <Link href={`/services/${service.slug}`}>{service.title}</Link>}
+          {service && <Link href={`/services/${service.slug}`}>{c.serviceLabel ?? service.title}</Link>}
         </p>
       </PageHero>
 
@@ -61,18 +61,22 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
         <div className="container narrow">
           <Label>The challenge</Label>
           <h2 id="challenge" className="h2" data-anim="words">
-            What wasn&apos;t working
+            What Wasn&apos;t Working
           </h2>
-          <p className="lead" data-reveal>
-            {c.challenge}
-          </p>
+          <div className="case-challenge">
+            {c.challenge.map((p) => (
+              <p key={p} className="lead" data-reveal>
+                {p}
+              </p>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="section" data-shape="wave" data-shape-y="-0.6" aria-labelledby="approach">
         <div className="container">
-          <SectionHead label="The approach" title={<span id="approach">How we ran it</span>} />
-          <ol className="method-grid method-compact method-3" data-anim="tilt">
+          <SectionHead label="The approach" title={<span id="approach">How We Ran It</span>} />
+          <ol className="case-steps" data-steps={c.approach.length} data-anim="tilt">
             {c.approach.map((a, i) => (
               <li key={a.title} className="card method-card">
                 <span className="method-num">0{i + 1}</span>
@@ -85,26 +89,38 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
       </section>
 
       <section className="section" data-shape="network" data-shape-x="-0.5" data-shape-scale="0.8" aria-labelledby="results">
-        <div className="container results-grid">
+        <div className="container results-grid case-results">
           <EngagementPanel study={c} />
           <div>
             <Label>The results</Label>
             <h2 id="results" className="h2" data-anim="words">
-              What changed
+              What Changed
             </h2>
             <ul className="result-list" data-anim="alt">
               {c.results.map((r) => (
-                <li key={r}>
-                  {r}
+                <li key={r.body}>
+                  {r.title && <strong>{r.title}</strong>}
+                  {r.body}
                 </li>
               ))}
             </ul>
-            <figure className="quote card" data-anim="blur">
-              <blockquote>“{c.quote.text}”</blockquote>
-              <figcaption className="label">
-                {c.quote.role}, {c.client}
-              </figcaption>
-            </figure>
+            <div className="card case-outcome" data-anim="blur">
+              <h3>The Outcome</h3>
+              <p>{c.outcome.text}</p>
+              {c.outcome.points && (
+                <ul>
+                  {c.outcome.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            {c.quote && (
+              <figure className="quote card" data-anim="blur">
+                <blockquote>“{c.quote.text}”</blockquote>
+                <figcaption className="label">{c.quote.by}</figcaption>
+              </figure>
+            )}
           </div>
         </div>
       </section>

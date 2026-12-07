@@ -9,7 +9,7 @@
 - Added Lenis smooth scroll, GSAP reveals, count-ups, and scroll-to-top on every route change.
 - Added sitemap.xml, robots.txt, per-page metadata, canonical URLs, Organization/Service/Breadcrumb JSON-LD.
 - Added favicon from logo mark, custom 404, footer WebNxt credit.
-- Placeholder: case studies, stats (1,500+ experts, 40+ device types, etc.) are dummy data; replace before launch.
+- Placeholder: stats (1,500+ experts, 40+ device types, etc.) are dummy data; replace before launch.
 - Centred all hero content with the particle form behind it.
 - Particles now assemble from a wide scatter with a vortex swirl; section changes burst and reform; click/scroll shockwaves.
 - Preloader shows the scatter behind the counter, then hands off to the particle assembly.
@@ -63,3 +63,4 @@
 - Domain pages: Project Applications now numbered tiles across the width, specialties/verticals a wide chip card with a count.
 - WebNxt credit now sits faintly at the right of the footer copyright row, on every page, with no extra spacing.
 - Fixed footer particle wordmark lingering over content when scrolling back up (falls back to last section shape, anchor follows footer).
+- Case studies rewritten from the updated content Google Doc: 6 updated and 5 new (image dataset, verbatim transcription, 3D point cloud, X-ray, egocentric), each with an outcome statement; client quotes only where the doc supplies or keeps one. Larger step cards and a sticky At a glance panel.

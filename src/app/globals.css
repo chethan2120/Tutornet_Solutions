@@ -2923,3 +2923,32 @@ iframe, video, canvas, table { max-width: 100%; }
   .hero-facts > div { min-width: 0; padding-inline: 0.6rem; text-align: center; }
   .hero-facts > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* Case study pages: roomy step cards (3, 4, 5 or 6 steps always fill their rows), outcome card, sticky facts panel. */
+.case-challenge { display: grid; gap: 1.1rem; }
+.case-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; margin-top: var(--space-4); }
+.case-steps > li { grid-column: span 2; padding: 2rem; }
+.case-steps[data-steps="4"] > li, .case-steps[data-steps="5"] > li:nth-child(n + 4) { grid-column: span 3; }
+.case-steps .method-lead { font-size: 1.02rem; line-height: 1.6; margin-bottom: 0; }
+.case-results { align-items: start; }
+.result-list strong { display: block; margin-bottom: 0.25rem; color: var(--ink); }
+.case-outcome { padding: 1.6rem; }
+.case-outcome h3 { font-size: var(--step-1); margin-bottom: 0.6rem; }
+.case-outcome ul { display: grid; gap: 0.5rem; margin-top: 0.8rem; }
+.case-outcome li { position: relative; padding-left: 1.5rem; }
+.case-outcome li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+.case-outcome + .quote { margin-top: 0.8rem; }
+.case-results .quote blockquote { font-size: var(--step-1); line-height: 1.35; }
+/* Three-number studies fill the row instead of leaving an empty fourth cell. */
+.metric-band:has(> :nth-child(3):last-child), .metric-chips:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
+.panel-metrics > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 1001px) { .case-results > .side-panel { position: sticky; top: 7rem; } }
+@media (max-width: 1000px) {
+  .case-steps > li, .case-steps[data-steps] > li:nth-child(n) { grid-column: span 3; }
+  .case-steps > li:last-child:nth-child(odd) { grid-column: 1 / -1 !important; }
+}
+@media (max-width: 640px) {
+  .case-steps > li, .case-steps[data-steps] > li:nth-child(n) { grid-column: 1 / -1; padding: 1.5rem; }
+}
+/* Two numbers per row keeps values like "1.5 Lakh" and "3 Months" on one line. */
+.case-card .metric-chips:has(> :nth-child(4)) { grid-template-columns: repeat(2, 1fr); }
