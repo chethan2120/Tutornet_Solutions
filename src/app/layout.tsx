@@ -42,7 +42,6 @@ const orgLd = {
   url: site.url,
   logo: `${site.url}${site.logo}`,
   email: site.email,
-  telephone: site.phone,
   sameAs: [site.linkedin],
   address: {
     "@type": "PostalAddress",

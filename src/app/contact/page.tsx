@@ -29,8 +29,7 @@ const fields: Field[] = [
 
 const channels = [
   { label: "Email", value: site.email, href: emailHref() },
-  { label: "Phone", value: site.phone, href: site.phoneHref },
-  { label: "WhatsApp", value: "Message us directly", href: whatsappHref(), external: true },
+  { label: "WhatsApp only", value: site.phone, href: whatsappHref(), external: true },
 ];
 
 export default function ContactPage() {

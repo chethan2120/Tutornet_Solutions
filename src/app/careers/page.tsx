@@ -1,4 +1,4 @@
-import { emailHref, site } from "@/config/site";
+import { emailHref, site, whatsappHref } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 import { languages } from "@/content/home-data";
 import { JsonLd, Label, Marquee, PageHero, SectionHead, breadcrumbLd } from "@/components/shared/ui";
@@ -147,26 +147,43 @@ export default function CareersPage() {
             </h2>
             <EnquiryForm kind="careers" subject="Job application from tutornetsolution.com" fields={fields} submitLabel="Submit application" />
           </div>
-          <aside className="side-panel card contact-aside" data-anim="blur" aria-label="Before you apply">
-            <p className="label">Before you apply</p>
-            <ul className="next-steps">
-              <li>Add a link to your CV, LinkedIn or a portfolio if you have one</li>
-              <li>List every language you can read and write fluently</li>
-              <li>Subject matter experts and educators: mention your qualifications and subjects</li>
-            </ul>
-            <dl className="panel-facts">
-              <div>
-                <dt>Questions?</dt>
-                <dd>
-                  <a href={emailHref("Careers question", "Hi Tutornet,\r\n\r\nI have a question about working with you.\r\n\r\nThank you")}>{site.email}</a>
-                </dd>
-              </div>
-              <div>
-                <dt>Office</dt>
-                <dd>{site.city.replace(" · IN", ", India")}</dd>
-              </div>
-            </dl>
-          </aside>
+          <div className="contact-aside">
+            <aside className="side-panel card" data-anim="blur" aria-label="Before you apply">
+              <p className="label">Before you apply</p>
+              <ul className="next-steps">
+                <li>Add a link to your CV, LinkedIn or a portfolio if you have one</li>
+                <li>List every language you can read and write fluently</li>
+                <li>Subject matter experts and educators: mention your qualifications and subjects</li>
+              </ul>
+              <dl className="panel-facts">
+                <div>
+                  <dt>Questions?</dt>
+                  <dd>
+                    <a href={emailHref("Careers question", "Hi Tutornet,\r\n\r\nI have a question about working with you.\r\n\r\nThank you")}>{site.email}</a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>WhatsApp</dt>
+                  <dd>
+                    <a href={whatsappHref("Hi Tutornet, I have a question about working with you")} target="_blank" rel="noopener noreferrer">
+                      {site.phone}
+                    </a>{" "}
+                    <small className="muted">WhatsApp only</small>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Office</dt>
+                  <dd>{site.city.replace(" · IN", ", India")}</dd>
+                </div>
+              </dl>
+            </aside>
+            <p className="aside-credit">
+              Design and Developed By{" "}
+              <a href="https://webnxt.co" target="_blank" rel="noopener noreferrer">
+                WebNxt
+              </a>
+            </p>
+          </div>
         </div>
       </section>
     </>

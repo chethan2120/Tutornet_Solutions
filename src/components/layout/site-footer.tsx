@@ -75,9 +75,11 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a className="footer-contact" href={whatsappHref()} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${site.phone}`}>
+                <a className="footer-contact" href={whatsappHref()} target="_blank" rel="noopener noreferrer" aria-label={`${site.phone}, WhatsApp only`}>
                   <WhatsAppIcon />
-                  {site.phone}
+                  <span>
+                    {site.phone} <small>WhatsApp only</small>
+                  </span>
                 </a>
               </li>
               <li>

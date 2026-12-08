@@ -232,6 +232,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     challenge: [
       "The client needed a structured question bank that could support different student learning levels. Organizing questions by subject, topic and difficulty while maintaining accuracy and consistency across assessments was a key challenge",
+      "For JEE and NEET practice, difficulty tags carry extra weight. An adaptive app uses them to decide which question a student sees next, so a single wrongly graded question or unclear solution can send a learner in the wrong direction",
+      "The scale added to the pressure. 12,000 new questions had to be written, solved step by step, sorted into three difficulty tiers and academically reviewed within 10 weeks, without relying on recycled or third-party content",
     ],
     approach: [
       { title: "Subject-Wise Question Development", body: "Created questions across the required subjects and topics, aligned with the client's academic requirements" },

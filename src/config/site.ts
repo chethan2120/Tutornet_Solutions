@@ -8,8 +8,7 @@ export const site = {
     "Tutornet Solutions Private Limited is an India-based registered venture helping global teams with multilingual AI data collection, LLM evaluation, transcription, localization and EdTech content across 40+ languages",
   email: "contact@tutornetsolution.com",
   phone: "+91 9111022958",
-  phoneHref: "tel:+919111022958",
-  /** WhatsApp number in international format, digits only. */
+  /** The number above is for WhatsApp only (no calls). International format, digits only. */
   whatsapp: "919111022958",
   linkedin: "https://www.linkedin.com/company/tutornet-solutions/",
   address: "62 Amitesh Nagar, Khatiwala Tank, Indore, Madhya Pradesh 452014",

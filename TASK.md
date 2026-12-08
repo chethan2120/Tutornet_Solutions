@@ -81,3 +81,4 @@
 - All "1.5 Lakh" figures (contributors and the image dataset case study) now read 150K.
 - Localization orbit: larger, brighter labels, hub, greetings and service card text.
 - Service pages now list every case study that matches the service; Hindi Narration sample linked on the OTS page.
+- Number marked WhatsApp only (footer, Contact, Careers; call link removed); WebNxt credit under the Careers box; longer Exam Question Bank challenge.
