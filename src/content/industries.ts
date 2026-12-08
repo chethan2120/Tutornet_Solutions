@@ -273,7 +273,7 @@ export const aiTechnologies = [
 
 /** "AI / ML Industry Page Numbers" from the content doc. */
 export const aiMlStats = [
-  { value: "1.5 Lakh", label: "Contributors" },
+  { value: "150K", label: "Contributors" },
   { value: "1M", label: "Datasets delivered" },
   { value: "10K+", label: "Transcribers" },
   { value: "4K+", label: "Audio hours monthly" },

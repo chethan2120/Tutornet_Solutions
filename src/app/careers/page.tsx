@@ -53,7 +53,7 @@ export default function CareersPage() {
         shape="network"
         label="Careers"
         title="Join our network of"
-        accent="1.5 Lakh+ contributors"
+        accent="150K+ contributors"
         lead="We work with native speakers, linguists, transcribers and educators across India on multilingual AI data, localization and EdTech projects for global teams"
         crumbs={[{ href: "/careers", label: "Careers" }]}
       >

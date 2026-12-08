@@ -72,8 +72,12 @@
 - Contact and Careers forms now address submissions to managerhindipoc@gmail.com (opens the visitor's email app until the Edge Function is deployed).
 - Footer: WhatsApp and LinkedIn logo buttons on the left, logo links (email, WhatsApp number, LinkedIn) on the right; email links open with a pre-filled message.
 - Site-wide claim now 40+ languages (marquee, glance card, greetings, EdTech, annotation and paired-recording stats, description); Careers hero says 1.5 Lakh+ contributors.
-- SPRINT process on service pages is one horizontal row of six steps (swipe row on small screens).
+- SPRINT process on service pages is one horizontal row of expanding photo panels that spell SPRINT (swipe row on small screens).
 - Localization orbit stretched into a wide ellipse for desktop, with no overlapping labels.
 - Request Sample, Enquire to Buy and Enquire to Sell now open the Contact page.
 - Data Collection tabs: added "Where it is used" notes; removed Fisheye tag from OTS egocentric datasets.
 - Services page: "Explore other domains" link under Domain Specific; homepage "What brings teams to us" gained centre lines above and below the heading.
+- Footer WhatsApp, LinkedIn and email icons restyled to the site's outlined blue buttons.
+- All "1.5 Lakh" figures (contributors and the image dataset case study) now read 150K.
+- Localization orbit: larger, brighter labels, hub, greetings and service card text.
+- Service pages now list every case study that matches the service; Hindi Narration sample linked on the OTS page.

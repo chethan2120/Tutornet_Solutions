@@ -124,7 +124,7 @@ export function Marquee({ items, big, reverse }: { items: string[]; big?: boolea
 }
 
 /**
- * Split a figure like "1.5 Lakh", "500+" or "4K+" into what the count-up needs.
+ * Split a figure like "150K", "500+" or "4K+" into what the count-up needs.
  * Small whole numbers with a unit (1M, 4K+) count with one decimal so the climb
  * is visible, then settle on the exact original text.
  */
@@ -251,7 +251,7 @@ export function CaseCard({ study }: { study: CaseStudy }) {
 
 /** Three assurances with small photos at the foot of each industry page. Copy is word for word from the client's content doc. */
 const assurances: { image: MediaKey; title: string; body: string }[] = [
-  { image: "largeScale", title: "Large-Scale Execution", body: "A global network of 150,000+ contributors, with up to 1,000 annotators onboarded within a week of project kickoff" },
+  { image: "largeScale", title: "Large-Scale Execution", body: "A global network of 150K+ contributors, with up to 1,000 annotators onboarded within a week of project kickoff" },
   { image: "dataPrivacy", title: "Responsible Data Handling", body: "Contributor consent and confidentiality guided by India's Digital Personal Data Protection (DPDP) Act, 2023" },
   { image: "projectDelivery", title: "Structured Project Delivery", body: "Streamlined execution from team onboarding & training to quality checks and final delivery" },
 ];

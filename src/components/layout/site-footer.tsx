@@ -18,10 +18,10 @@ export function SiteFooter() {
             <p>{site.tagline}, training, evaluation and localization data, built by experts and native speakers in India</p>
             <p className="label">{site.city} · HQ</p>
             <div className="footer-social">
-              <a className="is-whatsapp" href={whatsappHref()} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+              <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
                 <WhatsAppIcon />
               </a>
-              <a className="is-linkedin" href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Tutornet Solutions on LinkedIn">
+              <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Tutornet Solutions on LinkedIn">
                 <LinkedInIcon />
               </a>
             </div>
@@ -75,13 +75,13 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a className="footer-contact is-whatsapp" href={whatsappHref()} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${site.phone}`}>
+                <a className="footer-contact" href={whatsappHref()} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${site.phone}`}>
                   <WhatsAppIcon />
                   {site.phone}
                 </a>
               </li>
               <li>
-                <a className="footer-contact is-linkedin" href={site.linkedin} target="_blank" rel="noopener noreferrer">
+                <a className="footer-contact" href={site.linkedin} target="_blank" rel="noopener noreferrer">
                   <LinkedInIcon />
                   LinkedIn
                 </a>

@@ -32,7 +32,9 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
   const group = groupOf(s);
   const detail = getServiceDetail(s.slug);
   const tagged = caseStudies.filter((c) => c.service === s.slug);
-  const related = (tagged.length || !detail?.anyCases ? tagged : caseStudies).slice(0, 2);
+  // Every study for this service, its own first. Pages without a match fall back to two general ones where allowed.
+  const matching = [...tagged, ...caseStudies.filter((c) => c.alsoServices?.includes(s.slug))];
+  const related = matching.length || !detail?.anyCases ? matching : caseStudies.slice(0, 2);
   const hero = detail?.hero;
   // Same-group services first, then the rest, so the row is never empty.
   const others = [...services.filter((o) => o.slug !== s.slug && o.group === s.group), ...services.filter((o) => o.group !== s.group)].slice(0, 3);
@@ -113,7 +115,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
         <section className="section" id="proof-section" data-section data-shape="galaxy" aria-labelledby="proof">
           <div className="container">
             <SectionHead label="Case studies" title={<span id="proof">{tagged.length ? `${s.title} in production` : "Selected case studies"}</span>} />
-            <div className="card-grid card-grid-2" data-anim="flip">
+            <div className="card-grid card-grid-2 case-grid" data-anim="flip">
               {related.map((c) => (
                 <CaseCard key={c.slug} study={c} />
               ))}

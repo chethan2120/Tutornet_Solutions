@@ -36,12 +36,14 @@ export function OrbitalServices({ items, hub, hubSub, label, greetings = [] }: {
   // Position every node on the ring from the current angle, radius and spread.
   const place = () => {
     const { angle, radius: r, radiusX: rx, spread } = state.current;
+    const labels: [number, number][] = [];
     for (let i = 0; i < n; i++) {
       const el = nodes.current[i];
       if (!el) continue;
       const a = (((i / n) * 360 + angle) % 360) * (Math.PI / 180);
       const x = rx * spread * Math.cos(a);
       const y = r * spread * Math.sin(a);
+      labels.push([x, y + 54]);
       const depth = (1 + Math.sin(a)) / 2; // 0 = back (top), 1 = front (bottom)
       const isActive = activeRef.current === i;
       el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
@@ -52,9 +54,13 @@ export function OrbitalServices({ items, hub, hubSub, label, greetings = [] }: {
     words.current.forEach((el, i) => {
       if (!el) return;
       const a = ((i / words.current.length) * 360 - wordAngle.current) * (Math.PI / 180);
-      el.style.transform = `translate(${((rx + 140) * Math.cos(a)).toFixed(1)}px, ${((r + 100) * Math.sin(a)).toFixed(1)}px)`;
-      // Fade out along the bottom, where the hint text sits.
-      el.style.opacity = (0.45 * Math.min(1, Math.max(0, (0.9 - Math.sin(a)) / 0.25))).toFixed(2);
+      const x = (rx + 120) * Math.cos(a);
+      const y = (r + 100) * Math.sin(a);
+      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      // Fade out along the bottom, where the hint text sits, and whenever a service label is close.
+      const gap = Math.min(...labels.map(([lx, ly]) => Math.max(Math.abs(x - lx) - 150, Math.abs(y - ly) - 38)));
+      const fade = Math.min(1, Math.max(0, (0.9 - Math.sin(a)) / 0.25), Math.max(0, gap / 24));
+      el.style.opacity = (0.45 * fade).toFixed(2);
     });
   };
 
@@ -70,7 +76,7 @@ export function OrbitalServices({ items, hub, hubSub, label, greetings = [] }: {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const ro = new ResizeObserver(() => {
-      const r = Math.max(150, Math.min(290, Math.min(el.clientWidth, el.clientHeight) / 2 - 128));
+      const r = Math.max(150, Math.min(290, Math.min(el.clientWidth, el.clientHeight) / 2 - 122));
       // Wide stages stretch the orbit sideways so labels have room and the desktop width is used.
       const rx = Math.max(r, Math.min(480, el.clientWidth / 2 - 180));
       state.current.radius = r;

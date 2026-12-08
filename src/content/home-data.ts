@@ -26,7 +26,7 @@ export const overview = {
 
 /** Company overview tabs, shown below the graphic. */
 export const pillars = [
-  { code: "01", title: "Extensive Contributor Network", body: "A growing network of 1.5 lakh+ contributors supporting diverse project requirements" },
+  { code: "01", title: "Extensive Contributor Network", body: "A growing network of 150K+ contributors supporting diverse project requirements" },
   { code: "02", title: "Client-Centric Approach", body: "Committed to delivering quality and maintaining 100% client satisfaction" },
   { code: "03", title: "Multilingual Capabilities", body: "Supporting projects across multiple languages and dialects with diverse linguistic expertise" },
 ];

@@ -12,6 +12,8 @@ export type CaseStudy = {
   /** Shown instead of the industry's own title in the "At a glance" panel. */
   industryLabel?: string;
   service: string;
+  /** Other service pages this study is also relevant to. */
+  alsoServices?: string[];
   /** Shown instead of the linked service's own title. */
   serviceLabel?: string;
   image: MediaKey;
@@ -71,6 +73,7 @@ export const caseStudies: CaseStudy[] = [
     client: "A global AI platform",
     industry: "localization",
     service: "language-linguistic-services",
+    alsoServices: ["ai-training-evaluation"],
     period: "Q2 2025",
     summary:
       "Evaluating conversational AI model performance across six Indian languages, Hindi, Bengali, Marathi, Tamil, Telugu and Kannada, using a structured framework of 22 linguistic and response-quality metrics",
@@ -105,6 +108,7 @@ export const caseStudies: CaseStudy[] = [
     client: "An AI tutoring start-up",
     industry: "edtech",
     service: "ai-training-evaluation",
+    alsoServices: ["e-learning-solutions"],
     period: "Q3 2025",
     summary: "Specialists graded 5,000 maths and physics answers from an AI tutor, step by step, and wrote corrected solutions",
     metrics: [
@@ -138,6 +142,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Consumer Electronics Company",
     industry: "ai-ml",
     service: "data-collection",
+    alsoServices: ["ots-datasets"],
     period: "Q4 2025",
     summary: "Collection of natural, multilingual, two-speaker conversational audio designed to support voice assistant development across diverse Indian languages",
     metrics: [
@@ -181,6 +186,7 @@ export const caseStudies: CaseStudy[] = [
     client: "A private-sector bank",
     industry: "localization",
     service: "language-linguistic-services",
+    alsoServices: ["bfsi"],
     period: "Q4 2025",
     summary: "Took a customer-service bot into 8 Indian languages, from researching real questions to final testing",
     metrics: [
@@ -254,7 +260,7 @@ export const caseStudies: CaseStudy[] = [
     period: "Q1 2026",
     summary: "Collected relevant facial image and motion-related data, along with document images for OCR, with a focus on data relevance, participant consent and consistent quality",
     metrics: [
-      { value: "1.5 Lakh", label: "Images Collected" },
+      { value: "150K", label: "Images Collected" },
       { value: "13", label: "Data Categories" },
       { value: "2,500", label: "Contributors" },
       { value: "3 Months", label: "Delivery Period" },
@@ -271,7 +277,7 @@ export const caseStudies: CaseStudy[] = [
       { title: "Consent-Led Facial Data Collection", body: "Organized facial image and motion-related data collection with participant consent and appropriate data handling practices, keeping applicable data protection requirements in view" },
       { title: "Real-World OCR Document Collection", body: "Collected document images relevant to OCR model requirements, focusing on genuine document samples and their visual content" },
       { title: "Data Relevance & Quality Validation", body: "Reviewed submitted images against project specifications to check relevance, usability, image quality and completeness before delivery" },
-      { title: "Coordinated Large-Scale Delivery", body: "Managed contributor coordination and quality review workflows across both data requirements to deliver 1.5 lakh images across 13 categories within three months" },
+      { title: "Coordinated Large-Scale Delivery", body: "Managed contributor coordination and quality review workflows across both data requirements to deliver 150K images across 13 categories within three months" },
     ],
     results: [
       { title: "Improved Facial Data Representation", body: "The collected facial images and motion-related samples provided broader visual variation, helping address gaps in the model's ability to process diverse facial inputs" },
@@ -280,7 +286,7 @@ export const caseStudies: CaseStudy[] = [
       { title: "More Representative Training Data", body: "The combination of facial and document image datasets provided a more diverse foundation for training and evaluating the client's visual AI models" },
     ],
     outcome: {
-      text: "Within three months, Tutornet Solutions delivered 1.5 lakh images across 13 data categories, supported by a contributor network of 2,500 participants. Including:",
+      text: "Within three months, Tutornet Solutions delivered 150K images across 13 data categories, supported by a contributor network of 2,500 participants. Including:",
       points: [
         "A diverse visual dataset covering facial images, motion-related data and OCR documents",
         "Broader data coverage for facial AI processing and real-world document text recognition",
@@ -377,6 +383,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Healthcare Company",
     industry: "ai-ml",
     service: "healthcare-medical",
+    alsoServices: ["data-collection", "data-annotation-processing"],
     serviceLabel: "Healthcare and Medical",
     period: "Q1 2026",
     summary:
@@ -396,7 +403,7 @@ export const caseStudies: CaseStudy[] = [
       "A well-established healthcare client approached Tutornet Solutions to source a diverse collection of X-ray images for its AI-powered healthcare application. To train and evaluate its AI models, the client required thousands of original X-ray images covering different participant backgrounds, ethnicities, body regions and image types. Beyond image collection, the project also demanded detailed medical annotations, consistent labelling and expert assessment of condition severity and stages to ensure the dataset met the requirements of healthcare AI development",
     ],
     approach: [
-      { title: "Global Database Screening", body: "Reviewed a global contributor database of 1.5 lakh individuals to identify suitable participants based on project requirements and eligibility criteria" },
+      { title: "Global Database Screening", body: "Reviewed a global contributor database of 150K individuals to identify suitable participants based on project requirements and eligibility criteria" },
       { title: "Participant Selection & Image Collection", body: "Selected 5,000 unique participants and organized the fresh collection of 15,000 unique X-ray images specifically for the client. No images were downloaded or sourced from websites or publicly available online collections" },
       { title: "X-Ray Image Categorization", body: "Organized images using relevant attributes such as body region, X-ray view, image type, image quality and other project-specific metadata. Participant diversity, including ethnicity, was also considered where applicable" },
       { title: "Medical Image Annotation", body: "Labelled images according to the required anatomical regions, visible findings, abnormality types and relevant measurements or size-related attributes, following the client's annotation guidelines" },
@@ -423,6 +430,7 @@ export const caseStudies: CaseStudy[] = [
     industry: "ai-ml",
     industryLabel: "AI/ML – Physical AI",
     service: "data-collection",
+    alsoServices: ["ots-datasets"],
     serviceLabel: "Egocentric Video Data Collection",
     period: "Q1 2025",
     summary:
@@ -466,6 +474,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Global Consumer Electronics Brand",
     industry: "ai-ml",
     service: "data-collection",
+    alsoServices: ["ots-datasets"],
     serviceLabel: "Environmental Sound & SFX Data Collection",
     period: "Q2 2026",
     summary:

@@ -345,7 +345,7 @@ export function ServiceOverview({
             <div className="card glance-item">
               <dt className="glance-k">Contributor network</dt>
               <dd>
-                <span className="glance-v">1.5 Lakh+</span>
+                <span className="glance-v">150K+</span>
                 <p>Contributors supporting diverse projects</p>
               </dd>
             </div>

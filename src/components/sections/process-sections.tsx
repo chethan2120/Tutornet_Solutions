@@ -1,7 +1,7 @@
 import type { MediaKey } from "@/content/media";
 import { qa, qaTiers, sprint, sprintProcess } from "@/content/home-data";
 import { SectionHead } from "@/components/shared/ui";
-import { ScrollTimeline, type TimelineStep } from "@/components/ui/scroll-timeline";
+import { SprintPanels, type SprintPanel } from "@/components/ui/sprint-panels";
 import { FeatureGrid } from "@/components/ui/feature-grid";
 
 /** Photo for each SPRINT stage (the same Drive images the homepage SPRINT steps use). */
@@ -14,7 +14,7 @@ const stagePhoto: Record<string, MediaKey> = {
   T: "projectDelivery",
 };
 
-/** The SPRINT delivery process as one horizontal row of steps. Service pages can pass their own steps. */
+/** The SPRINT delivery process as one row of expanding photo panels. Service pages can pass their own steps. */
 export function SprintTimeline({
   steps = sprint,
   accent = sprintProcess.accent,
@@ -26,7 +26,7 @@ export function SprintTimeline({
   id?: string;
   photos?: boolean;
 }) {
-  const items: TimelineStep[] = steps.map((s) => ({ ...s, image: photos ? stagePhoto[s.code] : undefined }));
+  const items: SprintPanel[] = steps.map((s) => ({ ...s, image: photos ? stagePhoto[s.code] : undefined }));
   return (
     <section className="section" id={id} data-section data-shape="wave" data-shape-x="-0.5" data-shape-scale="0.8" aria-labelledby={`${id}-title`}>
       <div className="container">
@@ -38,7 +38,7 @@ export function SprintTimeline({
             </span>
           }
         />
-        <ScrollTimeline steps={items} label="SPRINT delivery stages" />
+        <SprintPanels steps={items} label="SPRINT delivery stages" />
       </div>
     </section>
   );

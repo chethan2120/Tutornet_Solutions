@@ -171,7 +171,7 @@ const details: Record<string, ServiceDetail> = {
     stats: {
       title: "Delivery at Scale",
       items: [
-        { value: "1.5 Lakh", label: "Contributors" },
+        { value: "150K", label: "Contributors" },
         { value: "1M", label: "Datasets delivered" },
         { value: "500+", label: "Egocentric hours monthly" },
         { value: "4K+", label: "Audio hours monthly" },
@@ -545,8 +545,7 @@ const details: Record<string, ServiceDetail> = {
             ] },
             { label: "By Narration Language", items: [
               { name: "English Narration", icon: "wave", href: "https://drive.google.com/file/d/11uyOFBv8KXzLXSNvR6uway268yCrSd2E/view" },
-              // No file in the doc yet, so this one still emails a request.
-              { name: "Hindi Narration", icon: "wave" },
+              { name: "Hindi Narration", icon: "wave", href: "https://drive.google.com/file/d/1nowuoH7St9K1KPOundzaRKESCPvkrdYA/view" },
             ] },
           ],
         },
