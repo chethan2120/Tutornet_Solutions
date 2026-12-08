@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
+import { media } from "@/content/media";
 import type { AiTraining, LoopStage } from "@/content/service-details";
 import { site } from "@/config/site";
 
@@ -101,6 +103,7 @@ export function LearningLoop({ stages }: { stages: LoopStage[] }) {
         <h3>{s.title}</h3>
         {s.full && <p className="loop-full">{s.full}</p>}
         <p className="loop-quote">&ldquo;{s.quote.replace(/\.$/, "")}&rdquo;</p>
+        <Image className="loop-img" src={media[s.image].src} alt={media[s.image].alt} width={media[s.image].w} height={media[s.image].h} sizes="(max-width: 960px) 100vw, 640px" />
         <div className="loop-block">
           <p className="label">Use cases</p>
           <ul className="tick-list is-accent">

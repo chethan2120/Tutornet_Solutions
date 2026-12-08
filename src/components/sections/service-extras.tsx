@@ -214,9 +214,15 @@ export function OtsSections({ data: d, title }: { data: OtsDatasets; title: stri
                         <Glyph name={it.icon} />
                       </span>
                       <h4>{it.name}</h4>
-                      <a className="sample-link" href={mail(`Sample request: egocentric video (${it.name})`)}>
-                        Request Sample <span aria-hidden="true">→</span>
-                      </a>
+                      {it.href ? (
+                        <a className="sample-link" href={it.href} target="_blank" rel="noopener noreferrer" aria-label={`View the ${it.name} sample`}>
+                          View Sample <span aria-hidden="true">→</span>
+                        </a>
+                      ) : (
+                        <a className="sample-link" href={mail(`Sample request: egocentric video (${it.name})`)} aria-label={`Request the ${it.name} sample`}>
+                          Request Sample <span aria-hidden="true">→</span>
+                        </a>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -288,7 +294,7 @@ export function OtsSections({ data: d, title }: { data: OtsDatasets; title: stri
             <div className="sample-board-group">
               <div className="sample-board-head">
                 <p className="sample-board-label">01 / {a.paired.title}</p>
-                <span className="chip console-live">{a.paired.languages.length} Languages</span>
+                <span className="chip console-live">{a.paired.count}</span>
               </div>
               <p className="muted">{a.paired.caption}</p>
               <ul className="pair-grid" data-anim="pop">
@@ -301,7 +307,7 @@ export function OtsSections({ data: d, title }: { data: OtsDatasets; title: stri
                     <div className="pair-bottom">
                       <span className="muted">Speaker 01 + 02</span>
                       <a className="pair-btn" href={mail(`Sample request: ${lang} paired recording`)} aria-label={`Request the ${lang} paired recording sample`}>
-                        <Glyph name="play" /> Sample
+                        Request Sample
                       </a>
                     </div>
                   </li>
@@ -311,7 +317,6 @@ export function OtsSections({ data: d, title }: { data: OtsDatasets; title: stri
             <div className="sample-board-group">
               <div className="sample-board-head">
                 <p className="sample-board-label">02 / {a.specialized.title}</p>
-                <span className="chip">{a.specialized.caption}</span>
               </div>
               <ul className="spec-list">
                 {a.specialized.items.map((it, i) => (
@@ -323,8 +328,8 @@ export function OtsSections({ data: d, title }: { data: OtsDatasets; title: stri
                     <span className="ots-icon is-sm">
                       <Glyph name={i === 0 ? "people" : "health"} />
                     </span>
-                    <a className="pair-btn" href={mail(`Sample request: ${it.name}`)} aria-label={`Request the ${it.name} sample`}>
-                      <Glyph name="play" /> Request Sample
+                    <a className="pair-btn" href={it.href} target="_blank" rel="noopener noreferrer" aria-label={`Play the ${it.name} sample`}>
+                      <Glyph name="play" /> Play Sample
                     </a>
                   </li>
                 ))}

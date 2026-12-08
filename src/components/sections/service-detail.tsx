@@ -3,8 +3,10 @@ import Link from "next/link";
 import type { Service, ServiceGroup } from "@/content/services";
 import type { ServiceDetail } from "@/content/service-details";
 import { media } from "@/content/media";
+import { site } from "@/config/site";
 import { SectionHead, StatRow } from "@/components/shared/ui";
 import { ServiceArt } from "@/components/sections/service-art";
+import { AudioAnnotationFigure } from "@/components/sections/audio-annotation-figure";
 import { AnnotationToggle, Tabs } from "@/components/sections/service-tabs";
 import { AiTrainingLoop, AiTrainingSections, OtsSections } from "@/components/sections/service-extras";
 import { StickyReveal } from "@/components/ui/sticky-reveal";
@@ -23,6 +25,7 @@ export function detailNav(d: ServiceDetail | undefined): NavItem[] {
   if (d.projects) out.push({ id: "projects", label: "Projects" });
   if (d.stats) out.push({ id: "scale", label: "Scale" });
   if (d.samples) out.push({ id: "samples", label: "Samples" });
+  if (d.specialty) out.push({ id: "specialty", label: "Core specialty" });
   if (d.annotationOutput) out.push({ id: "output", label: "Output" });
   for (const c of d.chapters ?? []) if (c.nav !== false) out.push({ id: c.id, label: c.nav ?? c.label });
   if (d.edtechExtras) out.push({ id: "audiences", label: "Who we support" }, { id: "why", label: "Why us" }, { id: "subjects", label: "Subjects" });
@@ -162,13 +165,19 @@ export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDet
                     <div className="sample-panel">
                       <div className="sample-head">
                         <h3>{s.title}</h3>
-                        <span className="chip">Illustrative sample</span>
+                        <a
+                          className="pair-btn sample-file"
+                          href={s.href ?? `mailto:${site.email}?subject=${encodeURIComponent(`Sample request: ${s.file}`)}`}
+                          {...(s.href ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        >
+                          <strong>{s.file}</strong> {s.href ? s.action : "Request sample"} <span aria-hidden="true">→</span>
+                        </a>
                       </div>
-                      <p className="muted">{s.caption}</p>
+                      {s.caption && <p className="muted">{s.caption}</p>}
                       <dl className="sample-lines">
-                        {s.lines.map((l, i) => (
-                          <div key={i}>
-                            {l.k && <dt>{l.k}</dt>}
+                        {s.lines.map((l) => (
+                          <div key={l.k}>
+                            <dt>{l.k}</dt>
                             <dd>{l.v}</dd>
                           </div>
                         ))}
@@ -178,6 +187,25 @@ export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDet
                 }))}
               />
             </div>
+          </div>
+        </section>
+      )}
+
+      {d.specialty && (
+        <section className="section" id="specialty" data-section data-shape="wave" data-shape-x="0.5" data-shape-scale="0.8" aria-labelledby="svc-specialty">
+          <div className="container">
+            <SectionHead label={d.specialty.label} title={<span id="svc-specialty">{d.specialty.title}</span>} lead={d.specialty.lead} />
+            <AudioAnnotationFigure />
+            <StatRow stats={d.specialty.stats} />
+            <h3 className="svc-subhead">{d.specialty.coverageTitle}</h3>
+            <ol className="coverage-grid" data-anim="pop">
+              {d.specialty.coverage.map((c, i) => (
+                <li key={c}>
+                  <span className="pair-no">{String(i + 1).padStart(2, "0")}</span>
+                  {c}
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
       )}
@@ -212,6 +240,9 @@ export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDet
                     ))}
                   </tbody>
                 </table>
+                <a className="pair-btn anno-sample" href={d.annotationOutput.sample.href} target="_blank" rel="noopener noreferrer">
+                  Click to Explore Real Sample <strong>{d.annotationOutput.sample.file}</strong> <span aria-hidden="true">→</span>
+                </a>
               </div>
             </div>
           </div>

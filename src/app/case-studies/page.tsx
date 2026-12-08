@@ -6,7 +6,7 @@ import { CaseFilter } from "./case-filter";
 export const metadata = pageMeta({
   title: "Case Studies: LLM Evaluation, Speech Data & Localization",
   description:
-    "Tutornet Solutions projects in Hindi LLM evaluation, speech and image data, transcription, 3D annotation, medical imaging, egocentric video and EdTech content",
+    "Tutornet Solutions projects in Hindi LLM evaluation, speech and image data, transcription, 3D annotation, medical imaging, egocentric video, environmental sound and EdTech content",
   path: "/case-studies",
 });
 
@@ -17,9 +17,9 @@ export default function CaseStudiesPage() {
       <PageHero
         shape="galaxy"
         label="Case studies"
-        title="Production Work"
-        accent="Measured, Not Promised"
-        lead="Every project ships with a quality report, here is what those reports said"
+        title="Work That Speaks For Itself"
+        accent="Real Projects. Measurable Impact."
+        lead="A closer look at the projects, scale and outcomes behind the work we deliver across AI/ML, Localization and EdTech"
         crumbs={[{ href: "/case-studies", label: "Case studies" }]}
       />
       <section className="section section-tight" data-shape="galaxy" data-shape-scale="1.2" aria-label="All case studies">

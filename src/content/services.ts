@@ -45,7 +45,7 @@ export const services: Service[] = [
     title: "AI Training & Evaluation",
     short: "LLM training, RLHF, prompt engineering and human evaluation",
     shape: "network",
-    image: "aiBrain",
+    image: "trainingBrain",
   },
   {
     slug: "ots-datasets",

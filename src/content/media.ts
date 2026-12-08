@@ -13,7 +13,8 @@ export const media = {
   sprintPrepare: { src: "/images/web/sprint-prepare.webp", w: 1600, h: 891, alt: "A team on a glowing platform connected to cards in several scripts" },
   sprintRampUp: { src: "/images/web/sprint-ramp-up.webp", w: 1600, h: 900, alt: "A learner beside a training video screen, with their mind lit up" },
   sprintImplement: { src: "/images/web/sprint-implement.webp", w: 1600, h: 900, alt: "Streams of blue and orange light moving in parallel lanes" },
-  annotationHero: { src: "/images/web/annotation-hero.webp", w: 1280, h: 720, alt: "A street scene on a glass screen, with a pedestrian boxed in orange and a car boxed in blue" },
+  annotationHero: { src: "/images/web/annotation-header.webp", w: 1600, h: 900, alt: "A human hand and a robot hand reaching towards a glowing digital globe above a processor" },
+  trainingBrain: { src: "/images/web/ai-training-brain.webp", w: 1491, h: 1055, alt: "A blue and amber digital brain inside a wireframe head, rising from a glowing processor" },
   sprintNavigate: { src: "/images/web/sprint-navigate.webp", w: 1600, h: 813, alt: "A blue thumbs-up card beside an orange thumbs-down card, representing feedback" },
   dataPrivacy: { src: "/images/web/data-privacy.webp", w: 1600, h: 900, alt: "A padlock over a glowing globe, linked to protected files, people and devices" },
   largeScale: { src: "/images/web/large-scale.webp", w: 1600, h: 900, alt: "A rising bar chart with an arrow climbing upward" },
@@ -71,4 +72,5 @@ export const media = {
   caseLidar: { src: "/images/web/case-lidar.webp", w: 1600, h: 900, alt: "A point-cloud road with a car and a pedestrian each inside a 3D box" },
   caseXray: { src: "/images/web/case-xray.webp", w: 1600, h: 900, alt: "A chest X-ray on a lightbox with one region marked" },
   caseEgo: { src: "/images/web/case-ego.webp", w: 1600, h: 900, alt: "First-person view of hands pouring water into a cup, framed as a head-mounted recording" },
+  caseSound: { src: "/images/web/case-sound.webp", w: 1600, h: 900, alt: "Three sound recordings shown as waveforms, labelled Ambience, SFX and Foley" },
 } as const;

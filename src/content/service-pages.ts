@@ -14,7 +14,8 @@ const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURICompo
 const drive = {
   transcriptionAudio: "https://drive.google.com/file/d/1z0u-dD7k8zt_XS6sXdjYXOIxvMzxbznn",
   transcriptionMore: "https://drive.google.com/drive/folders/1_yRMTUT91aVSnU0L9KOJF4efItr_FTZX",
-  healthcareAudio: "https://drive.google.com/drive/folders/1thNjDtnN8rCpsOYasAekoRlK-hGvruTJ",
+  healthcareTamil: "https://drive.google.com/file/d/1U9rGEsjm_DP8TLe81wFiAztLfstegTOm/view",
+  healthcareGujarati: "https://drive.google.com/file/d/1FvOhXaw9HqQNKAIBugp7SXetXgYVndjX/view",
   textbook: "https://drive.google.com/drive/folders/1zz6zOrz67AKaGuJ1CekLvIbFqfT8gKJo",
   video: "https://drive.google.com/drive/folders/1Q0sz1ENN2AuhjTKSF4JZcFPTDhSuGI7z",
   questionPaper: "https://drive.google.com/drive/folders/1aW1EP9sPbF3bkVEtzpTwwibqC8EXFvzR",
@@ -847,7 +848,7 @@ export const extraDetails: Record<string, ServiceDetail> = {
     },
     intro: {
       label: "Multimedia Localization",
-      title: "Subtitling · Dubbing · Voice-over · Transcreation · Multimedia Adaptation",
+      title: "Subtitling, Dubbing, Voice-over, Transcreation & Multimedia Adaptation",
       lead: "We adapt video, audio and digital media content for audiences across languages and regions",
     },
     chapters: multimediaChapters,
@@ -886,8 +887,8 @@ export const extraDetails: Record<string, ServiceDetail> = {
           {
             kind: "links",
             items: [
-              { title: "Tamil", meta: "AUDIO SAMPLE 01", sub: "Doctor ↔ Patient · Two-speaker recording", href: drive.healthcareAudio, cta: "Listen" },
-              { title: "Gujarati", meta: "AUDIO SAMPLE 02", sub: "Doctor ↔ Patient · Two-speaker recording", href: drive.healthcareAudio, cta: "Listen" },
+              { title: "Tamil", meta: "AUDIO SAMPLE 01", sub: "Doctor ↔ Patient · Two-speaker recording", href: drive.healthcareTamil, cta: "Listen" },
+              { title: "Gujarati", meta: "AUDIO SAMPLE 02", sub: "Doctor ↔ Patient · Two-speaker recording", href: drive.healthcareGujarati, cta: "Listen" },
             ],
           },
           {

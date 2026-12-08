@@ -4,8 +4,8 @@ import type { Block, Chapter } from "@/content/blocks";
 import { extraDetails } from "@/content/service-pages";
 
 // Extra sections for individual service pages. Copy is taken word for word from the
-// client's website content Google Doc ("SERVICE PAGES"). Sample deliverables are
-// illustrative examples only and are labelled as such on the page.
+// client's website content Google Doc ("SERVICE PAGES"). Sample files open from the client's
+// Drive; a sample without an `href` has no public file yet, so its button emails a request.
 
 export type Illustration =
   | "egocentric"
@@ -22,7 +22,7 @@ export type Illustration =
   | "tracking";
 
 export type CollectTab = { id: string; tab: string; title: string; body: string; items: string[] };
-export type Sample = { id: string; tab: string; title: string; caption: string; lines: { k?: string; v: string }[] };
+export type Sample = { id: string; tab: string; title: string; caption?: string; file: string; action: string; href?: string; lines: { k: string; v: string }[] };
 export type ProjectCard = { title: string; body: string; art: Illustration; image?: MediaKey };
 export type Capability = { code: string; title: string; body: string; examples: string; art: Illustration; image?: MediaKey };
 export type SprintStep = { code: string; title: string; lead: string };
@@ -34,6 +34,7 @@ export type LoopStage = {
   full?: string;
   quote: string;
   icon: "train" | "guide" | "refine" | "measure";
+  image: MediaKey;
   uses: string[];
   examplesLabel: string;
   examples: string[];
@@ -61,15 +62,15 @@ export type OtsDatasets = {
     environments: { name: string; body: string }[];
     capture: string[];
     specs: string[];
-    samples: { title: string; groups: { label: string; items: { name: string; icon: "home" | "building" | "wave" }[] }[] };
+    samples: { title: string; groups: { label: string; items: { name: string; icon: "home" | "building" | "wave"; href?: string }[] }[] };
   };
   audio: { title: string; recordingTypes: string; languages: string; domains: string[] };
   delivery: { title: string; rows: { component: string; format: string }[] };
   tree: { title: string; lines: string[] };
   audioSamples: {
     title: string;
-    paired: { title: string; caption: string; languages: string[] };
-    specialized: { title: string; caption: string; items: { name: string; body: string }[] };
+    paired: { title: string; caption: string; count: string; languages: string[] };
+    specialized: { title: string; items: { name: string; body: string; href: string }[] };
   };
   licensing: { title: string; items: { title: string; body: string }[] };
   trade: { title: string; items: { title: string; body: string; tags: string; cta: string; icon: "buy" | "sell" }[] };
@@ -85,13 +86,15 @@ export type ServiceDetail = {
   faq?: FaqGroup;
   aiTraining?: AiTraining;
   ots?: OtsDatasets;
-  intro?: { label: string; title: string; lead: string };
+  intro?: { label?: string; title?: string; lead: string };
   collect?: { title: string; tabs: CollectTab[] };
   capabilities?: { title: string; items: Capability[] };
   projects?: { title: string; items: ProjectCard[] };
   stats?: { title: string; items: { value: string; label: string }[] };
   samples?: { title: string; tabs: Sample[] };
-  annotationOutput?: { title: string; records: { object: string; label: string; annotation: string }[] };
+  /** A featured capability: wide visual, headline numbers and a coverage list. */
+  specialty?: { label: string; title: string; lead: string; stats: { value: string; label: string }[]; coverageTitle: string; coverage: string[] };
+  annotationOutput?: { title: string; records: { object: string; label: string; annotation: string }[]; sample: { file: string; href: string } };
   sprint?: { accent?: string; steps: SprintStep[] };
   /** Blocks shown inside the overview section, under the intro. */
   introBlocks?: Block[];
@@ -103,6 +106,14 @@ export type ServiceDetail = {
 
 const details: Record<string, ServiceDetail> = {
   "data-collection": {
+    hero: {
+      title: "Data Collection",
+      accent: "Real-World Data. Built for Intelligent Systems.",
+      lead: "Structured speech, image, video, text and multimodal data collection for AI/ML training, evaluation and real-world applications",
+    },
+    intro: {
+      lead: "We collect structured, real-world and multilingual data across speech, images, videos, text and multimodal formats to support AI/ML training, evaluation and development. Every project follows defined collection guidelines, contributor onboarding and quality checks",
+    },
     collect: {
       title: "What We Collect",
       tabs: [
@@ -111,35 +122,35 @@ const details: Record<string, ServiceDetail> = {
           tab: "Speech",
           title: "Speech Data Collection",
           body: "Scripted and natural speech, phone conversations, regional language recordings and audio datasets",
-          items: ["Scripted speech", "Natural conversations", "OTS recordings", "Doctor–patient conversations", "Prompt recordings"],
+          items: ["Scripted & Unscripted Speech", "Natural & Spontaneous Conversations", "Pair & Group Recordings", "Doctor–Patient & Customer–Agent Conversations", "Prompt & Command Recordings", "Multilingual & Regional Speech"],
         },
         {
           id: "image",
           tab: "Image",
           title: "Image Data Collection",
           body: "Real-world images covering objects, documents, environments, products and everyday activities",
-          items: ["Object & product images", "Document & OCR images", "Indoor & outdoor scenes", "Human activities", "Custom image datasets"],
+          items: ["Object & Product Images", "Facial Images & Facial Motion Data", "Document & OCR Images", "Indoor & Outdoor Environments", "Human Activities & Object Interactions", "Custom Image Datasets"],
         },
         {
           id: "video",
           tab: "Video",
           title: "Video Data Collection",
           body: "Task-based and real-world videos capturing actions, activities and human–object interactions",
-          items: ["Egocentric videos", "Head-mounted recordings", "Wrist-mounted recordings", "Household activities", "Workplace activities"],
+          items: ["Egocentric / First-Person POV Videos", "Head / Wrist / Chest Mounted Recordings", "Household & Daily-Life Activities", "Workplace & Industrial Activities", "Human–Object Interactions", "Task-Based & Action-Specific Videos"],
         },
         {
           id: "text",
           tab: "Text",
           title: "Text Data Collection",
           body: "Written, conversational and domain-specific text collected across languages and content formats",
-          items: ["Multilingual text", "Code-switched text", "Question–answer data", "Prompts & instructions", "Domain-specific content"],
+          items: ["Multilingual & Regional-Language Text", "Code-Switched Text", "Question–Answer Pairs", "Prompts & Instructions", "Domain-Specific Text", "Conversational & Written Language Data"],
         },
         {
           id: "multimodal",
           tab: "Multimodal",
           title: "Multimodal Data Collection",
           body: "Connected datasets combining two or more formats, with contextual relationships across data types",
-          items: ["Audio–video", "Speech–text", "Image–text", "Video–text", "Document–image–text"],
+          items: ["Audio–Video", "Speech–Text", "Image–Text", "Video–Text", "Document–Image–Text", "Synchronized Audio–Video Recordings"],
         },
       ],
     },
@@ -167,58 +178,74 @@ const details: Record<string, ServiceDetail> = {
         {
           id: "speech",
           tab: "Speech",
-          title: "Sample Transcript",
-          caption: "Speaker labels, timestamps and transcribed conversation",
+          title: "Sample Audio Recording",
+          caption: "Recording details and audio specifications",
+          file: "Hindi_001.wav",
+          action: "Click to play",
+          href: "https://drive.google.com/file/d/1zOVh1QJ5qIHilg9yjSy7-BJq7OZc_zZL/view",
           lines: [
-            { k: "Speaker 1 | 00:00:04", v: "Good morning. I wanted to enquire about my application." },
-            { k: "Speaker 2 | 00:00:09", v: "Certainly. Could you please share your reference?" },
+            { k: "Recording Type", v: "General Conversation" },
+            { k: "Language", v: "Hindi" },
+            { k: "Speaker Count", v: "Two" },
+            { k: "Audio Specs", v: "Stereo · 16-bit · 48 kHz" },
           ],
         },
         {
           id: "image",
           tab: "Image",
-          title: "Sample Image Record",
-          caption: "File details, scene tags and object labels",
+          title: "Sample OCR Document",
+          caption: "Document details and image specifications",
+          file: "Pharmacy_Invoice.png",
+          action: "Click to view",
           lines: [
-            { k: "File", v: "IMG_0142.jpg · 4032 × 3024" },
-            { k: "Scene", v: "Indoor · Kitchen" },
-            { k: "Objects", v: "Kettle, mug, countertop" },
-            { k: "Capture", v: "Smartphone · natural light" },
+            { k: "Document Type", v: "Pharmacy Invoice" },
+            { k: "Document Category", v: "Medicine Bill" },
+            { k: "Text Type", v: "Printed" },
+            { k: "Content Structure", v: "Tabular Data" },
           ],
         },
         {
           id: "video",
           tab: "Video",
-          title: "Sample Video Log",
-          caption: "Clip details with time-stamped activity segments",
+          title: "Sample Egocentric Video",
+          caption: "First-person POV video capturing real-world household activities",
+          file: "Household_001.mp4",
+          action: "Click to play",
+          href: "https://drive.google.com/file/d/1DPT1NI8JmFJ7OOXvWO9L4k8mm4McX7Ff/view",
           lines: [
-            { k: "Clip", v: "VID_0087.mp4 · egocentric · 00:02:30" },
-            { k: "00:00 – 00:18", v: "Picks up cup" },
-            { k: "00:18 – 00:42", v: "Pours water" },
-            { k: "00:42 – 01:05", v: "Places cup on table" },
+            { k: "Video Type", v: "First-Person POV" },
+            { k: "Environment", v: "Household" },
+            { k: "Activity", v: "Folding Clothes" },
+            { k: "Narration", v: "English" },
           ],
         },
         {
           id: "text",
           tab: "Text",
-          title: "Sample Prompt Record",
-          caption: "Prompt, language tag and response",
+          title: "Sample Multilingual Text",
+          caption: "Hindi–English Code-Switched Text",
+          file: "Text_001.pdf",
+          action: "Click to view",
+          href: "https://drive.google.com/file/d/1RFFGN_teDUFG-6b94v3sLW0Bwi-tWqwg/view",
           lines: [
-            { k: "Prompt", v: "Kal Mumbai mein weather kaisa rahega?" },
-            { k: "Language", v: "Hindi–English (code-switched)" },
-            { k: "Response", v: "Mumbai mein kal halki baarish ho sakti hai." },
+            { k: "Content Type", v: "General Text" },
+            { k: "Language", v: "Hindi–English" },
+            { k: "Text Format", v: "Paragraph" },
+            { k: "Data Type", v: "Code-Switched" },
           ],
         },
         {
           id: "multimodal",
           tab: "Multimodal",
           title: "Sample Image–Text Pair",
-          caption: "Paired image and caption with alignment check",
+          file: "Multimodal_001.pdf",
+          action: "Click to view",
+          href: "https://drive.google.com/file/d/1bId0OUPfo3uwNh3fC9sSKkhfSk5AdlQO/view",
           lines: [
-            { k: "Image", v: "DOC_0193.jpg" },
-            { k: "Caption", v: "A printed electricity bill lying on a wooden table" },
-            { k: "Language", v: "English" },
-            { k: "Alignment", v: "Verified" },
+            { k: "Data Modalities", v: "Image + Text" },
+            { k: "Image Category", v: "Scientific Diagram" },
+            { k: "Domain", v: "Healthcare" },
+            { k: "Text Components", v: "Figure Caption + Alt-Text" },
           ],
         },
       ],
@@ -287,8 +314,31 @@ const details: Record<string, ServiceDetail> = {
         { title: "Video Object Tracking", body: "Objects tracked across video frames", art: "tracking", image: "annoTracking" },
       ],
     },
+    specialty: {
+      label: "Core Specialty",
+      title: "Speech & Audio Annotation",
+      lead: "Advanced audio annotation for speech recognition, conversational AI and audio intelligence",
+      stats: [
+        { value: "1,200+", label: "Hours Annotated Monthly" },
+        { value: "25+", label: "Languages" },
+        { value: "99.7%", label: "Acceptance Rate" },
+      ],
+      coverageTitle: "Annotation Coverage",
+      coverage: [
+        "Speaker Identification & Diarization",
+        "Audio Segmentation & Timestamping",
+        "Verbatim & Normalized Transcription",
+        "Emotion & Disfluency Tagging",
+        "Language Identification & Code-Switching",
+        "Numerical Normalization",
+        "Non-Speech Vocalization Tagging",
+        "Sound Event & Noise Labelling",
+        "Overlapping Speech Detection",
+      ],
+    },
     annotationOutput: {
       title: "Annotation Output",
+      sample: { file: "Lidar_001.png", href: "https://drive.google.com/file/d/1wKktcZ_UMgV_f-we78VVSd_Eav14EhjZ/view" },
       records: [
         { object: "Car 01", label: "Vehicle", annotation: "Bounding Box" },
         { object: "Person 01", label: "Pedestrian", annotation: "Bounding Box" },
@@ -325,6 +375,7 @@ const details: Record<string, ServiceDetail> = {
             title: "LLM Training",
             quote: "Quality training data shapes how language models understand the world.",
             icon: "train",
+            image: "industryTechnology",
             uses: [
               "Instruction tuning for conversational AI",
               "Domain-specific LLM training datasets",
@@ -341,6 +392,7 @@ const details: Record<string, ServiceDetail> = {
             title: "Prompt Engineering",
             quote: "Better instructions lead to more meaningful AI outputs.",
             icon: "guide",
+            image: "sprintScope",
             uses: [
               "Instruction design for generative AI applications",
               "Prompt optimization for task-specific outputs",
@@ -358,6 +410,7 @@ const details: Record<string, ServiceDetail> = {
             full: "Reinforcement Learning from Human Feedback",
             quote: "Preference data that understands what users actually value.",
             icon: "refine",
+            image: "sprintNavigate",
             uses: [
               "Foundation-model preference data",
               "Response ranking for conversational AI",
@@ -374,6 +427,7 @@ const details: Record<string, ServiceDetail> = {
             title: "Human Evaluation",
             quote: "Because generating an answer and getting it right are two different things.",
             icon: "measure",
+            image: "whyQuality",
             uses: [
               "Factual accuracy and relevance assessment",
               "Instruction-following evaluation",
@@ -439,6 +493,9 @@ const details: Record<string, ServiceDetail> = {
       primary: { label: "Explore Available Datasets", href: "#ots-categories" },
       secondary: { label: "Buy or Sell Data", href: "#ots-trade" },
     },
+    intro: {
+      lead: "Explore our collection of ready-to-use datasets for AI and machine learning applications. From speech and audio to image, video, egocentric and multilingual data, our datasets support diverse training and development needs across industries. We also offer opportunities to buy and sell datasets through our data marketplace",
+    },
     hideProcess: true,
     anyCases: true,
     faq: otsFaq,
@@ -477,8 +534,15 @@ const details: Record<string, ServiceDetail> = {
         samples: {
           title: "Explore more samples",
           groups: [
-            { label: "By Environment", items: [{ name: "Household", icon: "home" }, { name: "Commercial", icon: "building" }] },
-            { label: "By Narration Language", items: [{ name: "English Narration", icon: "wave" }, { name: "Hindi Narration", icon: "wave" }] },
+            { label: "By Environment", items: [
+              { name: "Household", icon: "home", href: "https://drive.google.com/file/d/1DPT1NI8JmFJ7OOXvWO9L4k8mm4McX7Ff/view" },
+              { name: "Commercial", icon: "building", href: "https://drive.google.com/file/d/1v0ANC1yQelqekYTBTYmwa0-EdBGZ_H-7/view" },
+            ] },
+            { label: "By Narration Language", items: [
+              { name: "English Narration", icon: "wave", href: "https://drive.google.com/file/d/11uyOFBv8KXzLXSNvR6uway268yCrSd2E/view" },
+              // No file in the doc yet, so this one still emails a request.
+              { name: "Hindi Narration", icon: "wave" },
+            ] },
           ],
         },
       },
@@ -523,14 +587,14 @@ const details: Record<string, ServiceDetail> = {
         paired: {
           title: "Multilingual Paired Recordings",
           caption: "Two-speaker conversational recordings",
+          count: "25+ Languages",
           languages: ["Telugu", "Tamil", "Marathi", "Malayalam", "Kannada", "Gujarati", "Bengali", "Assamese"],
         },
         specialized: {
           title: "Specialized Recordings",
-          caption: "Punjabi & Hindi",
           items: [
-            { name: "Conference Recording", body: "Multi-speaker group conversation" },
-            { name: "Doctor–Patient Recording", body: "Healthcare conversations" },
+            { name: "Conference Recording", body: "Multi-speaker group conversation", href: "https://drive.google.com/file/d/1aezs-Pwk_wXEPTC5abUb_75N5G918HxJ/view" },
+            { name: "Doctor–Patient Recording", body: "Healthcare conversations", href: "https://drive.google.com/file/d/1FvOhXaw9HqQNKAIBugp7SXetXgYVndjX/view" },
           ],
         },
       },

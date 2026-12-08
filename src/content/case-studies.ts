@@ -458,6 +458,43 @@ export const caseStudies: CaseStudy[] = [
       by: "Program Manager, Robotics & Automation",
     },
   },
+  {
+    slug: "real-world-sound-library",
+    image: "caseSound",
+    num: "12",
+    title: "Building A Real-World Sound Library For AI Training",
+    client: "Global Consumer Electronics Brand",
+    industry: "ai-ml",
+    service: "data-collection",
+    serviceLabel: "Environmental Sound & SFX Data Collection",
+    period: "Q2 2026",
+    summary:
+      "A structured audio and video collection programme designed to capture original environmental sounds, distinct sound effects and everyday human-object interactions across diverse real-world settings",
+    metrics: [
+      { value: "2,000", label: "Audio Hours Delivered" },
+      { value: "35,000+", label: "Audio Recordings" },
+      { value: "35", label: "Sound Categories" },
+      { value: "2 Weeks", label: "Project Duration" },
+    ],
+    challenge: [
+      "The client needed a large and varied collection of authentic environmental sounds to train and evaluate AI systems. The challenge was to source original recordings across different sound types while maintaining consistent audio quality, category coverage and recording standards",
+    ],
+    approach: [
+      { title: "35 Sound Categories", body: "Covered Ambience, Sound Effects (SFX) and Foley recordings" },
+      { title: "Original Recordings", body: "Collected real-world sounds rather than relying on stock or downloaded audio libraries" },
+      { title: "Structured Collection", body: "Organized recordings by sound type and relevant recording details" },
+      { title: "Multi-Stage Quality Checks", body: "Reviewed recordings for clarity, noise, clipping, duration and technical compliance" },
+      { title: "Re-recording & Validation", body: "Replaced recordings that did not meet the required standards" },
+    ],
+    results: [
+      { title: "Wider Sound Coverage", body: "More sound types for broader AI recognition" },
+      { title: "Real-World Audio Diversity", body: "Greater variety across everyday environments" },
+      { title: "Better Training Foundation", body: "A richer dataset for AI training and evaluation" },
+    ],
+    outcome: {
+      text: "Tutornet Solutions delivered 2,000 hours of environmental sound data across 35,000+ recordings in two weeks, giving the client a diverse, quality-checked audio collection aligned with its AI training requirements",
+    },
+  },
 ];
 
 export function getCaseStudy(slug: string) {
