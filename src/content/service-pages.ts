@@ -2,14 +2,13 @@ import type { ServiceDetail } from "@/content/service-details";
 import type { Block, Chapter } from "@/content/blocks";
 import { getFaqGroup } from "@/content/faq";
 import { edtechStats } from "@/content/industries";
-import { site } from "@/config/site";
+import { contactHref } from "@/config/site";
 
 // Service pages from the "LANGUAGE AND LOCALIZATION", "DOMAIN SPECIFIC", "E-LEARNING
 // SOLUTIONS" and "BUSINESS PROCESS OUTSOURCING" parts of the client's website content Google
 // Doc. Copy is word for word; worked examples that the doc does not supply are labelled as
 // illustrative on the page. Sample links point to the client's shared Drive folders.
 
-const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
 const drive = {
   transcriptionAudio: "https://drive.google.com/file/d/1z0u-dD7k8zt_XS6sXdjYXOIxvMzxbznn",
@@ -422,7 +421,7 @@ const multimediaChapters: Chapter[] = [
         kind: "statement",
         title: "Explore Samples",
         lead: "Request subtitling, dubbing, voice-over, transcreation and multimedia adaptation samples for your language pair",
-        cta: { label: "Request Samples", href: mail("Sample request: multimedia localization") },
+        cta: { label: "Request Samples", href: contactHref },
       },
     ],
   },

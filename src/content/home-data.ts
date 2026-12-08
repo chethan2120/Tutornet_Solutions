@@ -48,6 +48,20 @@ export const teamNeeds = [
   "Looking for a team that understands fast and delivers quality",
 ];
 
+/** Short lines directly above and below the "What brings teams to us" heading. */
+export const teamNeedsIntro = {
+  above: "Different projects, familiar challenges",
+  below: "Find the need closest to yours and see how we can help",
+};
+
+/** Statements that fill the centre column, above and below the heading. */
+export const teamNeedsCenter = [
+  "We need speech data from real conversations",
+  "Our dataset has to scale without losing quality",
+  "We need subtitles and dubbing for new markets",
+  "Our AI responses need native-speaker review",
+];
+
 /** SPRINT animation intro. */
 export const sprintIntro = {
   label: "THE SPRINT DELIVERY FRAMEWORK",

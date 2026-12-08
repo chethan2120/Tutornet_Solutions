@@ -67,3 +67,13 @@
 - Sticky scroll photo panels (service capabilities, Industries page) now use a 16:9 frame so photos are no longer cropped; the counter sits below the photo.
 - Content Google Doc re-check (8 Dec): added case study 12 (real-world sound library) and the doc's Case Studies hero. Data Collection: new hero, overview, six items per data type, sample files opening from Drive. Data Annotation: header image, Core Specialty section (Speech & Audio Annotation) and LiDAR sample link. AI Training: new brain image and a photo per Learning Loop stage. OTS: overview, View/Play Sample links, 25+ Languages. Healthcare: Tamil and Gujarati samples link to their own files. Fixed heading wraps on Code-Switching and Multimedia Localization.
 - Waiting on client files: Pharmacy_Invoice.png and Hindi Narration have no Drive link (buttons email a request); Text_001.pdf needs public sharing.
+- Careers roles replaced with the client list (Data annotator incl. audio, LiDAR & 3D data annotator, SME, Instructional designer, Online educator); each role links to the application form on the same page.
+- Contact and Careers side box: text and email no longer spill past the right edge on small laptops/tablets.
+- Contact and Careers forms now address submissions to managerhindipoc@gmail.com (opens the visitor's email app until the Edge Function is deployed).
+- Footer: WhatsApp and LinkedIn logo buttons on the left, logo links (email, WhatsApp number, LinkedIn) on the right; email links open with a pre-filled message.
+- Site-wide claim now 40+ languages (marquee, glance card, greetings, EdTech, annotation and paired-recording stats, description); Careers hero says 1.5 Lakh+ contributors.
+- SPRINT process on service pages is one horizontal row of six steps (swipe row on small screens).
+- Localization orbit stretched into a wide ellipse for desktop, with no overlapping labels.
+- Request Sample, Enquire to Buy and Enquire to Sell now open the Contact page.
+- Data Collection tabs: added "Where it is used" notes; removed Fisheye tag from OTS egocentric datasets.
+- Services page: "Explore other domains" link under Domain Specific; homepage "What brings teams to us" gained centre lines above and below the heading.

@@ -14,7 +14,7 @@ const stagePhoto: Record<string, MediaKey> = {
   T: "projectDelivery",
 };
 
-/** The SPRINT delivery process as a scroll-drawn timeline. Service pages can pass their own steps. */
+/** The SPRINT delivery process as one horizontal row of steps. Service pages can pass their own steps. */
 export function SprintTimeline({
   steps = sprint,
   accent = sprintProcess.accent,

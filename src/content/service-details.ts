@@ -21,7 +21,7 @@ export type Illustration =
   | "entity"
   | "tracking";
 
-export type CollectTab = { id: string; tab: string; title: string; body: string; items: string[] };
+export type CollectTab = { id: string; tab: string; title: string; body: string; note: string; items: string[] };
 export type Sample = { id: string; tab: string; title: string; caption?: string; file: string; action: string; href?: string; lines: { k: string; v: string }[] };
 export type ProjectCard = { title: string; body: string; art: Illustration; image?: MediaKey };
 export type Capability = { code: string; title: string; body: string; examples: string; art: Illustration; image?: MediaKey };
@@ -122,6 +122,7 @@ const details: Record<string, ServiceDetail> = {
           tab: "Speech",
           title: "Speech Data Collection",
           body: "Scripted and natural speech, phone conversations, regional language recordings and audio datasets",
+          note: "Speech recognition, voice assistants, text-to-speech and conversational AI. Speaker profiles, accents and recording setups are matched to your brief",
           items: ["Scripted & Unscripted Speech", "Natural & Spontaneous Conversations", "Pair & Group Recordings", "Doctor–Patient & Customer–Agent Conversations", "Prompt & Command Recordings", "Multilingual & Regional Speech"],
         },
         {
@@ -129,6 +130,7 @@ const details: Record<string, ServiceDetail> = {
           tab: "Image",
           title: "Image Data Collection",
           body: "Real-world images covering objects, documents, environments, products and everyday activities",
+          note: "Computer vision, object detection, OCR and visual search. Devices, angles, lighting and backgrounds are planned around your brief",
           items: ["Object & Product Images", "Facial Images & Facial Motion Data", "Document & OCR Images", "Indoor & Outdoor Environments", "Human Activities & Object Interactions", "Custom Image Datasets"],
         },
         {
@@ -136,6 +138,7 @@ const details: Record<string, ServiceDetail> = {
           tab: "Video",
           title: "Video Data Collection",
           body: "Task-based and real-world videos capturing actions, activities and human–object interactions",
+          note: "Robotics, physical AI, action recognition and activity understanding. Camera position, tasks and environments are planned around your brief",
           items: ["Egocentric / First-Person POV Videos", "Head / Wrist / Chest Mounted Recordings", "Household & Daily-Life Activities", "Workplace & Industrial Activities", "Human–Object Interactions", "Task-Based & Action-Specific Videos"],
         },
         {
@@ -143,6 +146,7 @@ const details: Record<string, ServiceDetail> = {
           tab: "Text",
           title: "Text Data Collection",
           body: "Written, conversational and domain-specific text collected across languages and content formats",
+          note: "Language model training, chatbots, search and text classification. Topics, tone and formats are planned around your brief",
           items: ["Multilingual & Regional-Language Text", "Code-Switched Text", "Question–Answer Pairs", "Prompts & Instructions", "Domain-Specific Text", "Conversational & Written Language Data"],
         },
         {
@@ -150,6 +154,7 @@ const details: Record<string, ServiceDetail> = {
           tab: "Multimodal",
           title: "Multimodal Data Collection",
           body: "Connected datasets combining two or more formats, with contextual relationships across data types",
+          note: "Vision-language models, captioning and cross-modal search. Each format is linked to its matching pair, so the context stays intact",
           items: ["Audio–Video", "Speech–Text", "Image–Text", "Video–Text", "Document–Image–Text", "Synchronized Audio–Video Recordings"],
         },
       ],
@@ -320,7 +325,7 @@ const details: Record<string, ServiceDetail> = {
       lead: "Advanced audio annotation for speech recognition, conversational AI and audio intelligence",
       stats: [
         { value: "1,200+", label: "Hours Annotated Monthly" },
-        { value: "25+", label: "Languages" },
+        { value: "40+", label: "Languages" },
         { value: "99.7%", label: "Acceptance Rate" },
       ],
       coverageTitle: "Annotation Coverage",
@@ -506,7 +511,7 @@ const details: Record<string, ServiceDetail> = {
           {
             title: "Egocentric Video Datasets",
             body: "First-person perspective video data across household and commercial environments, captured using head-mounted and wearable cameras",
-            tags: ["Household", "Commercial", "Head-mounted", "Chest-mounted", "Wide-angle", "Fisheye"],
+            tags: ["Household", "Commercial", "Head-mounted", "Chest-mounted", "Wide-angle"],
             icon: "video",
           },
           {
@@ -587,7 +592,7 @@ const details: Record<string, ServiceDetail> = {
         paired: {
           title: "Multilingual Paired Recordings",
           caption: "Two-speaker conversational recordings",
-          count: "25+ Languages",
+          count: "40+ Languages",
           languages: ["Telugu", "Tamil", "Marathi", "Malayalam", "Kannada", "Gujarati", "Bengali", "Assamese"],
         },
         specialized: {

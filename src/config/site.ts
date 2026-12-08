@@ -5,12 +5,13 @@ export const site = {
   url: "https://tutornetsolution.com",
   tagline: "Multilingual AI data, localization and EdTech services",
   description:
-    "Tutornet Solutions Private Limited is an India-based registered venture helping global teams with multilingual AI data collection, LLM evaluation, transcription, localization and EdTech content across 25 Indian languages",
+    "Tutornet Solutions Private Limited is an India-based registered venture helping global teams with multilingual AI data collection, LLM evaluation, transcription, localization and EdTech content across 40+ languages",
   email: "contact@tutornetsolution.com",
   phone: "+91 9111022958",
   phoneHref: "tel:+919111022958",
   /** WhatsApp number in international format, digits only. */
   whatsapp: "919111022958",
+  linkedin: "https://www.linkedin.com/company/tutornet-solutions/",
   address: "62 Amitesh Nagar, Khatiwala Tank, Indore, Madhya Pradesh 452014",
   city: "Indore · IN",
   logo: "/logo/tutornet-header-light.png",
@@ -24,6 +25,17 @@ export const contactHref = "/contact";
 export function whatsappHref(message = "Hi Tutornet, I'd like to know more about your services") {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
+
+/** Opens the visitor's email app with a subject and message already filled in, like `whatsappHref`. */
+export function emailHref(
+  subject = "Enquiry from tutornetsolution.com",
+  message = "Hi Tutornet,\r\n\r\nI'd like to know more about your services.\r\n\r\nThank you",
+) {
+  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+}
+
+/** Inbox that receives Contact and Careers form submissions. Keep the `ENQUIRY_TO` Edge Function secret the same. */
+export const formInbox = "managerhindipoc@gmail.com";
 
 /**
  * Where forms post. Leave unset to open the visitor's email app with the message

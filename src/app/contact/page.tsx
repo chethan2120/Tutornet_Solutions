@@ -1,4 +1,4 @@
-import { site, whatsappHref } from "@/config/site";
+import { emailHref, site, whatsappHref } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 import { services } from "@/content/services";
 import { JsonLd, Media, PageHero, breadcrumbLd } from "@/components/shared/ui";
@@ -28,7 +28,7 @@ const fields: Field[] = [
 ];
 
 const channels = [
-  { label: "Email", value: site.email, href: `mailto:${site.email}` },
+  { label: "Email", value: site.email, href: emailHref() },
   { label: "Phone", value: site.phone, href: site.phoneHref },
   { label: "WhatsApp", value: "Message us directly", href: whatsappHref(), external: true },
 ];

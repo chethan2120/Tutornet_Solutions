@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Service, ServiceGroup } from "@/content/services";
 import type { ServiceDetail } from "@/content/service-details";
 import { media } from "@/content/media";
-import { site } from "@/config/site";
+import { contactHref } from "@/config/site";
 import { SectionHead, StatRow } from "@/components/shared/ui";
 import { ServiceArt } from "@/components/sections/service-art";
 import { AudioAnnotationFigure } from "@/components/sections/audio-annotation-figure";
@@ -84,6 +84,10 @@ export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDet
                       <div>
                         <h3>{t.title}</h3>
                         <p className="muted">{t.body}</p>
+                        <div className="collect-note">
+                          <p className="label">Where it is used</p>
+                          <p>{t.note}</p>
+                        </div>
                       </div>
                       <div>
                         <p className="label">What we collect</p>
@@ -167,7 +171,7 @@ export function ServiceDetailSections({ detail: d, title }: { detail: ServiceDet
                         <h3>{s.title}</h3>
                         <a
                           className="pair-btn sample-file"
-                          href={s.href ?? `mailto:${site.email}?subject=${encodeURIComponent(`Sample request: ${s.file}`)}`}
+                          href={s.href ?? contactHref}
                           {...(s.href ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                         >
                           <strong>{s.file}</strong> {s.href ? s.action : "Request sample"} <span aria-hidden="true">→</span>
@@ -347,10 +351,10 @@ export function ServiceOverview({
             </div>
             {!process && (
               <div className="card glance-item">
-                <dt className="glance-k">Indian languages</dt>
+                <dt className="glance-k">Languages</dt>
                 <dd>
-                  <span className="glance-v">25</span>
-                  <p>Plus international languages on request</p>
+                  <span className="glance-v">40+</span>
+                  <p>With more languages available on request</p>
                 </dd>
               </div>
             )}

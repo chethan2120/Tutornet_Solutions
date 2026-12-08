@@ -43,6 +43,7 @@ const orgLd = {
   logo: `${site.url}${site.logo}`,
   email: site.email,
   telephone: site.phone,
+  sameAs: [site.linkedin],
   address: {
     "@type": "PostalAddress",
     streetAddress: "62 Amitesh Nagar, Khatiwala Tank",

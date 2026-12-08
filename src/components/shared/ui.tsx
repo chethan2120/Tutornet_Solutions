@@ -305,7 +305,7 @@ export function CtaBand({ title = "Let's talk" }: { title?: string }) {
 }
 
 function MarqueeLine() {
-  return <Marquee big reverse items={["Clear scope", "Accountable workflows", "Quality-led delivery", "25 Indian languages"]} />;
+  return <Marquee big reverse items={["Clear scope", "Accountable workflows", "Quality-led delivery", "40+ languages"]} />;
 }
 
 /** Greetings in Indian scripts: fills a layout column and shows language reach without a photo. */
@@ -326,8 +326,8 @@ const greetings = [
 
 export function ScriptWall() {
   return (
-    <div className="script-wall card" aria-label="Greetings in twelve of the Indian languages we cover">
-      <p className="label">Hello, in 12 of the 25 Indian languages we cover</p>
+    <div className="script-wall card" aria-label="Greetings in twelve of the languages we cover">
+      <p className="label">Hello, in 12 of the 40+ languages we cover</p>
       <ul className="script-grid" data-anim="pop">
         {greetings.map((g) => (
           <li key={g.lang}>

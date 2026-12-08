@@ -362,7 +362,7 @@ export const edtechStats = [
   { value: "2.5M+", title: "Video Solutions", sub: "Solutions delivered" },
   { value: "10M+", title: "Questions Answered", sub: "Academic questions solved" },
   { value: "300K+", title: "Live Tutoring Sessions", sub: "Sessions conducted" },
-  { value: "25+", title: "Languages Covered", sub: "Indian & international languages" },
+  { value: "40+", title: "Languages Covered", sub: "Across regions and dialects" },
   { value: "42+", title: "Subjects Covered", sub: "Across academic disciplines" },
 ];
 

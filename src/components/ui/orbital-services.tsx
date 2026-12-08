@@ -15,7 +15,7 @@ export type OrbitItem = {
 
 /**
  * Radial orbital services (ported from 21st.dev "Radial Orbital Timeline" by Jatin Yadav).
- * Services orbit a central hub; nodes at the front of the orbit are brighter and larger.
+ * Services orbit a central hub on an ellipse that fills wide screens; nodes at the front of the orbit are brighter and larger.
  * Picking one stops the orbit, glides it along the arc to the top, opens its card and pulses
  * the services it is often paired with. Clicking the empty stage (or Escape) resumes the orbit.
  * Rotation runs on the GSAP ticker and writes transforms directly (no React re-render per frame).
@@ -23,22 +23,24 @@ export type OrbitItem = {
 export function OrbitalServices({ items, hub, hubSub, label, greetings = [] }: { items: OrbitItem[]; hub: string; hubSub?: string; label: string; greetings?: string[] }) {
   const stage = useRef<HTMLDivElement>(null);
   const nodes = useRef<(HTMLLIElement | null)[]>([]);
-  const state = useRef({ angle: 0, radius: 240, spread: 0 });
+  const state = useRef({ angle: 0, radius: 240, radiusX: 240, spread: 0 });
   const activeRef = useRef<number | null>(null);
   const paused = useRef(false);
   const inView = useRef(false);
+  const wordAngle = useRef(0);
   const [active, setActive] = useState<number | null>(null);
-  const [radius, setRadius] = useState(240);
+  const words = useRef<(HTMLSpanElement | null)[]>([]);
+  const [radius, setRadius] = useState({ x: 240, y: 240 });
   const n = items.length;
 
   // Position every node on the ring from the current angle, radius and spread.
   const place = () => {
-    const { angle, radius: r, spread } = state.current;
+    const { angle, radius: r, radiusX: rx, spread } = state.current;
     for (let i = 0; i < n; i++) {
       const el = nodes.current[i];
       if (!el) continue;
       const a = (((i / n) * 360 + angle) % 360) * (Math.PI / 180);
-      const x = r * spread * Math.cos(a);
+      const x = rx * spread * Math.cos(a);
       const y = r * spread * Math.sin(a);
       const depth = (1 + Math.sin(a)) / 2; // 0 = back (top), 1 = front (bottom)
       const isActive = activeRef.current === i;
@@ -46,6 +48,14 @@ export function OrbitalServices({ items, hub, hubSub, label, greetings = [] }: {
       el.style.zIndex = isActive ? "300" : String(Math.round(100 + 50 * depth));
       el.style.setProperty("--depth", isActive ? "1" : depth.toFixed(3));
     }
+    // Greetings drift the other way on a wider ring.
+    words.current.forEach((el, i) => {
+      if (!el) return;
+      const a = ((i / words.current.length) * 360 - wordAngle.current) * (Math.PI / 180);
+      el.style.transform = `translate(${((rx + 140) * Math.cos(a)).toFixed(1)}px, ${((r + 100) * Math.sin(a)).toFixed(1)}px)`;
+      // Fade out along the bottom, where the hint text sits.
+      el.style.opacity = (0.45 * Math.min(1, Math.max(0, (0.9 - Math.sin(a)) / 0.25))).toFixed(2);
+    });
   };
 
   const close = () => {
@@ -61,8 +71,11 @@ export function OrbitalServices({ items, hub, hubSub, label, greetings = [] }: {
 
     const ro = new ResizeObserver(() => {
       const r = Math.max(150, Math.min(290, Math.min(el.clientWidth, el.clientHeight) / 2 - 128));
+      // Wide stages stretch the orbit sideways so labels have room and the desktop width is used.
+      const rx = Math.max(r, Math.min(480, el.clientWidth / 2 - 180));
       state.current.radius = r;
-      setRadius(r);
+      state.current.radiusX = rx;
+      setRadius({ x: rx, y: r });
       place();
     });
     ro.observe(el);
@@ -81,6 +94,7 @@ export function OrbitalServices({ items, hub, hubSub, label, greetings = [] }: {
 
     const tick = (_t: number, dt: number) => {
       if (!reduce && inView.current && activeRef.current === null && !paused.current) state.current.angle = (state.current.angle + dt * 0.006) % 360;
+      if (!reduce && inView.current) wordAngle.current = (wordAngle.current + dt * 0.003) % 360;
       place();
     };
     gsap.ticker.add(tick);
@@ -122,7 +136,7 @@ export function OrbitalServices({ items, hub, hubSub, label, greetings = [] }: {
     <div
       ref={stage}
       className={`orb${active !== null ? " has-active" : ""}`}
-      style={{ ["--r" as string]: `${radius}px` } as React.CSSProperties}
+      style={{ ["--r" as string]: `${radius.y}px`, ["--rx" as string]: `${radius.x}px` } as React.CSSProperties}
       onClick={(e) => {
         if (!(e.target as HTMLElement).closest(".orb-node")) close();
       }}
@@ -132,7 +146,12 @@ export function OrbitalServices({ items, hub, hubSub, label, greetings = [] }: {
       {greetings.length > 0 && (
         <span className="orb-words" aria-hidden="true">
           {greetings.map((g, i) => (
-            <span key={g} style={{ ["--a" as string]: `${(i / greetings.length) * 360}deg` } as React.CSSProperties}>
+            <span
+              key={g}
+              ref={(el) => {
+                words.current[i] = el;
+              }}
+            >
               {g}
             </span>
           ))}

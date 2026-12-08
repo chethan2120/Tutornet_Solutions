@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
-import { formEndpoint, site } from "@/config/site";
+import { emailHref, formEndpoint, formInbox, site } from "@/config/site";
 
 export type Field =
   | { name: string; label: string; type: "name" | "email" | "phone" | "text" | "url"; required?: boolean; placeholder?: string; autoComplete?: string }
@@ -18,7 +18,7 @@ const cleanPhone = (v: string) => v.replace(/\D/g, "").slice(0, 10);
 /**
  * Shared form for Contact and Careers. With NEXT_PUBLIC_FORM_ENDPOINT set it posts
  * JSON to the `send-enquiry` Edge Function; otherwise it opens the visitor's email
- * app with every field filled into a message addressed to the site inbox.
+ * app with every field filled into a message addressed to `formInbox`.
  */
 export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "contact" | "careers"; subject: string; fields: Field[]; submitLabel: string }) {
   const id = useId();
@@ -72,7 +72,7 @@ export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "con
     }
 
     const body = rows.map(([label, v]) => `${label}: ${v || "—"}`).join("\n");
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${formInbox}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setStatus("mailto");
   };
 
@@ -152,7 +152,7 @@ export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "con
       )}
       {status === "mailto" && (
         <p className="form-note" role="status">
-          Your email app should now be open with the message ready, press send there to reach us at {site.email}
+          Your email app should now be open with the message ready, press send there to reach us
         </p>
       )}
       <div className="form-actions">
@@ -160,7 +160,7 @@ export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "con
           {status === "sending" ? "Sending…" : submitLabel} <span aria-hidden="true">→</span>
         </button>
         <p className="form-small">
-          Or email <a href={`mailto:${site.email}`}>{site.email}</a>
+          Or email <a href={emailHref(subject, kind === "careers" ? "Hi Tutornet,\r\n\r\nI'd like to apply to work with you.\r\n\r\nThank you" : undefined)}>{site.email}</a>
         </p>
       </div>
     </form>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { teamNeeds } from "@/content/home-data";
+import { teamNeeds, teamNeedsCenter, teamNeedsIntro } from "@/content/home-data";
 
 /**
  * Where each floating statement sits and what it links to. Text comes from teamNeeds
@@ -24,7 +24,18 @@ const layout = [
   { href: "/contact", to: "Start a project", side: "l", x: 10, y: 87, d: 0.75 },
 ] as const;
 
-const problems = teamNeeds.map((text, i) => ({ text, ...layout[i % layout.length] }));
+/** Centre column, same order as teamNeedsCenter: two above the heading, two below. */
+const centerLayout = [
+  { href: "/services/data-collection", to: "Data Collection", side: "c", x: 0, y: 10, d: 0.7 },
+  { href: "/services/data-annotation-processing", to: "Data Annotation & Processing", side: "c", x: 0, y: 24, d: 0.95 },
+  { href: "/services/multimedia-localization", to: "Multimedia Localization", side: "c", x: 0, y: 70, d: 0.95 },
+  { href: "/services/ai-training-evaluation", to: "AI Training & Evaluation", side: "c", x: 0, y: 84, d: 0.7 },
+] as const;
+
+const problems = [
+  ...teamNeeds.map((text, i) => ({ text, ...layout[i % layout.length] })),
+  ...teamNeedsCenter.map((text, i) => ({ text, ...centerLayout[i] })),
+];
 
 const SCRIPT = "अकखगचजटडतदनपबमरलवसहகசடதநபமயரలవసహకగచజటడతదనপবমরলসহકગચજટડતદનಕಗಚಜಟಡತದನകഗചജടഡതദനਕਗਚਜਟਡਤਦਨକଗଚଜଟଡତଦନ";
 
@@ -91,16 +102,18 @@ export function ProblemCloud() {
   return (
     <section ref={root} className="problem-cloud" data-shape="dust" aria-labelledby="pc-title">
       <div className="pc-center">
+        <p className="pc-line">{teamNeedsIntro.above}</p>
         <h2 id="pc-title" className="display pc-title">
           What brings teams <span className="accent">to us</span>
         </h2>
+        <p className="pc-line">{teamNeedsIntro.below}</p>
       </div>
       <ul className="pc-stage">
         {problems.map((p, i) => (
           <li
             key={p.text}
-            className="pc-item"
-            style={{ [p.side === "l" ? "left" : "right"]: `${p.x}%`, top: `${p.y}%`, ["--d" as string]: p.d, ["--i" as string]: i } as React.CSSProperties}
+            className={`pc-item${p.side === "c" ? " is-center" : ""}`}
+            style={{ ...(p.side !== "c" && { [p.side === "l" ? "left" : "right"]: `${p.x}%` }), top: `${p.y}%`, ["--d" as string]: p.d, ["--i" as string]: i } as React.CSSProperties}
           >
             <Link href={p.href} aria-label={`${p.text} See ${p.to}`}>
               <span data-decode={p.text} aria-hidden="true">

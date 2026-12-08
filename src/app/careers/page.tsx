@@ -1,4 +1,4 @@
-import { site } from "@/config/site";
+import { emailHref, site } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 import { languages } from "@/content/home-data";
 import { JsonLd, Label, Marquee, PageHero, SectionHead, breadcrumbLd } from "@/components/shared/ui";
@@ -7,7 +7,7 @@ import { EnquiryForm, type Field } from "@/components/forms/enquiry-form";
 export const metadata = pageMeta({
   title: "Careers | Language, Subject & AI Data Roles",
   description:
-    "Join the Tutornet Solutions contributor network as a speech contributor, linguist, AI evaluator, transcriber, annotator or content writer, in 25 Indian languages",
+    "Join the Tutornet Solutions contributor network as a data annotator, LiDAR and 3D annotator, subject matter expert, instructional designer or online educator",
   path: "/careers",
 });
 
@@ -19,12 +19,11 @@ const perks = [
 ];
 
 const roles = [
-  { code: "SPEECH", title: "Speech contributor", type: "Remote · Project-based", body: "Record conversational or scripted speech in your language, following the project's instructions" },
-  { code: "LING", title: "Linguist & translator", type: "Remote · Project-based", body: "Translate, transcreate, localize and validate content in your native language" },
-  { code: "LLM", title: "AI response evaluator", type: "Remote · Project-based", body: "Write prompts and assess AI answers for accuracy, fluency and usefulness in your language" },
-  { code: "AUDIO", title: "Transcriber", type: "Remote · Flexible", body: "Transcribe Indian-language audio accurately, including medical audio for qualified transcribers" },
-  { code: "ANNO", title: "Data annotator", type: "Indore or remote", body: "Label, classify and validate text, image and video data carefully and consistently" },
-  { code: "EDU", title: "Educational content writer", type: "Remote · Project-based", body: "Develop and review learning materials and adapt them into Indian languages" },
+  { code: "ANNO", title: "Data annotator", type: "Indore or remote", body: "Label, classify and validate text, image, audio and video data carefully and consistently" },
+  { code: "3D", title: "LiDAR & 3D data annotator", type: "Remote · Project-based", body: "Annotate 3D point clouds, cuboids, objects and spatial data for AI" },
+  { code: "SME", title: "Subject Matter Expert (SME)", type: "Remote · Project-based", body: "Create, review and validate subject-specific educational and domain-focused content" },
+  { code: "DESIGN", title: "Instructional designer", type: "Remote · Project-based", body: "Develop structured learning materials and engaging educational experiences aligned with learning objectives" },
+  { code: "EDU", title: "Online educator", type: "Remote · Project-based", body: "Deliver interactive online lessons and guide learners through engaging, structured learning experiences" },
 ];
 
 const steps = [
@@ -54,7 +53,7 @@ export default function CareersPage() {
         shape="network"
         label="Careers"
         title="Join our network of"
-        accent="10,000+ contributors"
+        accent="1.5 Lakh+ contributors"
         lead="We work with native speakers, linguists, transcribers and educators across India on multilingual AI data, localization and EdTech projects for global teams"
         crumbs={[{ href: "/careers", label: "Careers" }]}
       >
@@ -153,13 +152,13 @@ export default function CareersPage() {
             <ul className="next-steps">
               <li>Add a link to your CV, LinkedIn or a portfolio if you have one</li>
               <li>List every language you can read and write fluently</li>
-              <li>Medical transcribers and educators: mention your qualifications and subjects</li>
+              <li>Subject matter experts and educators: mention your qualifications and subjects</li>
             </ul>
             <dl className="panel-facts">
               <div>
                 <dt>Questions?</dt>
                 <dd>
-                  <a href={`mailto:${site.email}?subject=${encodeURIComponent("Careers question")}`}>{site.email}</a>
+                  <a href={emailHref("Careers question", "Hi Tutornet,\r\n\r\nI have a question about working with you.\r\n\r\nThank you")}>{site.email}</a>
                 </dd>
               </div>
               <div>

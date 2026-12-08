@@ -95,6 +95,11 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
+                {group.id === "domain-specific" && (
+                  <Link className="svc-group-more" href="/services/healthcare-medical#other-domains">
+                    Explore other domains
+                  </Link>
+                )}
               </div>
               <ServiceBento items={list} numberOf={(s) => services.indexOf(s) + 1} />
             </div>

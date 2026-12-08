@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { site, whatsappHref } from "@/config/site";
+import { emailHref, site, whatsappHref } from "@/config/site";
+import { LinkedInIcon, MailIcon, WhatsAppIcon } from "@/components/shared/brand-icons";
 import { serviceGroups, services } from "@/content/services";
 import { industries } from "@/content/industries";
 
@@ -16,6 +17,14 @@ export function SiteFooter() {
             </Link>
             <p>{site.tagline}, training, evaluation and localization data, built by experts and native speakers in India</p>
             <p className="label">{site.city} · HQ</p>
+            <div className="footer-social">
+              <a className="is-whatsapp" href={whatsappHref()} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+                <WhatsAppIcon />
+              </a>
+              <a className="is-linkedin" href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Tutornet Solutions on LinkedIn">
+                <LinkedInIcon />
+              </a>
+            </div>
           </div>
           <nav aria-label="Services">
             <p className="label">[ Services ]</p>
@@ -60,14 +69,21 @@ export function SiteFooter() {
             <p className="label">[ Talk to us ]</p>
             <ul>
               <li>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <a className="footer-contact" href={emailHref()}>
+                  <MailIcon />
+                  {site.email}
+                </a>
               </li>
               <li>
-                <a href={site.phoneHref}>{site.phone}</a>
+                <a className="footer-contact is-whatsapp" href={whatsappHref()} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${site.phone}`}>
+                  <WhatsAppIcon />
+                  {site.phone}
+                </a>
               </li>
               <li>
-                <a href={whatsappHref()} target="_blank" rel="noopener noreferrer">
-                  WhatsApp
+                <a className="footer-contact is-linkedin" href={site.linkedin} target="_blank" rel="noopener noreferrer">
+                  <LinkedInIcon />
+                  LinkedIn
                 </a>
               </li>
               <li>

@@ -1,11 +1,9 @@
 import type { AiTraining, OtsDatasets } from "@/content/service-details";
-import { site } from "@/config/site";
+import Link from "next/link";
+import { contactHref } from "@/config/site";
 import { SectionHead } from "@/components/shared/ui";
 import { Tabs } from "@/components/sections/service-tabs";
 import { LearningLoop, ProjectConfig } from "@/components/sections/service-extras-client";
-
-const mail = (subject: string, body = "") =>
-  `mailto:${site.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
 
 const icon = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
@@ -219,9 +217,9 @@ export function OtsSections({ data: d, title }: { data: OtsDatasets; title: stri
                           View Sample <span aria-hidden="true">→</span>
                         </a>
                       ) : (
-                        <a className="sample-link" href={mail(`Sample request: egocentric video (${it.name})`)} aria-label={`Request the ${it.name} sample`}>
+                        <Link className="sample-link" href={contactHref} aria-label={`Request the ${it.name} sample`}>
                           Request Sample <span aria-hidden="true">→</span>
-                        </a>
+                        </Link>
                       )}
                     </li>
                   ))}
@@ -306,9 +304,9 @@ export function OtsSections({ data: d, title }: { data: OtsDatasets; title: stri
                     </div>
                     <div className="pair-bottom">
                       <span className="muted">Speaker 01 + 02</span>
-                      <a className="pair-btn" href={mail(`Sample request: ${lang} paired recording`)} aria-label={`Request the ${lang} paired recording sample`}>
+                      <Link className="pair-btn" href={contactHref} aria-label={`Request the ${lang} paired recording sample`}>
                         Request Sample
-                      </a>
+                      </Link>
                     </div>
                   </li>
                 ))}
@@ -368,13 +366,9 @@ export function OtsSections({ data: d, title }: { data: OtsDatasets; title: stri
                 <h3>{t.title}</h3>
                 <p>{t.body}</p>
                 <p className="trade-tags">{t.tags}</p>
-                <a
-                  className={`btn ${t.icon === "buy" ? "btn-cta" : "btn-ghost"}`}
-                  href={mail(t.icon === "buy" ? "OTS dataset enquiry: buy" : "OTS dataset enquiry: sell")}
-                  data-magnetic
-                >
+                <Link className={`btn ${t.icon === "buy" ? "btn-cta" : "btn-ghost"}`} href={contactHref} data-magnetic>
                   {t.cta} <span aria-hidden="true">→</span>
-                </a>
+                </Link>
               </article>
             ))}
           </div>
