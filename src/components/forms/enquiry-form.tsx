@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
-import { emailHref, formEndpoint, formInbox, site } from "@/config/site";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { contactHref, emailHref, formEndpoint, formInbox, setupKey, site } from "@/config/site";
+import { scrollToElement } from "@/lib/scroll";
 
 export type Field =
   | { name: string; label: string; type: "name" | "email" | "phone" | "text" | "url"; required?: boolean; placeholder?: string; autoComplete?: string }
@@ -18,13 +19,42 @@ const cleanPhone = (v: string) => v.replace(/\D/g, "").slice(0, 10);
 /**
  * Shared form for Contact and Careers. With NEXT_PUBLIC_FORM_ENDPOINT set it posts
  * JSON to the `send-enquiry` Edge Function; otherwise it opens the visitor's email
- * app with every field filled into a message addressed to `formInbox`.
+ * app with every field filled into a message addressed to that form's `formInbox`.
  */
 export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "contact" | "careers"; subject: string; fields: Field[]; submitLabel: string }) {
   const id = useId();
   const [values, setValues] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const root = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    if (kind !== "contact") return;
+    // Options picked in the AI training project builder arrive already filled in.
+    const frame = requestAnimationFrame(() => {
+      try {
+        const saved = sessionStorage.getItem(setupKey);
+        if (!saved) return;
+        sessionStorage.removeItem(setupKey);
+        const setup = JSON.parse(saved) as Record<string, string>;
+        setValues((prev) => ({ ...setup, ...prev }));
+      } catch {}
+    });
+    // "Get in touch" links already point at this page, so here they scroll to the form instead of doing nothing.
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!(e.target as Element).closest?.(`a[href="${contactHref}"]`) || !root.current) return;
+      e.preventDefault();
+      const form = root.current;
+      // Next frame, so the mobile menu has closed and released the page scroll.
+      requestAnimationFrame(() => requestAnimationFrame(() => scrollToElement(form)));
+    };
+    document.addEventListener("click", onClick, true);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("click", onClick, true);
+    };
+  }, [kind]);
 
   const set = (name: string, type: Field["type"], el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) => {
     const raw = el.value;
@@ -72,7 +102,7 @@ export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "con
     }
 
     const body = rows.map(([label, v]) => `${label}: ${v || "—"}`).join("\n");
-    window.location.href = `mailto:${formInbox}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${formInbox[kind]}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setStatus("mailto");
   };
 
@@ -90,7 +120,7 @@ export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "con
   }
 
   return (
-    <form className="enquiry-form card" onSubmit={onSubmit} noValidate={false} aria-describedby={error ? `${id}-err` : undefined}>
+    <form ref={root} className="enquiry-form card" onSubmit={onSubmit} noValidate={false} aria-describedby={error ? `${id}-err` : undefined}>
       <div className="form-grid">
         {fields.map((f) => {
           const fid = `${id}-${f.name}`;

@@ -21,6 +21,9 @@ export const site = {
 
 export const contactHref = "/contact";
 
+/** Session storage key that carries a chosen project setup into the contact form. */
+export const setupKey = "tutornet-setup";
+
 export function whatsappHref(message = "Hi Tutornet, I'd like to know more about your services") {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
@@ -33,8 +36,8 @@ export function emailHref(
   return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
 }
 
-/** Inbox that receives Contact and Careers form submissions. Keep the `ENQUIRY_TO` Edge Function secret the same. */
-export const formInbox = "managerhindipoc@gmail.com";
+/** Inbox for each form. Keep the `ENQUIRY_TO` and `ENQUIRY_TO_CAREERS` Edge Function secrets the same. */
+export const formInbox = { contact: site.email, careers: "managerhindipoc@gmail.com" };
 
 /**
  * Where forms post. Leave unset to open the visitor's email app with the message

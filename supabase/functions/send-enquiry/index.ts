@@ -1,7 +1,7 @@
 // Receives Contact and Careers form posts, re-validates them, stores a copy in
 // `public.enquiries` and emails the team through Resend.
 // Deploy: supabase functions deploy send-enquiry --no-verify-jwt
-// Secrets: RESEND_API_KEY, ENQUIRY_TO, ENQUIRY_FROM, ALLOWED_ORIGIN
+// Secrets: RESEND_API_KEY, ENQUIRY_TO (contact form), ENQUIRY_TO_CAREERS, ENQUIRY_FROM, ALLOWED_ORIGIN
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 const allowedOrigin = Deno.env.get("ALLOWED_ORIGIN") ?? "*";
@@ -65,7 +65,7 @@ Deno.serve(async (req) => {
     headers: { Authorization: `Bearer ${Deno.env.get("RESEND_API_KEY")}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: Deno.env.get("ENQUIRY_FROM"),
-      to: [Deno.env.get("ENQUIRY_TO")],
+      to: [Deno.env.get(kind === "careers" ? "ENQUIRY_TO_CAREERS" : "ENQUIRY_TO")],
       reply_to: email,
       subject: payload.subject ?? `New ${kind} form`,
       html: `<table style="font-family:sans-serif;font-size:14px;border-collapse:collapse">${rows}</table>`,

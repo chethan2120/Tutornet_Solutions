@@ -294,7 +294,7 @@ export const aiTechnologyList = [
 /* ------------------------------------------------------------ Localization */
 
 export const localizationLanguages = {
-  label: "Our Language Capabilities",
+  label: "Languages We Support",
   title: "Connecting Languages, Cultures & Markets",
   lead: "We support multilingual projects across Indian and international languages, helping businesses localize content, collect language data and deliver linguistically accurate experiences for diverse audiences",
   indian: [
@@ -362,7 +362,7 @@ export const edtechStats = [
   { value: "2.5M+", title: "Video Solutions", sub: "Solutions delivered" },
   { value: "10M+", title: "Questions Answered", sub: "Academic questions solved" },
   { value: "300K+", title: "Live Tutoring Sessions", sub: "Sessions conducted" },
-  { value: "40+", title: "Languages Covered", sub: "Across regions and dialects" },
+  { value: "40+", title: "Languages Covered", sub: "Indian & international languages" },
   { value: "42+", title: "Subjects Covered", sub: "Across academic disciplines" },
 ];
 

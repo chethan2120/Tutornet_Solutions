@@ -395,47 +395,64 @@ export function ContentBlock({ b, first, anim = "grid" }: { b: Block; first?: bo
         </div>
       );
 
-    case "equation":
+    case "equation": {
+      const formula = b.terms.map((t) => `${t.op ? `${t.op === "×" ? "times" : "plus"} ` : ""}${t.base}${t.power ? " cubed" : ""}`).join(" ");
+      // Capabilities are numbered across the whole formula, matching the chapters below.
+      const starts = b.terms.map((_, i) => b.terms.slice(0, i).reduce((n, t) => n + t.links.length, 0));
       return (
         <div className="blk">
           {head}
           <div className="card blk-eq" data-reveal>
-            <p className="blk-eq-line" aria-label={`${b.terms.join(" plus ")} equals ${b.result}`} data-anim="pop">
+            <p className="blk-eq-line" role="img" aria-label={formula} data-anim="pop">
               {b.terms.map((t, i) => (
-                <Fragment key={t}>
-                  {i > 0 && (
-                    <span className="blk-eq-op" aria-hidden="true">
-                      +
-                    </span>
-                  )}
+                <Fragment key={t.base}>
+                  {t.op && <span className="blk-eq-op">{t.op}</span>}
                   <span className="blk-eq-term" style={{ ["--i" as string]: i } as React.CSSProperties}>
-                    {t}
+                    {t.base}
+                    {t.power && <sup>{t.power}</sup>}
                   </span>
                 </Fragment>
               ))}
-              <span className="blk-eq-op" aria-hidden="true">
-                =
-              </span>
-              <span className="blk-eq-result">{b.result}</span>
             </p>
-            <ol className="blk-eq-links is-balanced" style={balanced(b.links.length, 4)} data-anim="alt">
-              {b.links.map((l, i) => (
-                <li key={l.href}>
-                  <a href={l.href}>
-                    <span className="num-card-n">{pad(i)}</span> {l.label} <span aria-hidden="true">↓</span>
-                  </a>
-                </li>
+            <p className="blk-eq-name">{b.name}</p>
+            <p className="muted blk-eq-note">{b.note}</p>
+            <div className="blk-eq-groups" data-anim="alt">
+              {b.terms.map((t, g) => (
+                <div key={t.base} className="blk-eq-group">
+                  <p className="label">
+                    {t.base}
+                    {t.power && <sup>{t.power}</sup>} — {t.title}
+                  </p>
+                  <ol className="blk-eq-links" start={starts[g] + 1}>
+                    {t.links.map((l, i) => (
+                      <li key={l.href}>
+                        <a href={l.href}>
+                          <span className="num-card-n">{pad(starts[g] + i)}</span> {l.label} <span aria-hidden="true">↓</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
               ))}
-            </ol>
+            </div>
           </div>
         </div>
       );
+    }
 
     case "tokens":
       return (
         <div className="blk">
           {head}
           <div className="card blk-tokens" data-reveal>
+            <div className="blk-token-top">
+              <span className="label">{b.label}</span>
+              <span className="chip chip-accent">{b.badge}</span>
+            </div>
+            <p className="blk-token-meta">
+              <span>{b.speaker}</span>
+              <span>{b.time}</span>
+            </p>
             <p className="blk-token-line" data-anim="flip">
               {b.tokens.map((t, i) => (
                 <span key={i} className={`blk-token is-${t.lang.toLowerCase()}`}>
@@ -450,7 +467,18 @@ export function ContentBlock({ b, first, anim = "grid" }: { b: Block; first?: bo
                   <span className="blk-token-l">{k}</span> {v}
                 </li>
               ))}
+              <li>
+                <span className="chip">{b.tag}</span>
+              </li>
             </ul>
+            <dl className="blk-token-stats">
+              {b.stats.map((x) => (
+                <div key={x.label}>
+                  <dt>{x.label}</dt>
+                  <dd>{x.value}</dd>
+                </div>
+              ))}
+            </dl>
             {b.note && <p className="eval-note">{b.note}</p>}
           </div>
         </div>

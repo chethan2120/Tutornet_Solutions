@@ -84,3 +84,5 @@
 - Number marked WhatsApp only (footer, Contact, Careers; call link removed); WebNxt credit under the Careers box; longer Exam Question Bank challenge.
 - Removed the WebNxt credit from the footer on request; it stays under the Careers box.
 - Careers WebNxt credit made smaller and slightly soft; clears on hover.
+- Only the Careers form goes to managerhindipoc@gmail.com; the Contact form goes to contact@tutornetsolution.com.
+- Link audit: "Discuss this setup" and the private Text sample now go to the contact form; contact links on /contact scroll to the form.

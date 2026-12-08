@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { media } from "@/content/media";
 import type { AiTraining, LoopStage } from "@/content/service-details";
-import { site } from "@/config/site";
+import { contactHref, setupKey } from "@/config/site";
 
 /* Small line glyphs for each Learning Loop stage. */
 export function StageGlyph({ icon }: { icon: LoopStage["icon"] }) {
@@ -146,9 +147,13 @@ export function ProjectConfig({ config }: { config: AiTraining["config"] }) {
     });
   const chosen = config.groups.filter((g) => picked[g.code]?.length);
   const body = chosen.map((g) => `${g.name}: ${picked[g.code].join(", ")}`).join("\n");
-  const href = `mailto:${site.email}?subject=${encodeURIComponent("AI training & evaluation project enquiry")}&body=${encodeURIComponent(
-    `Hi Tutornet,\n\nWe'd like to discuss an AI training and evaluation project.\n\n${body}\n`,
-  )}`;
+  // Hand the picked options to the contact form, which fills them into "Project details".
+  const carry = () => {
+    try {
+      if (body) sessionStorage.setItem(setupKey, JSON.stringify({ service: "AI Training & Evaluation", message: `${body}\n` }));
+      else sessionStorage.removeItem(setupKey);
+    } catch {}
+  };
 
   return (
     <div className="card config-card" data-reveal>
@@ -180,9 +185,9 @@ export function ProjectConfig({ config }: { config: AiTraining["config"] }) {
         <p className="muted" aria-live="polite">
           {chosen.length ? `${chosen.reduce((n, g) => n + picked[g.code].length, 0)} requirements selected` : "Select the options that fit your project"}
         </p>
-        <a className={`btn ${chosen.length ? "btn-cta" : "btn-ghost"}`} href={href} data-magnetic>
+        <Link className={`btn ${chosen.length ? "btn-cta" : "btn-ghost"}`} href={contactHref} onClick={carry} data-magnetic>
           Discuss this setup <span aria-hidden="true">→</span>
-        </a>
+        </Link>
       </div>
     </div>
   );

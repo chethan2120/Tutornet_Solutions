@@ -33,16 +33,31 @@ const languageChapters: Chapter[] = [
     blocks: [
       {
         kind: "equation",
-        terms: ["Meaning", "Context", "Culture", "Quality"],
-        result: "Language Intelligence",
-        links: [
-          { label: "Translation", href: "#translation" },
-          { label: "Transliteration", href: "#transliteration" },
-          { label: "Transcription", href: "#transcription" },
-          { label: "Localization", href: "#localization" },
-          { label: "Linguistic Validation", href: "#validation" },
-          { label: "Linguistic Quality Assurance", href: "#lqa" },
-          { label: "Code-Switching Transcription & Annotation", href: "#code-switching" },
+        name: "The Tutornet Linguistic Equation",
+        note: "Three dimensions of language transformation, multiplied by three layers of linguistic expertise, powered by code-switching",
+        terms: [
+          {
+            base: "T",
+            power: "3",
+            title: "Transformation",
+            links: [
+              { label: "Translation", href: "#translation" },
+              { label: "Transliteration", href: "#transliteration" },
+              { label: "Transcription", href: "#transcription" },
+            ],
+          },
+          {
+            op: "×",
+            base: "L",
+            power: "3",
+            title: "Linguistic Excellence",
+            links: [
+              { label: "Localization", href: "#localization" },
+              { label: "Linguistic Validation", href: "#validation" },
+              { label: "Linguistic Quality Assurance", href: "#lqa" },
+            ],
+          },
+          { op: "+", base: "C", title: "Code-Switching", links: [{ label: "Code-Switching Transcription & Annotation", href: "#code-switching" }] },
         ],
       },
     ],
@@ -82,6 +97,7 @@ const languageChapters: Chapter[] = [
       {
         kind: "checks",
         title: "Translation Quality",
+        lead: "What Goes Into a Quality Translation?",
         kicker: "Quality Checkpoint",
         items: [
           { title: "Meaning & Accuracy", body: "Original information and intended meaning" },
@@ -307,6 +323,15 @@ const languageChapters: Chapter[] = [
           { title: "Final Proofreading" },
         ],
       },
+      {
+        kind: "pairs",
+        title: "Content Review",
+        lead: "Linguistic QA report",
+        items: [
+          { tag: "Original Content", meta: "Correction needed", rows: [{ k: "Grammar issue", v: "Your order have been shipped.", tone: "bad" }] },
+          { tag: "QA-Approved Content", meta: "Reviewed", rows: [{ k: "Grammar corrected", v: "Your order has been shipped.", tone: "good" }] },
+        ],
+      },
     ],
   },
   {
@@ -319,14 +344,28 @@ const languageChapters: Chapter[] = [
     blocks: [
       {
         kind: "tokens",
+        label: "Multilingual Transcript",
+        badge: "Annotated",
+        speaker: "Speaker 01",
+        time: "00:00:04",
         tokens: [
           { t: "आज", lang: "HI" },
+          { t: "client", lang: "EN" },
+          { t: "के", lang: "HI" },
+          { t: "साथ", lang: "HI" },
           { t: "meeting", lang: "EN" },
           { t: "कितने", lang: "HI" },
           { t: "बजे", lang: "HI" },
           { t: "है?", lang: "HI" },
         ],
         legend: { HI: "Hindi · Devanagari", EN: "English · Roman" },
+        tag: "Mixed-language",
+        // Hindi → client → Hindi → meeting → Hindi: four switches (the doc's mock-up says 03).
+        stats: [
+          { value: "02", label: "Languages" },
+          { value: "04", label: "Switches" },
+          { value: "100%", label: "Original script" },
+        ],
         note: "Illustrative word-level language annotation",
       },
     ],

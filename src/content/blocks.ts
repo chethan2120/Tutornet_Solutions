@@ -46,8 +46,25 @@ export type Block =
   | (Head & { kind: "links"; label?: string; items: LinkItem[] })
   | (Head & { kind: "reveal"; items: RevealCard[] })
   | (Head & { kind: "tree"; root: string; branches: { title: string; items: string[] }[]; footLabel: string; foot: string[] })
-  | (Head & { kind: "equation"; terms: string[]; result: string; links: { label: string; href: string }[] })
-  | (Head & { kind: "tokens"; tokens: { t: string; lang: string }[]; legend: Record<string, string>; note?: string })
+  | (Head & {
+      kind: "equation";
+      name: string;
+      note: string;
+      /** Each term of the formula, with the capabilities it stands for. `op` joins it to the term before. */
+      terms: { base: string; power?: string; op?: string; title?: string; links: { label: string; href: string }[] }[];
+    })
+  | (Head & {
+      kind: "tokens";
+      label: string;
+      badge: string;
+      speaker: string;
+      time: string;
+      tokens: { t: string; lang: string }[];
+      legend: Record<string, string>;
+      tag: string;
+      stats: { value: string; label: string }[];
+      note?: string;
+    })
   | (Head & {
       kind: "transcript";
       label: string;

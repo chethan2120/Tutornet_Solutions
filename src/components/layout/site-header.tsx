@@ -63,10 +63,17 @@ export function SiteHeader() {
     document.documentElement.classList.toggle("menu-open", mobileOpen);
   }, [mobileOpen]);
 
+  // A link to the page already open never changes the route, so close the menus on any link click.
+  const closeOnLink = (e: React.MouseEvent) => {
+    if (!(e.target as Element).closest("a")) return;
+    setMenu(null);
+    setMobileOpen(false);
+  };
+
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className={`site-header${scrolled ? " is-scrolled" : ""}`} onMouseLeave={scheduleClose}>
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}`} onMouseLeave={scheduleClose} onClick={closeOnLink}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
