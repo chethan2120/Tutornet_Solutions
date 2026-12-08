@@ -803,7 +803,7 @@ html.intro .footer-wordmark { opacity: 0; }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr); gap: var(--space-4); align-items: start; }
 .contact-aside { position: sticky; top: 110px; }
 /* Quiet credit: small, faint and slightly soft; sharpens on hover or focus. */
-.aside-credit { margin-top: 0.8rem; text-align: center; font-size: 0.72rem; color: var(--dim); opacity: 0.55; filter: blur(0.4px); transition: opacity 0.3s var(--ease), filter 0.3s var(--ease); }
+.aside-credit { margin-top: 0.8rem; text-align: center; font-size: 0.78rem; color: var(--muted); opacity: 0.75; filter: blur(0.15px); transition: opacity 0.3s var(--ease), filter 0.3s var(--ease); }
 .aside-credit:hover, .aside-credit:focus-within { opacity: 1; filter: none; }
 .aside-credit a { color: inherit; text-decoration: none; }
 /* Narrow two-column layout: stack label over value so the email stays on one line. */
