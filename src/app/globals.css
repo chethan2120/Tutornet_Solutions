@@ -757,11 +757,6 @@ a:hover > .card-top .card-arrow, a:hover > .card-arrow { background: var(--brand
 }
 .footer-base a { color: var(--ice); text-decoration: underline; text-underline-offset: 0.2em; }
 .footer-base a:hover { color: var(--ink); }
-/* Quiet site credit, right side of the copyright row (no extra space): dim, brightens on hover/focus. */
-.credit-quiet { margin: 0; padding: 0; font-size: inherit; color: var(--dim); opacity: 0.45; transition: opacity 0.3s var(--ease); }
-.credit-quiet a { color: inherit; text-decoration: none; }
-.credit-quiet:hover, .credit-quiet:focus-within { opacity: 0.9; }
-.credit-quiet a:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 /* Reserved space for the particle wordmark. Fades out of the footer so there is no seam. */
 .footer-wordmark {
   position: relative;
@@ -807,8 +802,10 @@ html.intro .footer-wordmark { opacity: 0; }
 /* ---------- Contact & careers ---------- */
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr); gap: var(--space-4); align-items: start; }
 .contact-aside { position: sticky; top: 110px; }
-.aside-credit { margin-top: 1rem; text-align: center; font-size: 0.85rem; color: var(--muted); }
-.aside-credit a { color: var(--ice); text-decoration: underline; text-underline-offset: 0.2em; }
+/* Quiet credit: small, faint and slightly soft; sharpens on hover or focus. */
+.aside-credit { margin-top: 0.8rem; text-align: center; font-size: 0.72rem; color: var(--dim); opacity: 0.55; filter: blur(0.4px); transition: opacity 0.3s var(--ease), filter 0.3s var(--ease); }
+.aside-credit:hover, .aside-credit:focus-within { opacity: 1; filter: none; }
+.aside-credit a { color: inherit; text-decoration: none; }
 /* Narrow two-column layout: stack label over value so the email stays on one line. */
 @media (max-width: 1279px) { .contact-aside .panel-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; } }
 .channel-list { display: grid; border-top: 1px solid var(--line); }

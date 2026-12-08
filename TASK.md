@@ -82,3 +82,5 @@
 - Localization orbit: larger, brighter labels, hub, greetings and service card text.
 - Service pages now list every case study that matches the service; Hindi Narration sample linked on the OTS page.
 - Number marked WhatsApp only (footer, Contact, Careers; call link removed); WebNxt credit under the Careers box; longer Exam Question Bank challenge.
+- Removed the WebNxt credit from the footer on request; it stays under the Careers box.
+- Careers WebNxt credit made smaller, fainter and slightly blurred; clears on hover.

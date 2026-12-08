@@ -101,12 +101,6 @@ export function SiteFooter() {
           <span>
             © {new Date().getFullYear()} {site.name} · All rights reserved
           </span>
-          <span className="credit-quiet">
-            Design and Developed By{" "}
-            <a href="https://webnxt.co" target="_blank" rel="noopener noreferrer">
-              WebNxt
-            </a>
-          </span>
         </div>
       </footer>
       {/* Empty stage at the very end: the particle field gathers into the wordmark here. */}
