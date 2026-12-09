@@ -12,6 +12,8 @@ export type Industry = {
   tags: string[];
   shape: ShapeName;
   image: MediaKey;
+  /** Search title (brand is appended) and meta description. */
+  seo: { title: string; description: string };
   hero: {
     label: string;
     title: string;
@@ -30,6 +32,7 @@ export const industries: Industry[] = [
     tags: ["Generative AI", "Agentic AI", "Physical AI", "Creative AI", "Computer Vision", "Speech & Conversational AI", "NLP", "Multimodal AI"],
     shape: "network",
     image: "aiBrain",
+    seo: { title: "AI/ML Data Services: Collection, Annotation & LLM Evaluation", description: "Data collection, annotation, LLM training and evaluation for generative, agentic, physical, speech and multimodal AI, from 150K+ contributors in 40+ languages" },
     hero: {
       label: "AI / ML",
       title: "Powering AI Innovation Through",
@@ -55,6 +58,7 @@ export const industries: Industry[] = [
     ],
     shape: "rings",
     image: "conversation",
+    seo: { title: "Localization & Multilingual Language Solutions", description: "Translation, transliteration, transcription, voice-over, subtitling and linguistic QA that adapt content to 40+ languages and the cultures behind them" },
     hero: {
       label: "Localization",
       title: "Localization &",
@@ -71,6 +75,7 @@ export const industries: Industry[] = [
     tags: ["Digital Learning", "Textbook Solutions", "Live Doubt Solving", "Curriculum Development", "Educational Content", "AI-Based Learning Support"],
     shape: "helix",
     image: "edtechScene",
+    seo: { title: "Educational Content & EdTech Solutions", description: "Academic content, assessments, curriculum and digital learning materials for EdTech platforms, schools and learners, created and reviewed by subject experts" },
     hero: {
       label: "EdTech",
       title: "Educational Content &",

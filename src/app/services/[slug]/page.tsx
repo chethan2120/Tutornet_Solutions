@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { contactHref, site } from "@/config/site";
-import { pageMeta } from "@/lib/seo";
+import { contactHref } from "@/config/site";
+import { orgId, pageMeta, pageUrl } from "@/lib/seo";
 import { getService, groupOf, services } from "@/content/services";
 import { caseStudies } from "@/content/case-studies";
 import { getServiceDetail } from "@/content/service-details";
@@ -22,7 +22,7 @@ export async function generateMetadata(props: PageProps<"/services/[slug]">) {
   const { slug } = await props.params;
   const s = getService(slug);
   if (!s) return {};
-  return pageMeta({ title: `${s.title} | ${s.group}`, description: s.short, path: `/services/${s.slug}` });
+  return pageMeta({ title: s.seo.title, description: s.seo.description, path: `/services/${s.slug}` });
 }
 
 export default async function ServicePage(props: PageProps<"/services/[slug]">) {
@@ -55,9 +55,11 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
           "@context": "https://schema.org",
           "@type": "Service",
           name: s.title,
-          description: s.short,
+          description: s.seo.description,
           serviceType: s.title,
-          provider: { "@type": "Organization", name: site.name, url: site.url },
+          category: s.group,
+          url: pageUrl(`/services/${s.slug}`),
+          provider: { "@id": orgId },
           areaServed: "Worldwide",
         }}
       />

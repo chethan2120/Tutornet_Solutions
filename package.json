@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && cp .htaccess out/.htaccess && cp vercel.json out/vercel.json",
+    "build": "next build && cp .htaccess out/.htaccess && cp vercel.json out/vercel.json && node scripts/check-export.mjs",
     "start": "next start",
     "lint": "eslint"
   },

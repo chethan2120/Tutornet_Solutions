@@ -28,6 +28,19 @@ export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "con
   const [error, setError] = useState("");
   const root = useRef<HTMLFormElement>(null);
 
+  // Links such as the Careers role rows fill in one field as they scroll down to the form.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element).closest?.<HTMLElement>("[data-prefill-field]");
+      const name = link?.dataset.prefillField;
+      if (!name || !fields.some((f) => f.name === name)) return;
+      const value = link.dataset.prefillValue ?? "";
+      setValues((prev) => ({ ...prev, [name]: value }));
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [fields]);
+
   useEffect(() => {
     if (kind !== "contact") return;
     // Options picked in the AI training project builder arrive already filled in.

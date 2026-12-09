@@ -1043,7 +1043,7 @@ export const extraDetails: Record<string, ServiceDetail> = {
             kind: "statement",
             title: "Outsource the Work. Trust the Delivery.",
             lead: "Whether you need support for a specific project or ongoing operational activities, Tutornet Solutions brings together workforce, execution and quality management to support your business requirements",
-            cta: { label: "Let's Discuss Your Project", href: "/contact" },
+            cta: { label: "Let's Discuss Your Project", href: contactHref },
           },
         ],
       },

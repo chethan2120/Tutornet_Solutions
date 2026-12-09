@@ -4,7 +4,7 @@
 import type { Industry } from "@/content/industries";
 
 export type FaqItem = { q: string; a: string };
-export type FaqGroup = { id: Industry["slug"] | "ots-datasets"; group: string; items: FaqItem[] };
+export type FaqGroup = { id: Industry["slug"] | "ots-datasets" | "careers"; group: string; items: FaqItem[] };
 
 export const faqIntro = {
   label: "FAQ",

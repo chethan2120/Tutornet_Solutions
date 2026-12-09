@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/config/site";
+import { pageUrl } from "@/lib/seo";
 import { services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { caseStudies } from "@/content/case-studies";
@@ -18,8 +18,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/careers",
     "/contact",
   ];
+  // Build date: the static export is rebuilt whenever content changes, so this marks freshness.
+  const lastModified = new Date();
   return paths.map((p) => ({
-    url: `${site.url}${p}`,
+    url: pageUrl(p),
+    lastModified,
     changeFrequency: "monthly",
     priority: p === "" ? 1 : p.split("/").length === 2 ? 0.8 : 0.6,
   }));

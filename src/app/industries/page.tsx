@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { pageMeta } from "@/lib/seo";
-import { site } from "@/config/site";
+import { pageMeta, pageUrl } from "@/lib/seo";
 import { industries } from "@/content/industries";
 import { media } from "@/content/media";
 import { AssuranceStrip, CtaBand, JsonLd, PageHero, SectionHead, breadcrumbLd } from "@/components/shared/ui";
@@ -17,13 +16,13 @@ export const metadata = pageMeta({
 export default function IndustriesPage() {
   return (
     <>
-      <JsonLd data={breadcrumbLd([{ name: "Industries", path: "/industries" }])} />
+      <JsonLd data={breadcrumbLd([{ name: "Industries", path: "/industries" }], "CollectionPage")} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
           name: "Industries served by Tutornet Solutions",
-          itemListElement: industries.map((ind, i) => ({ "@type": "ListItem", position: i + 1, name: ind.title, url: `${site.url}/industries/${ind.slug}` })),
+          itemListElement: industries.map((ind, i) => ({ "@type": "ListItem", position: i + 1, name: ind.title, url: pageUrl(`/industries/${ind.slug}`) })),
         }}
       />
       <PageHero

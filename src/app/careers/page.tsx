@@ -1,13 +1,15 @@
 import { emailHref, site, whatsappHref } from "@/config/site";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, pageUrl } from "@/lib/seo";
 import { languages } from "@/content/home-data";
+import { careersFaq, roles } from "@/content/careers";
+import { FaqSection } from "@/components/sections/faq-section";
 import { JsonLd, Label, Marquee, PageHero, SectionHead, breadcrumbLd } from "@/components/shared/ui";
 import { EnquiryForm, type Field } from "@/components/forms/enquiry-form";
 
 export const metadata = pageMeta({
   title: "Careers | Language, Subject & AI Data Roles",
   description:
-    "Join the Tutornet Solutions contributor network as a data annotator, LiDAR and 3D annotator, subject matter expert, instructional designer or online educator",
+    "Join the Tutornet Solutions network as a speech contributor, linguist or translator, LLM AI response evaluator, transcriber, data annotator, SME, educator or academic writer",
   path: "/careers",
 });
 
@@ -18,13 +20,6 @@ const perks = [
   { title: "Varied projects", body: "Speech, image, evaluation, transcription, localization and education projects for teams around the world" },
 ];
 
-const roles = [
-  { code: "ANNO", title: "Data annotator", type: "Indore or remote", body: "Label, classify and validate text, image, audio and video data carefully and consistently" },
-  { code: "3D", title: "LiDAR & 3D data annotator", type: "Remote · Project-based", body: "Annotate 3D point clouds, cuboids, objects and spatial data for AI" },
-  { code: "SME", title: "Subject Matter Expert (SME)", type: "Remote · Project-based", body: "Create, review and validate subject-specific educational and domain-focused content" },
-  { code: "DESIGN", title: "Instructional designer", type: "Remote · Project-based", body: "Develop structured learning materials and engaging educational experiences aligned with learning objectives" },
-  { code: "EDU", title: "Online educator", type: "Remote · Project-based", body: "Deliver interactive online lessons and guide learners through engaging, structured learning experiences" },
-];
 
 const steps = [
   { code: "01", title: "Apply", body: "Tell us your languages, skills and availability using the form below" },
@@ -49,12 +44,25 @@ export default function CareersPage() {
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Careers", path: "/careers" }])} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: `Roles at ${site.name}`,
+          url: pageUrl("/careers"),
+          itemListElement: roles.map((r, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: { "@type": "Occupation", name: r.title, description: r.body, occupationLocation: { "@type": "Country", name: "India" } },
+          })),
+        }}
+      />
       <PageHero
         shape="network"
         label="Careers"
         title="Join our network of"
         accent="150K+ contributors"
-        lead="We work with native speakers, linguists, transcribers and educators across India on multilingual AI data, localization and EdTech projects for global teams"
+        lead="We work with native speakers, linguists, AI evaluators, transcribers, writers and educators across India on multilingual AI data, localization and EdTech projects for global teams"
         crumbs={[{ href: "/careers", label: "Careers" }]}
       >
         <div className="btn-row" data-reveal>
@@ -106,7 +114,7 @@ export default function CareersPage() {
           <ul className="service-rows role-rows" data-anim="alt">
             {roles.map((r) => (
               <li key={r.code}>
-                <a href="#apply" className="service-row">
+                <a href="#apply" className="service-row" data-prefill-field="role" data-prefill-value={r.title} aria-label={`Apply as ${r.title}`}>
                   <span className="label">{r.code}</span>
                   <span className="service-row-title">{r.title}</span>
                   <span className="service-row-body">{r.body}</span>
@@ -137,6 +145,14 @@ export default function CareersPage() {
           </ol>
         </div>
       </section>
+
+      <FaqSection
+        groups={[careersFaq]}
+        title="Careers"
+        accent="questions"
+        lead="Quick answers about roles, remote work, languages and how to apply"
+        structuredData
+      />
 
       <section className="section" id="apply" aria-labelledby="apply-title">
         <div className="container contact-grid">

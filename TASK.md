@@ -86,3 +86,13 @@
 - Careers WebNxt credit made smaller and slightly soft; clears on hover.
 - Only the Careers form goes to managerhindipoc@gmail.com; the Contact form goes to contact@tutornetsolution.com.
 - Link audit: "Discuss this setup" and the private Text sample now go to the contact form; contact links on /contact scroll to the form.
+- Fixed 403 on every inner page (direct open or reload): `trailingSlash: true`, simpler `.htaccess`, and a build check that blocks a repeat.
+- Favicon rebuilt from the new logo on a white tile (visible on dark tabs), with a real favicon.ico and URLs that change with the image.
+- Careers: added Speech contributor, Linguist & translator, LLM AI response evaluator, Transcriber and Academic content writer (10 roles, in `src/content/careers.ts`); role rows pre-select the role in the form.
+- Careers: question-first FAQ (6) with FAQPage JSON-LD and an ItemList of roles (Occupation).
+- SEO layers (SEO/AEO/GEO/AIO): Organization + WebSite entity graph with stable @ids, knowsAbout and knowsLanguage; services and case studies (new Article schema) point at it.
+- Added /llms.txt built from the content files, named AI crawlers in robots.txt, sitemap lastmod, full-snippet robots directives and og:locale en_IN.
+- Every service and industry page has its own search title and description (≤160 chars); services, home and contact descriptions rewritten.
+- Every page now carries WebPage/CollectionPage/ContactPage + BreadcrumbList JSON-LD tied to one Organization and WebSite @id.
+- Brand lock: alternate spellings and disambiguation in schema and llms.txt; www/http 301 to https://tutornetsolution.com; other hosts and *.vercel.app sent noindex.
+- llms.txt now includes every FAQ; Search Console/Bing verification via env vars; social cards use large image; baseline security headers on Hostinger and Vercel.

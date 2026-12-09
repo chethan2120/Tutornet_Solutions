@@ -24,8 +24,8 @@ export async function generateMetadata(props: PageProps<"/industries/[slug]">) {
   const ind = getIndustry(slug);
   if (!ind) return {};
   return pageMeta({
-    title: [ind.hero.title, ind.hero.accent].filter(Boolean).join(" "),
-    description: ind.hero.lead,
+    title: ind.seo.title,
+    description: ind.seo.description,
     path: `/industries/${ind.slug}`,
   });
 }

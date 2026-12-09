@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { pageMeta } from "@/lib/seo";
-import { site } from "@/config/site";
+import { pageMeta, pageUrl } from "@/lib/seo";
 import { serviceGroups, services } from "@/content/services";
 import { CtaBand, JsonLd, Label, PageHero, breadcrumbLd } from "@/components/shared/ui";
 import { SectionNav } from "@/components/ui/section-nav";
@@ -8,9 +7,9 @@ import { ServiceBento } from "@/components/ui/service-bento";
 import { QualityTiers, SprintTimeline } from "@/components/sections/process-sections";
 
 export const metadata = pageMeta({
-  title: "Services: AI Data Solutions, Language & Localization, Domain Specific, EdTech & Operations",
+  title: "AI Data, Localization & EdTech Services",
   description:
-    "Data collection, data annotation & processing, AI training & evaluation, OTS datasets, language & linguistic services, multimedia localization, healthcare & medical, BFSI, telecommunications, e-learning solutions and business process outsourcing",
+    "Data collection, annotation, LLM evaluation, OTS datasets, translation, multimedia localization, domain-specific data, e-learning and BPO services from India",
   path: "/services",
 });
 
@@ -25,13 +24,13 @@ export default function ServicesPage() {
 
   return (
     <>
-      <JsonLd data={breadcrumbLd([{ name: "Services", path: "/services" }])} />
+      <JsonLd data={breadcrumbLd([{ name: "Services", path: "/services" }], "CollectionPage")} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
           name: "Tutornet Solutions services",
-          itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.title, url: `${site.url}/services/${s.slug}` })),
+          itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.title, url: pageUrl(`/services/${s.slug}`) })),
         }}
       />
       <PageHero

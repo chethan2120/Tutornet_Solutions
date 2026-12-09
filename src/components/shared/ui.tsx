@@ -4,6 +4,7 @@ import { media, type MediaKey } from "@/content/media";
 import type { ReactNode } from "react";
 import type { ShapeName } from "@/components/particles/shapes";
 import { contactHref, site, whatsappHref } from "@/config/site";
+import { orgId, pageUrl, websiteId } from "@/lib/seo";
 import { ParticleText } from "@/components/particles/particle-text";
 import type { CaseStudy } from "@/content/case-studies";
 import { getService, type Service } from "@/content/services";
@@ -399,15 +400,37 @@ export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
 
-export function breadcrumbLd(items: { name: string; path: string }[]) {
+/**
+ * WebPage + BreadcrumbList for one page. The page links to the site-wide WebSite and
+ * Organization entities by @id, so every page reinforces the same Tutornet Solutions entity.
+ * Pass no items for the home page.
+ */
+export function breadcrumbLd(items: { name: string; path: string }[], type: "WebPage" | "CollectionPage" | "ContactPage" | "AboutPage" = "WebPage") {
+  const crumbs = [{ name: site.name, path: "" }, ...items];
+  const url = pageUrl(crumbs[crumbs.length - 1].path);
   return {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [{ name: "Home", path: "" }, ...items].map((it, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: it.name,
-      item: `${site.url}${it.path}`,
-    })),
+    "@graph": [
+      {
+        "@type": type,
+        "@id": `${url}#webpage`,
+        url,
+        name: crumbs[crumbs.length - 1].name,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": orgId },
+        publisher: { "@id": orgId },
+        inLanguage: "en-IN",
+        ...(items.length ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
+      },
+      ...(items.length
+        ? [
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${url}#breadcrumb`,
+              itemListElement: crumbs.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: i === 0 ? "Home" : it.name, item: pageUrl(it.path) })),
+            },
+          ]
+        : []),
+    ],
   };
 }

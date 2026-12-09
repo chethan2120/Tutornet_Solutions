@@ -35,15 +35,7 @@ const channels = [
 export default function ContactPage() {
   return (
     <>
-      <JsonLd data={breadcrumbLd([{ name: "Contact", path: "/contact" }])} />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "ContactPage",
-          name: `Contact ${site.name}`,
-          url: `${site.url}/contact`,
-        }}
-      />
+      <JsonLd data={breadcrumbLd([{ name: "Contact", path: "/contact" }], "ContactPage")} />
       <PageHero
         shape="dust"
         label="Contact"

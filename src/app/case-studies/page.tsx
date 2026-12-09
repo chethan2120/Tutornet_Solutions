@@ -13,7 +13,7 @@ export const metadata = pageMeta({
 export default function CaseStudiesPage() {
   return (
     <>
-      <JsonLd data={breadcrumbLd([{ name: "Case studies", path: "/case-studies" }])} />
+      <JsonLd data={breadcrumbLd([{ name: "Case studies", path: "/case-studies" }], "CollectionPage")} />
       <PageHero
         shape="galaxy"
         label="Case studies"

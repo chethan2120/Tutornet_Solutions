@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { pageMeta } from "@/lib/seo";
+import { orgId, pageMeta, pageUrl } from "@/lib/seo";
+import { site } from "@/config/site";
+import { media } from "@/content/media";
 import { caseStudies, getCaseStudy } from "@/content/case-studies";
 import { getService } from "@/content/services";
 import { getIndustry } from "@/content/industries";
@@ -29,6 +31,20 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[slu
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: c.title,
+          description: c.summary,
+          url: pageUrl(`/case-studies/${c.slug}`),
+          image: `${site.url}${media[c.image].src}`,
+          articleSection: "Case studies",
+          about: [service?.title, industry?.title].filter(Boolean),
+          author: { "@id": orgId },
+          publisher: { "@id": orgId },
+        }}
+      />
       <JsonLd data={breadcrumbLd([{ name: "Case studies", path: "/case-studies" }, { name: c.title, path: `/case-studies/${c.slug}` }])} />
       <PageHero
         shape={service?.shape ?? "galaxy"}

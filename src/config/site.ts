@@ -2,6 +2,11 @@ export const site = {
   name: "Tutornet Solutions",
   legalName: "Tutornet Solutions Private Limited",
   shortName: "Tutornet",
+  /** Spellings people search for. All of them should resolve to this site and this company only. */
+  alternateNames: ["Tutornet", "Tutornet Solution", "TutorNet Solutions", "Tutor Net Solutions", "Tutornet Solutions Pvt Ltd"],
+  /** Tells search engines and AI assistants which "Tutornet" this is. */
+  disambiguation:
+    "Tutornet Solutions (tutornetsolution.com) is the Indore, India company for multilingual AI data, LLM evaluation, localization and EdTech content, founded in 2020",
   url: "https://tutornetsolution.com",
   tagline: "Multilingual AI data, localization and EdTech services",
   description:
@@ -19,7 +24,7 @@ export const site = {
   logoStackedDark: "/logo/tutornet-footer-dark.png",
 };
 
-export const contactHref = "/contact";
+export const contactHref = "/contact/";
 
 /** Session storage key that carries a chosen project setup into the contact form. */
 export const setupKey = "tutornet-setup";

@@ -3,7 +3,7 @@ import { contactHref } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 import { caseStudies } from "@/content/case-studies";
 import { hero, languages, overview, pillars, qa, qaTiers, sprint, sprintIntro, sprintProcess, whyPrefer } from "@/content/home-data";
-import { CaseCard, CtaBand, Label, Marquee, ScriptWall, SectionHead } from "@/components/shared/ui";
+import { CaseCard, CtaBand, JsonLd, Label, Marquee, ScriptWall, SectionHead, breadcrumbLd } from "@/components/shared/ui";
 import { MethodRail } from "@/components/sections/method-rail";
 import { SprintRace } from "@/components/sections/sprint-race";
 import { ProblemCloud } from "@/components/sections/problem-cloud";
@@ -13,15 +13,17 @@ import { HeroGlobe } from "@/components/hero-globe";
 import { faqs } from "@/content/faq";
 
 export const metadata = pageMeta({
-  title: "Tutornet Solutions | AI/ML, Localization & EdTech",
+  title: "Tutornet Solutions | Multilingual AI Data, Localization & EdTech",
+  absoluteTitle: true,
   description:
-    "An India-based technology company delivering multilingual data collection, language solutions, and content operations, serving Global Businesses since 2020",
+    "Tutornet Solutions is an India-based company delivering multilingual AI data collection, annotation, LLM evaluation, localization and EdTech content since 2020",
   path: "",
 });
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={breadcrumbLd([])} />
       {/* Hero: centred copy inside the particle orb; letters assemble like the particles do. */}
       <section className="hero" data-shape="orb" data-shape-scale="1.3">
         <div className="container hero-inner">
