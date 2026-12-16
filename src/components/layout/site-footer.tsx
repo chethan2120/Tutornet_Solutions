@@ -75,14 +75,16 @@ export function SiteFooter() {
                 <address>{site.address}</address>
               </li>
               <li>
-                <Link href="/privacy-policy">Privacy Policy</Link>
+                <Link className="footer-legal" href="/privacy-policy">
+                  Privacy Policy
+                </Link>
               </li>
             </ul>
           </div>
         </div>
         <div className="container footer-base">
           <span>
-            © {new Date().getFullYear()} {site.name} · All rights reserved · <Link href="/privacy-policy">Privacy Policy</Link>
+            © {new Date().getFullYear()} {site.name} · All rights reserved
           </span>
           <span>
             Designed and Maintained by{" "}
