@@ -57,6 +57,7 @@ export function GET() {
     "",
     link("Home", "", "Company overview, SPRINT delivery framework, quality tiers and FAQs"),
     link("Contact", "/contact", "Project enquiries and sample requests"),
+    link("Privacy Policy", "/privacy-policy", "How personal information is collected, used and protected"),
     `- [Sitemap](${site.url}/sitemap.xml)`,
     "",
   ].join("\n");

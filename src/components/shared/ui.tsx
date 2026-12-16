@@ -9,6 +9,7 @@ import { ParticleText } from "@/components/particles/particle-text";
 import type { CaseStudy } from "@/content/case-studies";
 import { getService, type Service } from "@/content/services";
 import { getIndustry, type Industry } from "@/content/industries";
+import { greetings } from "@/content/greetings";
 
 type ShapeProps = { shape: ShapeName; shapeX?: number; shapeY?: number; shapeScale?: number };
 
@@ -310,21 +311,6 @@ function MarqueeLine() {
 }
 
 /** Greetings in Indian scripts: fills a layout column and shows language reach without a photo. */
-const greetings = [
-  { text: "नमस्ते", lang: "Hindi" },
-  { text: "வணக்கம்", lang: "Tamil" },
-  { text: "నమస్కారం", lang: "Telugu" },
-  { text: "নমস্কার", lang: "Bengali" },
-  { text: "नमस्कार", lang: "Marathi" },
-  { text: "નમસ્તે", lang: "Gujarati" },
-  { text: "ನಮಸ್ಕಾರ", lang: "Kannada" },
-  { text: "നമസ്കാരം", lang: "Malayalam" },
-  { text: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ", lang: "Punjabi" },
-  { text: "ନମସ୍କାର", lang: "Odia" },
-  { text: "آداب", lang: "Urdu" },
-  { text: "নমস্কাৰ", lang: "Assamese" },
-];
-
 export function ScriptWall() {
   return (
     <div className="script-wall card" aria-label="Greetings in twelve of the languages we cover">

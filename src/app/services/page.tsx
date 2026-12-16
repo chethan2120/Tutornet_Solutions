@@ -38,7 +38,7 @@ export default function ServicesPage() {
         label="Services"
         title="Services for AI data"
         accent="and language projects"
-        lead="AI Data Solutions · Language & Localization · Domain Specific · EdTech & Operations"
+        lead="AI Data Solutions · Language & Localization · Domain Specific Solutions · EdTech & Operations"
         crumbs={[{ href: "/services", label: "Services" }]}
       >
         <dl className="hero-facts" data-reveal>

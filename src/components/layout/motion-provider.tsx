@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { setLenis } from "@/lib/scroll";
+import { contactHref } from "@/config/site";
+import { scrollToTop, setLenis } from "@/lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -55,6 +56,26 @@ export function MotionProvider() {
       lenisRef.current = null;
       setLenis(null);
     };
+  }, []);
+
+  // A link to the page already open (the logo on the homepage, "Services" on Services) never
+  // changes the route, so nothing would move: take the visitor back to the top instead.
+  useEffect(() => {
+    const path = (p: string) => p.replace(/\/+$/, "");
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>("a[href]");
+      if (!a || a.target === "_blank" || a.origin !== window.location.origin || a.hash) return;
+      if (path(a.pathname) !== path(window.location.pathname)) return;
+      // On the Contact page these links go to the form (see EnquiryForm).
+      if (path(a.pathname) === path(contactHref)) return;
+      e.preventDefault();
+      if (window.location.hash) window.history.replaceState(window.history.state, "", window.location.pathname);
+      // Two frames, so an open mobile menu has closed and released the page scroll.
+      requestAnimationFrame(() => requestAnimationFrame(scrollToTop));
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
   }, []);
 
   useEffect(() => {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { emailHref, site, whatsappHref } from "@/config/site";
-import { LinkedInIcon, MailIcon, WhatsAppIcon } from "@/components/shared/brand-icons";
+import { partnerHref, partnerOption, site, whatsappHref } from "@/config/site";
+import { WhatsAppIcon } from "@/components/shared/brand-icons";
 import { serviceGroups, services } from "@/content/services";
 import { industries } from "@/content/industries";
 
@@ -15,14 +15,11 @@ export function SiteFooter() {
               <Image className="brand-logo brand-logo-dark" src={site.logoStackedDark} alt="" width={2556} height={1848} />
               <Image className="brand-logo brand-logo-light" src={site.logoStacked} alt="" width={2368} height={1712} />
             </Link>
-            <p>{site.tagline}, training, evaluation and localization data, built by experts and native speakers in India</p>
+            <p>{site.footerDescription}</p>
             <p className="label">{site.city} · HQ</p>
             <div className="footer-social">
               <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
                 <WhatsAppIcon />
-              </a>
-              <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Tutornet Solutions on LinkedIn">
-                <LinkedInIcon />
               </a>
             </div>
           </div>
@@ -69,30 +66,21 @@ export function SiteFooter() {
             <p className="label">[ Talk to us ]</p>
             <ul>
               <li>
-                <a className="footer-contact" href={emailHref()}>
-                  <MailIcon />
-                  {site.email}
-                </a>
-              </li>
-              <li>
-                <a className="footer-contact" href={whatsappHref()} target="_blank" rel="noopener noreferrer" aria-label={`${site.phone}, WhatsApp only`}>
+                <a className="footer-contact" href={whatsappHref()} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${site.phone}`}>
                   <WhatsAppIcon />
-                  <span>
-                    {site.phone} <small>WhatsApp only</small>
-                  </span>
+                  {site.phone}
                 </a>
               </li>
               <li>
-                <a className="footer-contact" href={site.linkedin} target="_blank" rel="noopener noreferrer">
-                  <LinkedInIcon />
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <Link href="/contact">Contact form →</Link>
+                <Link href={partnerHref} data-prefill-field="enquiry" data-prefill-value={partnerOption}>
+                  Partner with us →
+                </Link>
               </li>
               <li>
                 <address>{site.address}</address>
+              </li>
+              <li>
+                <Link href="/privacy-policy">Privacy Policy</Link>
               </li>
             </ul>
           </div>
@@ -100,6 +88,12 @@ export function SiteFooter() {
         <div className="container footer-base">
           <span>
             © {new Date().getFullYear()} {site.name} · All rights reserved
+          </span>
+          <span>
+            Designed and Maintained by{" "}
+            <a href="https://webnxt.co/" target="_blank" rel="noopener noreferrer">
+              WebNxt
+            </a>
           </span>
         </div>
       </footer>

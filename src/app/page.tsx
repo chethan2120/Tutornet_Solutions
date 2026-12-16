@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { contactHref } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 import { caseStudies } from "@/content/case-studies";
-import { hero, languages, overview, pillars, qa, qaTiers, sprint, sprintIntro, sprintProcess, whyPrefer } from "@/content/home-data";
+import { languages, overview, pillars, qa, qaTiers, sprint, sprintIntro, sprintProcess, whyPrefer } from "@/content/home-data";
 import { CaseCard, CtaBand, JsonLd, Label, Marquee, ScriptWall, SectionHead, breadcrumbLd } from "@/components/shared/ui";
 import { MethodRail } from "@/components/sections/method-rail";
 import { SprintRace } from "@/components/sections/sprint-race";
 import { ProblemCloud } from "@/components/sections/problem-cloud";
 import { StackCards } from "@/components/sections/stack-cards";
 import { FaqSection } from "@/components/sections/faq-section";
+import { HomeHero } from "@/components/sections/home-hero";
 import { HeroGlobe } from "@/components/hero-globe";
 import { faqs } from "@/content/faq";
 
@@ -24,48 +24,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={breadcrumbLd([])} />
-      {/* Hero: centred copy inside the particle orb; letters assemble like the particles do. */}
-      <section className="hero" data-shape="orb" data-shape-scale="1.3">
-        <div className="container hero-inner">
-          <p className="label hero-kicker" data-reveal>
-            <span className="pulse" aria-hidden="true" />
-            <span data-anim="scramble">{hero.kicker}</span>
-          </p>
-          <h1
-            className="display display-xl hero-title"
-            data-anim="chars"
-            aria-label={[...hero.lines, hero.accent].join(" ")}
-            style={{ ["--chars" as string]: Math.max(...[...hero.lines, hero.accent].map((l) => l.length)) } as React.CSSProperties}
-          >
-            {hero.lines.map((l) => (
-              <span key={l}>
-                {l}
-                <br />
-              </span>
-            ))}
-            <span className="accent">{hero.accent}</span>
-          </h1>
-          <p className="lead" data-reveal>
-            {hero.lead}
-          </p>
-          <div className="btn-row" data-reveal>
-            <Link className="btn btn-cta" href={contactHref} data-magnetic>
-              Start a project <span aria-hidden="true">→</span>
-            </Link>
-            <Link className="btn btn-ghost" href="/services" data-magnetic>
-              Explore services
-            </Link>
-          </div>
-          <p className="label muted hero-areas" data-reveal>
-            {hero.areas.map((a, i) => (
-              <span key={a}>
-                {i > 0 && <span aria-hidden="true"> · </span>}
-                {a}
-              </span>
-            ))}
-          </p>
-        </div>
-      </section>
+      <HomeHero />
 
       <Marquee items={languages} />
 

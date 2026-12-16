@@ -13,7 +13,11 @@ export const hero = {
   lines: ["Beyond technology", "Across languages"],
   accent: "Into the future of learning",
   lead: "One-stop solution for all your data requirements, bringing the human intelligence behind technological progress",
-  areas: ["AI/ML", "Localization", "Edtech"],
+  areas: [
+    { label: "AI/ML", href: "/industries/ai-ml" },
+    { label: "Localization", href: "/industries/localization" },
+    { label: "Edtech", href: "/industries/edtech" },
+  ],
 };
 
 export const overview = {
@@ -84,7 +88,7 @@ export const sprintCheckpoints = [
 export const sprintProcess = {
   label: "Our delivery process",
   letters: "S P R I N T",
-  title: "The SPRINT Framework —",
+  title: "The SPRINT Framework:",
   accent: "Built for precision, driven by execution",
 };
 

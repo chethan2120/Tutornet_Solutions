@@ -1,4 +1,4 @@
-import { emailHref, site, whatsappHref } from "@/config/site";
+import { site, whatsappHref } from "@/config/site";
 import { pageMeta, pageUrl } from "@/lib/seo";
 import { languages } from "@/content/home-data";
 import { careersFaq, roles } from "@/content/careers";
@@ -175,16 +175,9 @@ export default function CareersPage() {
                 <div>
                   <dt>Questions?</dt>
                   <dd>
-                    <a href={emailHref("Careers question", "Hi Tutornet,\r\n\r\nI have a question about working with you.\r\n\r\nThank you")}>{site.email}</a>
-                  </dd>
-                </div>
-                <div>
-                  <dt>WhatsApp</dt>
-                  <dd>
                     <a href={whatsappHref("Hi Tutornet, I have a question about working with you")} target="_blank" rel="noopener noreferrer">
-                      {site.phone}
-                    </a>{" "}
-                    <small className="muted">WhatsApp only</small>
+                      WhatsApp us
+                    </a>
                   </dd>
                 </div>
                 <div>

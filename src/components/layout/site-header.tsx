@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { contactHref, mainNav, site } from "@/config/site";
+import { contactHref, mainNav, partnerHref, partnerOption, site } from "@/config/site";
 import { serviceGroups, services } from "@/content/services";
 import { industries } from "@/content/industries";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -112,8 +112,8 @@ export function SiteHeader() {
         </ul>
 
         <ThemeToggle />
-        <Link className="btn btn-cta nav-cta" href={contactHref}>
-          Get in touch <span aria-hidden="true">→</span>
+        <Link className="btn btn-cta nav-cta" href={partnerHref} data-prefill-field="enquiry" data-prefill-value={partnerOption}>
+          Partner with us <span aria-hidden="true">→</span>
         </Link>
         <button
           type="button"
@@ -209,8 +209,8 @@ export function SiteHeader() {
             </li>
           ))}
         </ul>
-        <Link className="btn btn-cta" href={contactHref}>
-          Get in touch →
+        <Link className="btn btn-cta" href={partnerHref} data-prefill-field="enquiry" data-prefill-value={partnerOption}>
+          Partner with us →
         </Link>
       </div>
     </header>

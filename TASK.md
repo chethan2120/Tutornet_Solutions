@@ -96,3 +96,15 @@
 - Every page now carries WebPage/CollectionPage/ContactPage + BreadcrumbList JSON-LD tied to one Organization and WebSite @id.
 - Brand lock: alternate spellings and disambiguation in schema and llms.txt; www/http 301 to https://tutornetsolution.com; other hosts and *.vercel.app sent noindex.
 - llms.txt now includes every FAQ; Search Console/Bing verification via env vars; social cards use large image; baseline security headers on Hostinger and Vercel.
+- Careers application form now opens a WhatsApp chat (+91 9111022958) with the answers filled in; no email on the Careers page.
+- "Get in touch" header button and footer "Contact form" now read "Partner with us"; "WhatsApp only" text removed; "Domain Specific" is now "Domain Specific Solutions".
+- SPRINT title and checkpoint labels use a colon instead of a dash.
+- Added /privacy-policy page (client text), linked in the footer below the address; new footer company description.
+- Fixed the SPRINT pinned animation not running on short laptop windows at 100% zoom (now from 480px height), and the card highlight lagging behind the scroll.
+- Removed the email address from the footer. Contact form has an "Enquiry type" option; "Partner with us" links pre-select it and those enquiries go to tutornetsolutions@gmail.com.
+- Homepage hero rebuilt to stand apart from competitor sites (no starfield, mono headline or pill label): brand-blue stage, headline in Anek Latin with all three lines filling one measure, and a voice wave written in letters of 12 Indian scripts (`src/components/sections/home-hero.tsx`, `voice-wave.tsx`). It changes language by itself, under the pointer, and from the language names. Copy unchanged. Greetings moved to `src/content/greetings.ts`, shared with the script wall.
+- Speed: builds made on Windows wrote link-prefetch files where browsers could not find them, so every click waited. `scripts/check-export.mjs` now fixes the names, copies `.htaccess` and `vercel.json` (the old `cp` step failed on Windows) and gives `_next/static` a one-year cache. Build cache turned off because it shipped an old stylesheet.
+- `npm run preview` builds and serves the finished site locally at real speed (`npm start` serves the last build). `npm run dev` compiles pages as they open, so it is always slower.
+- Contact form: removed the "Or email" line. Footer: removed LinkedIn, added "Designed and Maintained by WebNxt" on the right.
+- Data Collection: Text_001.pdf is public now, so its sample opens. Still waiting on a Drive link for Pharmacy_Invoice.png.
+- Logo and menu links to the page already open now scroll back to the top (they did nothing before).

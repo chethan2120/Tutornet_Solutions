@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...caseStudies.map((c) => `/case-studies/${c.slug}`),
     "/careers",
     "/contact",
+    "/privacy-policy",
   ];
   // Build date: the static export is rebuilt whenever content changes, so this marks freshness.
   const lastModified = new Date();

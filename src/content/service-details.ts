@@ -231,7 +231,7 @@ const details: Record<string, ServiceDetail> = {
           caption: "Hindi–English Code-Switched Text",
           file: "Text_001.pdf",
           action: "Click to view",
-          // The Drive file (1RFFGN_teDUFG-6b94v3sLW0Bwi-tWqwg) is private, so without an href this goes to the contact form.
+          href: "https://drive.google.com/file/d/1RFFGN_teDUFG-6b94v3sLW0Bwi-tWqwg/view",
           lines: [
             { k: "Content Type", v: "General Text" },
             { k: "Language", v: "Hindi–English" },

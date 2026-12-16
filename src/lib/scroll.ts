@@ -18,6 +18,16 @@ export function scrollToElement(el: HTMLElement) {
   el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 }
 
+/** Smoothly scroll to the top of the page. */
+export function scrollToTop() {
+  if (instance) {
+    instance.scrollTo(0, { duration: 1.2, force: true });
+    return;
+  }
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" });
+}
+
 /** Jump the page to an absolute position at once, keeping Lenis in step. */
 export function jumpToY(y: number) {
   if (instance) {

@@ -41,7 +41,7 @@ export function MethodRail({
     if (!el) return;
     const mm = gsap.matchMedia();
 
-    mm.add("(min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)", () => {
+    mm.add("(min-width: 900px) and (min-height: 480px) and (prefers-reduced-motion: no-preference)", () => {
       const intro = el.querySelector<HTMLElement>(".rail-intro");
       const track = el.querySelector<HTMLElement>(".rail-track");
       const fill = el.querySelector<HTMLElement>(".rail-fill");
@@ -63,6 +63,8 @@ export function MethodRail({
 
       const tl = gsap.timeline({
         defaults: { ease: "none" },
+        // The scrub lags behind the scroll, so the highlight follows the cards, not the scrollbar.
+        onUpdate: markActive,
         scrollTrigger: {
           trigger: el,
           start: "top top",
@@ -75,7 +77,6 @@ export function MethodRail({
           onUpdate: (self) => {
             pct.textContent = `${String(Math.round(self.progress * 100)).padStart(3, "0")}%`;
             gsap.set(fill, { scaleY: self.progress });
-            markActive();
           },
         },
       });

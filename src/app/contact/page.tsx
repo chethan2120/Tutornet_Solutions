@@ -1,4 +1,4 @@
-import { emailHref, site, whatsappHref } from "@/config/site";
+import { emailHref, partnerOption, site, whatsappHref } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 import { services } from "@/content/services";
 import { JsonLd, Media, PageHero, breadcrumbLd } from "@/components/shared/ui";
@@ -16,10 +16,17 @@ const fields: Field[] = [
   { name: "email", label: "Work email", type: "email", required: true, placeholder: "you@company.com" },
   { name: "phone", label: "Phone number", type: "phone", required: true, placeholder: "10-digit mobile" },
   { name: "company", label: "Company", type: "text", placeholder: "Company or team", autoComplete: "organization" },
-  { name: "service", label: "What do you need help with?", type: "select", required: true, options: [...services.map((s) => s.title), "Something else"] },
+  {
+    name: "enquiry",
+    label: "Enquiry type",
+    type: "select",
+    required: true,
+    options: [partnerOption, "Start a project", "Request a data sample", "Buy or sell datasets", "General question"],
+  },
+  { name: "service", label: "Which service is this about?", type: "select", required: true, options: [...services.map((s) => s.title), "Something else"] },
   {
     name: "message",
-    label: "Project details",
+    label: "Details",
     type: "textarea",
     required: true,
     rows: 6,
@@ -29,7 +36,7 @@ const fields: Field[] = [
 
 const channels = [
   { label: "Email", value: site.email, href: emailHref() },
-  { label: "WhatsApp only", value: site.phone, href: whatsappHref(), external: true },
+  { label: "WhatsApp", value: site.phone, href: whatsappHref(), external: true },
 ];
 
 export default function ContactPage() {
@@ -47,7 +54,7 @@ export default function ContactPage() {
 
       <section className="section section-tight" aria-labelledby="contact-form-title">
         <div className="container contact-grid">
-          <div>
+          <div id="partner">
             <h2 id="contact-form-title" className="sr-only">
               Send us a message
             </h2>

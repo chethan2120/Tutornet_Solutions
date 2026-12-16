@@ -671,7 +671,7 @@ export function SprintRace() {
       <ol ref={list} className="sprint-stages">
         {sprintCheckpoints.map((c, i) => (
           <li key={c.marker} style={{ ["--at" as string]: `${AT[i] * 100}%` } as React.CSSProperties}>
-            <span className="sprint-marker">{c.marker} —</span>
+            <span className="sprint-marker">{c.marker}:</span>
             <span className="sprint-name">{c.name}</span>
           </li>
         ))}

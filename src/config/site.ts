@@ -11,6 +11,8 @@ export const site = {
   tagline: "Multilingual AI data, localization and EdTech services",
   description:
     "Tutornet Solutions Private Limited is an India-based registered venture helping global teams with multilingual AI data collection, LLM evaluation, transcription, localization and EdTech content across 40+ languages",
+  footerDescription:
+    "Multilingual AI data collection, LLM evaluation, localization and EdTech solutions under one roof, powered by a global community of 150K+ contributors and domain experts.",
   email: "contact@tutornetsolution.com",
   phone: "+91 9111022958",
   /** The number above is for WhatsApp only (no calls). International format, digits only. */
@@ -26,6 +28,12 @@ export const site = {
 
 export const contactHref = "/contact/";
 
+/** "Partner with us" links: the contact form with its partner option already chosen. */
+export const partnerHref = "/contact/#partner";
+export const partnerOption = "Partner with us";
+/** Partner enquiries go here. Keep the `ENQUIRY_TO_PARTNER` Edge Function secret the same. */
+export const partnerEmail = "tutornetsolutions@gmail.com";
+
 /** Session storage key that carries a chosen project setup into the contact form. */
 export const setupKey = "tutornet-setup";
 
@@ -37,17 +45,15 @@ export function whatsappHref(message = "Hi Tutornet, I'd like to know more about
 export function emailHref(
   subject = "Enquiry from tutornetsolution.com",
   message = "Hi Tutornet,\r\n\r\nI'd like to know more about your services.\r\n\r\nThank you",
+  to = site.email,
 ) {
-  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
 }
 
-/** Inbox for each form. Keep the `ENQUIRY_TO` and `ENQUIRY_TO_CAREERS` Edge Function secrets the same. */
-export const formInbox = { contact: site.email, careers: "managerhindipoc@gmail.com" };
-
 /**
- * Where forms post. Leave unset to open the visitor's email app with the message
- * pre-filled; set it to the deployed `send-enquiry` Supabase Edge Function URL to
- * send directly (see supabase/functions/send-enquiry).
+ * Where the Contact form posts (Careers always goes to WhatsApp). Leave unset to open
+ * the visitor's email app with the message pre-filled; set it to the deployed
+ * `send-enquiry` Supabase Edge Function URL to send directly (see supabase/functions/send-enquiry).
  */
 export const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
 

@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  experimental: {
+    // The build cache can hand back an old globals.css after an edit (seen with the Tailwind loader
+    // below), so every production build compiles from scratch. It takes a few seconds.
+    turbopackFileSystemCacheForBuild: false,
+  },
   turbopack: {
     rules: {
       "*.css": {

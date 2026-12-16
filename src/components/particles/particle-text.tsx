@@ -35,7 +35,7 @@ export function ParticleText({ text, className }: { text: string; className?: st
       const off = document.createElement("canvas");
       off.width = w;
       off.height = h;
-      const o = off.getContext("2d");
+      const o = off.getContext("2d", { willReadFrequently: true });
       if (!o) return;
       let size = h * 0.78;
       o.font = `700 ${size}px ui-monospace, "Geist Mono", monospace`;

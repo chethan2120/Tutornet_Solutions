@@ -4,12 +4,12 @@ import type { ShapeName } from "@/components/particles/shapes";
 // Service names, groups and descriptions are taken word for word from the client's
 // website content PDF (SERVICES tab).
 
-export type ServiceGroup = "AI Data Solutions" | "Language & Localization" | "Domain Specific" | "EdTech & Operations";
+export type ServiceGroup = "AI Data Solutions" | "Language & Localization" | "Domain Specific Solutions" | "EdTech & Operations";
 
 export const serviceGroups: { name: ServiceGroup; id: string }[] = [
   { name: "AI Data Solutions", id: "ai-data-solutions" },
   { name: "Language & Localization", id: "language-localization" },
-  { name: "Domain Specific", id: "domain-specific" },
+  { name: "Domain Specific Solutions", id: "domain-specific" },
   { name: "EdTech & Operations", id: "edtech-operations" },
 ];
 
@@ -81,7 +81,7 @@ export const services: Service[] = [
   },
   {
     slug: "healthcare-medical",
-    group: "Domain Specific",
+    group: "Domain Specific Solutions",
     title: "Healthcare & Medical",
     short: "Clinical data, patient interactions and medical conversations",
     shape: "knot",
@@ -90,7 +90,7 @@ export const services: Service[] = [
   },
   {
     slug: "bfsi",
-    group: "Domain Specific",
+    group: "Domain Specific Solutions",
     title: "BFSI",
     short: "Banking, financial and insurance customer interactions",
     shape: "lattice",
@@ -99,7 +99,7 @@ export const services: Service[] = [
   },
   {
     slug: "telecommunications",
-    group: "Domain Specific",
+    group: "Domain Specific Solutions",
     title: "Telecommunications",
     short: "Telecom support, customer service and connectivity conversations",
     shape: "network",

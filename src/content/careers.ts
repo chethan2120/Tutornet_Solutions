@@ -1,4 +1,3 @@
-import { site } from "@/config/site";
 import type { FaqGroup } from "@/content/faq";
 
 export type Role = { code: string; title: string; type: string; body: string };
@@ -43,7 +42,7 @@ export const careersFaq: FaqGroup = {
     },
     {
       q: "How do I apply?",
-      a: `Fill in the application form on the Careers page with your role, languages and experience, and add a link to your CV or LinkedIn if you have one. For questions, email ${site.email} or message us on WhatsApp`,
+      a: `Fill in the application form on the Careers page with your role, languages and experience, and add a link to your CV or LinkedIn if you have one. Submitting the form opens WhatsApp with your details filled in, press send there to apply. For questions, message us on WhatsApp`,
     },
   ],
 };

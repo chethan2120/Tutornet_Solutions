@@ -147,10 +147,10 @@ export function ProjectConfig({ config }: { config: AiTraining["config"] }) {
     });
   const chosen = config.groups.filter((g) => picked[g.code]?.length);
   const body = chosen.map((g) => `${g.name}: ${picked[g.code].join(", ")}`).join("\n");
-  // Hand the picked options to the contact form, which fills them into "Project details".
+  // Hand the picked options to the contact form, which fills them into "Details".
   const carry = () => {
     try {
-      if (body) sessionStorage.setItem(setupKey, JSON.stringify({ service: "AI Training & Evaluation", message: `${body}\n` }));
+      if (body) sessionStorage.setItem(setupKey, JSON.stringify({ enquiry: "Start a project", service: "AI Training & Evaluation", message: `${body}\n` }));
       else sessionStorage.removeItem(setupKey);
     } catch {}
   };

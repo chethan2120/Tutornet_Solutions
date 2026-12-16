@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { contactHref, emailHref, formEndpoint, formInbox, setupKey, site } from "@/config/site";
+import { contactHref, formEndpoint, partnerEmail, partnerHref, partnerOption, setupKey, site, whatsappHref } from "@/config/site";
 import { scrollToElement } from "@/lib/scroll";
 
 export type Field =
@@ -9,7 +9,7 @@ export type Field =
   | { name: string; label: string; type: "select"; options: string[]; required?: boolean }
   | { name: string; label: string; type: "textarea"; required?: boolean; placeholder?: string; rows?: number };
 
-type Status = "idle" | "sending" | "sent" | "mailto" | "error";
+type Status = "idle" | "sending" | "sent" | "mailto" | "whatsapp" | "error";
 
 /** Letters, spaces, apostrophes, hyphens and dots only: digits never appear in a name. */
 const cleanName = (v: string) => v.replace(/[0-9]/g, "").replace(/[^\p{L}\p{M}\s'.-]/gu, "").replace(/\s{2,}/g, " ");
@@ -17,9 +17,9 @@ const cleanName = (v: string) => v.replace(/[0-9]/g, "").replace(/[^\p{L}\p{M}\s
 const cleanPhone = (v: string) => v.replace(/\D/g, "").slice(0, 10);
 
 /**
- * Shared form for Contact and Careers. With NEXT_PUBLIC_FORM_ENDPOINT set it posts
- * JSON to the `send-enquiry` Edge Function; otherwise it opens the visitor's email
- * app with every field filled into a message addressed to that form's `formInbox`.
+ * Shared form for Contact and Careers. Careers applications always open a WhatsApp chat
+ * with every field filled into the message. Contact posts JSON to the `send-enquiry` Edge
+ * Function when NEXT_PUBLIC_FORM_ENDPOINT is set; otherwise it opens the visitor's email app.
  */
 export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "contact" | "careers"; subject: string; fields: Field[]; submitLabel: string }) {
   const id = useId();
@@ -27,6 +27,9 @@ export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "con
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const root = useRef<HTMLFormElement>(null);
+  const isPartner = kind === "contact" && values.enquiry === partnerOption;
+  const inbox = isPartner ? partnerEmail : site.email;
+  const mailSubject = isPartner ? "Partnership enquiry from tutornetsolution.com" : subject;
 
   // Links such as the Careers role rows fill in one field as they scroll down to the form.
   useEffect(() => {
@@ -45,6 +48,7 @@ export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "con
     if (kind !== "contact") return;
     // Options picked in the AI training project builder arrive already filled in.
     const frame = requestAnimationFrame(() => {
+      if (window.location.hash === "#partner") setValues((prev) => ({ enquiry: partnerOption, ...prev }));
       try {
         const saved = sessionStorage.getItem(setupKey);
         if (!saved) return;
@@ -56,7 +60,7 @@ export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "con
     // "Get in touch" links already point at this page, so here they scroll to the form instead of doing nothing.
     const onClick = (e: MouseEvent) => {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (!(e.target as Element).closest?.(`a[href="${contactHref}"]`) || !root.current) return;
+      if (!(e.target as Element).closest?.(`a[href="${contactHref}"], a[href="${partnerHref}"]`) || !root.current) return;
       e.preventDefault();
       const form = root.current;
       // Next frame, so the mobile menu has closed and released the page scroll.
@@ -95,27 +99,38 @@ export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "con
 
     const rows = fields.map((f) => [f.label, (values[f.name] ?? "").trim()] as const);
 
+    if (kind === "careers") {
+      const filled = rows.filter(([, v]) => v).map(([label, v]) => `${label}: ${v}`);
+      const url = whatsappHref([subject, "", ...filled].join("\n"));
+      // Opened straight from the submit click so pop-up blockers allow it; same tab if one still does.
+      const chat = window.open(url, "_blank");
+      if (chat) chat.opener = null;
+      else window.location.href = url;
+      setStatus("whatsapp");
+      return;
+    }
+
     if (formEndpoint) {
       setStatus("sending");
       try {
         const res = await fetch(formEndpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ kind, subject, fields: Object.fromEntries(rows), page: window.location.pathname }),
+          body: JSON.stringify({ kind, subject: mailSubject, fields: Object.fromEntries(rows), page: window.location.pathname }),
         });
         if (!res.ok) throw new Error(String(res.status));
         setStatus("sent");
         setValues({});
         form.reset();
       } catch {
-        setError(`We couldn’t send that just now, please try again or email ${site.email}`);
+        setError(`We couldn’t send that just now, please try again or email ${inbox}`);
         setStatus("error");
       }
       return;
     }
 
     const body = rows.map(([label, v]) => `${label}: ${v || "—"}`).join("\n");
-    window.location.href = `mailto:${formInbox[kind]}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${inbox}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(body)}`;
     setStatus("mailto");
   };
 
@@ -198,13 +213,15 @@ export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "con
           Your email app should now be open with the message ready, press send there to reach us
         </p>
       )}
+      {status === "whatsapp" && (
+        <p className="form-note" role="status">
+          WhatsApp should now be open with your application ready, press send there to reach us
+        </p>
+      )}
       <div className="form-actions">
         <button type="submit" className="btn btn-cta" disabled={status === "sending"} aria-busy={status === "sending"}>
           {status === "sending" ? "Sending…" : submitLabel} <span aria-hidden="true">→</span>
         </button>
-        <p className="form-small">
-          Or email <a href={emailHref(subject, kind === "careers" ? "Hi Tutornet,\r\n\r\nI'd like to apply to work with you.\r\n\r\nThank you" : undefined)}>{site.email}</a>
-        </p>
       </div>
     </form>
   );
