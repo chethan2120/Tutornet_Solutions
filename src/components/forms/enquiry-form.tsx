@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { contactHref, formEndpoint, partnerEmail, partnerHref, partnerOption, setupKey, site, whatsappHref } from "@/config/site";
-import { scrollToElement } from "@/lib/scroll";
+import { scrollToElement, scrollToTop } from "@/lib/scroll";
 
 export type Field =
   | { name: string; label: string; type: "name" | "email" | "phone" | "text" | "url"; required?: boolean; placeholder?: string; autoComplete?: string }
@@ -57,14 +57,15 @@ export function EnquiryForm({ kind, subject, fields, submitLabel }: { kind: "con
         setValues((prev) => ({ ...setup, ...prev }));
       } catch {}
     });
-    // "Get in touch" links already point at this page, so here they scroll to the form instead of doing nothing.
+    // These links already point at this page: "Get in touch" scrolls to the form, "Partner with us" to the top.
     const onClick = (e: MouseEvent) => {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (!(e.target as Element).closest?.(`a[href="${contactHref}"], a[href="${partnerHref}"]`) || !root.current) return;
+      const link = (e.target as Element).closest?.(`a[href="${contactHref}"], a[href="${partnerHref}"]`);
+      if (!link || !root.current) return;
       e.preventDefault();
       const form = root.current;
       // Next frame, so the mobile menu has closed and released the page scroll.
-      requestAnimationFrame(() => requestAnimationFrame(() => scrollToElement(form)));
+      requestAnimationFrame(() => requestAnimationFrame(() => (link.getAttribute("href") === partnerHref ? scrollToTop() : scrollToElement(form))));
     };
     document.addEventListener("click", onClick, true);
     return () => {

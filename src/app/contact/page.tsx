@@ -54,7 +54,7 @@ export default function ContactPage() {
 
       <section className="section section-tight" aria-labelledby="contact-form-title">
         <div className="container contact-grid">
-          <div id="partner">
+          <div>
             <h2 id="contact-form-title" className="sr-only">
               Send us a message
             </h2>

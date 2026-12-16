@@ -28,7 +28,8 @@ export const site = {
 
 export const contactHref = "/contact/";
 
-/** "Partner with us" links: the contact form with its partner option already chosen. */
+/** "Partner with us" links: the top of Contact, with the form's partner option already chosen.
+    Nothing on the page may have the id "partner", or the browser jumps down to it. */
 export const partnerHref = "/contact/#partner";
 export const partnerOption = "Partner with us";
 /** Partner enquiries go here. Keep the `ENQUIRY_TO_PARTNER` Edge Function secret the same. */

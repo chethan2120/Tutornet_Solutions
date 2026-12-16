@@ -17,11 +17,6 @@ export function SiteFooter() {
             </Link>
             <p>{site.footerDescription}</p>
             <p className="label">{site.city} · HQ</p>
-            <div className="footer-social">
-              <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
-                <WhatsAppIcon />
-              </a>
-            </div>
           </div>
           <nav aria-label="Services">
             <p className="label">[ Services ]</p>
@@ -87,7 +82,7 @@ export function SiteFooter() {
         </div>
         <div className="container footer-base">
           <span>
-            © {new Date().getFullYear()} {site.name} · All rights reserved
+            © {new Date().getFullYear()} {site.name} · All rights reserved · <Link href="/privacy-policy">Privacy Policy</Link>
           </span>
           <span>
             Designed and Maintained by{" "}
